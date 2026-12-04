@@ -9,7 +9,7 @@ links:
 order: 2
 ---
 
-Agents forget everything between sessions, or they remember too much and repeat it to the wrong person. And the memory they do keep is locked inside one vendor's product. Remembrancer is built to fix all three: one memory that works with any agent, so the context you give it is context you can rely on.
+Agents forget everything between sessions, or they remember too much and repeat it to the wrong person. And the memory they do keep is locked inside one vendor's product. Remembrancer fixes each of these. It is one memory that any agent can use, so the context you give it stays yours and stays reliable.
 
 It stores episodes, facts and intents as separate kinds of memory, modeled on how people sort what they remember. Every recall runs an authorization check inside the search. A memory comes back only if every person who will see the answer was in the audience when it was recorded, can still read its sources, and the agent's grant covers that kind of memory. A missing memory and a forbidden one look the same, so a refusal leaks nothing.
 
