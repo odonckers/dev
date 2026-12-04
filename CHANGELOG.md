@@ -12,6 +12,8 @@ Generated from Conventional Commits.
 - **vim:** `:e now`, `:e log` and `:e values`
 - **entry:** `npm run entry` and an `entry` workflow that file one entry as a pull request, from the Actions tab or another repo
 
+- **projects:** add Remembrancer and OwenOS; first real log and now entries
+
 ### Chores
 
 - **skills:** vendor hallmark, taste-skill and ui-ux-pro-max into `.claude/skills/`

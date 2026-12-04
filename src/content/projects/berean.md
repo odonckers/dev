@@ -6,7 +6,7 @@ stack: [Rust, UniFFI, Expo, iOS and macOS]
 links:
   - label: Source
     href: https://github.com/odonckers/berean
-order: 4
+order: 6
 ---
 
 Berean has a Rust workspace at its core (catalog, library, search and user data) with a UniFFI surface, an Expo app for Android and iOS, and native Apple shells for iOS and macOS.
