@@ -7,7 +7,7 @@ const items = await projects();
 <Base title="Projects" file="projects/" field description="Apps, a design system and agent tools Owen Donckers builds on his own time.">
   <section class="pagehead wrap" slot="field" aria-labelledby="t">
     <h1 id="t">What’s on my bench</h1>
-    <p>Apps I ship, agent tools I run my own life on, and a design system written toward the web platform.</p>
+    <p>Agent tools, apps I ship, and a design system written toward the web platform.</p>
   </section>
   <section class="section" aria-label="Projects" data-file="projects/">
     <div class="wrap"><div class="bench">{items.map((p) => <ProjectSheet project={p} />)}</div></div>
