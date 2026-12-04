@@ -1,0 +1,41 @@
+---
+import Base from "../layouts/Base.astro";
+import ThreadList from "../components/ThreadList.astro";
+import NowList from "../components/NowList.astro";
+import { threads, nowItems, lastUpdated, day, iso, ARCHIVE_AFTER_DAYS } from "../lib";
+import { url } from "../site";
+
+const all = await threads();
+const open = all.filter((t) => t.freshness !== "archived");
+const closed = all.filter((t) => t.freshness === "archived");
+const { current, finished } = await nowItems();
+const updated = await lastUpdated();
+---
+<Base title="Now" file="now.md" field description="What Owen Donckers is building, reading and studying right now.">
+  <section class="pagehead wrap" slot="field" aria-labelledby="t">
+    <h1 id="t">Now</h1>
+    <p>What I’m building, reading and studying.{updated && <> Last updated <time datetime={iso(updated)}>{day(updated)}</time>.</>}</p>
+  </section>
+
+  <section class="section" aria-labelledby="wip-t" data-file="wip/">
+    <div class="wrap">
+      <h2 id="wip-t">Building</h2>
+      {open.length > 0
+        ? <ThreadList threads={open} />
+        : <p class="intro">Nothing logged in the last {ARCHIVE_AFTER_DAYS} days.</p>}
+      {closed.length > 0 && (
+        <p class="aside">Older or finished: {closed.map((t, i) => <>{i > 0 && ", "}<a href={url(`/projects/${t.project.id}/`)}>{t.project.data.name}</a></>)}.</p>
+      )}
+      <p><a class="btn ghost" href={url("/log/")}>Read the full log</a></p>
+    </div>
+  </section>
+
+  {(current.length > 0 || finished.length > 0) && (
+    <section class="section" aria-labelledby="now-t" data-file="now.md">
+      <div class="wrap">
+        <h2 id="now-t">Reading and studying</h2>
+        <NowList items={current} finished={finished} />
+      </div>
+    </section>
+  )}
+</Base>

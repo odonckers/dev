@@ -1,0 +1,22 @@
+---
+import { getEntry, render, type CollectionEntry } from "astro:content";
+import { url } from "../site";
+interface Props { items: CollectionEntry<"values">[] }
+const { items } = Astro.props;
+const rows = await Promise.all(items.map(async (v) => ({
+  v,
+  Content: (await render(v)).Content,
+  story: v.data.story ? await getEntry(v.data.story) : undefined,
+})));
+---
+<ol class="values">
+  {rows.map(({ v, Content, story }) => (
+    <li>
+      <h3>{v.data.title}</h3>
+      <div>
+        <Content />
+        {story && !story.data.draft && <p class="from">Learned in <a href={url(`/writing/${story.id}/`)}>{story.data.title}</a></p>}
+      </div>
+    </li>
+  ))}
+</ol>

@@ -9,7 +9,7 @@ links:
   - label: Source
     href: https://github.com/odonckers/redline
 featured: true
-order: 3
+order: 5
 ---
 
 Redline lists and edits issues, teams and cycles from the keyboard or a command menu. It keeps a local copy for speed and works with servers behind a proxy, with no admin rights or plugins needed.

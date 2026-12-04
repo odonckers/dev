@@ -17,6 +17,7 @@ const { title, description = site.description, file, field = false } = Astro.pro
 const fullTitle = title ? `${title} | ${site.name}` : site.title;
 const path = Astro.url.pathname;
 const nav = [
+  { href: url("/now/"), label: "now" },
   { href: url("/writing/"), label: "writing" },
   { href: url("/projects/"), label: "projects" },
   { href: site.resume, label: "résumé" },
@@ -27,6 +28,9 @@ const targets = Object.fromEntries([
   ["home", url("/")],
   ["writing", url("/writing/")],
   ["projects", url("/projects/")],
+  ["now", url("/now/")],
+  ["log", url("/log/")],
+  ["values", `${url("/")}#values`],
   ...(await posts()).map((p) => [p.id, url(`/writing/${p.id}/`)]),
   ...(await projects()).map((p) => [p.id, url(`/projects/${p.id}/`)]),
 ]);
@@ -92,10 +96,10 @@ const targets = Object.fromEntries([
         <label for="cmd">:</label>
         <input id="cmd" name="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" list="cmd-list" />
         <datalist id="cmd-list">
-          {["help", "writing", "projects", "home", "q", ...Object.keys(targets).map((t) => `e ${t}`)].map((c) => <option value={c} />)}
+          {["help", "now", "log", "writing", "projects", "home", "q", ...Object.keys(targets).map((t) => `e ${t}`)].map((c) => <option value={c} />)}
         </datalist>
       </form>
-      <p class="complete">Try <code>help</code>, <code>e writing</code>, <code>e redline</code> or <code>q</code>. Tab completes.</p>
+      <p class="complete">Try <code>help</code>, <code>e now</code>, <code>e redline</code> or <code>q</code>. Tab completes.</p>
     </dialog>
 
     <script is:inline type="application/json" id="targets" set:html={JSON.stringify(targets)} />
