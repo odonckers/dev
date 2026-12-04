@@ -1,0 +1,26 @@
+---
+// The latest update per project: what's being built right now.
+import type { Thread } from "../lib";
+import { day, iso } from "../lib";
+import { url } from "../site";
+interface Props { threads: Thread[] }
+const { threads } = Astro.props;
+---
+<ol class="threads">
+  {threads.map(({ project, updates, freshness }) => {
+    const latest = updates[0].data;
+    return (
+      <li class:list={[freshness]}>
+        <a href={url(`/projects/${project.id}/`)}>
+          <span class="who">{project.data.name}</span>
+          <span class="what">{latest.title}</span>
+          <span class="when">
+            <span class:list={["state", latest.status]}>{freshness === "quiet" ? "quiet" : latest.status}</span>
+            {freshness === "quiet" ? " since " : " · "}
+            <time datetime={iso(latest.date)}>{day(latest.date)}</time>
+          </span>
+        </a>
+      </li>
+    );
+  })}
+</ol>

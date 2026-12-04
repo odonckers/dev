@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Owen Donckers' portfolio: an Astro site styled with domestic-ui.",
+  "description": "Owen Donckers' portfolio: an Astro site you drive like Neovim.",
   "engines": {
     "node": ">=22.23.4"
   },
@@ -11,7 +11,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "entry": "node scripts/entry.mjs"
   },
   "dependencies": {
     "@astrojs/rss": "4.0.20",

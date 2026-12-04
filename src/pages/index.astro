@@ -2,10 +2,18 @@
 import Base from "../layouts/Base.astro";
 import PostList from "../components/PostList.astro";
 import ProjectSheet from "../components/ProjectSheet.astro";
-import { posts, projects } from "../lib";
+import ThreadList from "../components/ThreadList.astro";
+import NowList from "../components/NowList.astro";
+import ValueList from "../components/ValueList.astro";
+import { posts, projects, threads, nowItems, values, lastUpdated, day, iso } from "../lib";
+import { url } from "../site";
 
 const allPosts = await posts();
 const allProjects = await projects();
+const allValues = await values();
+const open = (await threads()).filter((t) => t.freshness !== "archived").slice(0, 5);
+const { current, recent } = await nowItems();
+const updated = await lastUpdated();
 const bets = [
   { t: "Agents that do the busywork.", p: "Long-running automation that does a team’s repeatable work every day, with versioned instructions, test cases, run logs, and a person’s yes before anything leaves." },
   { t: "Software that’s a joy to use.", p: "Fast, keyboard-first, local where it can be. Tools you’re done with quickly because nothing got in your way." },
@@ -22,6 +30,7 @@ const keys = [
   ["j / k", "next or previous section"],
   ["gg / G", "top or bottom of the page"],
   [":", "open the command line"],
+  [":e now", "what I’m building and reading right now"],
   [":e redline", "open a project or post by name, Tab completes"],
   ["?", "this table"],
   [":q", "try it"],
@@ -30,7 +39,7 @@ const keys = [
 <Base file="README.md" field>
   <section class="hero wrap enter" slot="field" aria-labelledby="hero-title">
     <h1 id="hero-title" style="--i:0">Hand the busywork to agents.<br /> Go talk.<span class="cursor" aria-hidden="true"></span></h1>
-    <p class="lead" style="--i:1">Product engineer and architect. I build agentic automation and pleasant software, so people log off sooner.</p>
+    <p class="lead" style="--i:1">Product engineer and architect. I build agents for the busywork and software people enjoy, so we log off sooner and talk to each other more.</p>
     <p class="actions" style="--i:2">
       <a class="btn" href="#build">See what I’m building</a>
       <a class="btn ghost" href="#writing">Read how I work</a>
@@ -47,6 +56,16 @@ const keys = [
       </ul>
     </div>
   </section>
+
+  {allValues.length > 0 && (
+    <section class="section" id="values" aria-labelledby="values-title" data-file="values.md">
+      <div class="wrap">
+        <h2 id="values-title">What I hold to</h2>
+        <p class="intro">The rules I design by. Most came out of the stories further down.</p>
+        <ValueList items={allValues} />
+      </div>
+    </section>
+  )}
 
   <section class="section" id="line" aria-labelledby="line-title" data-file="run.log">
     <div class="wrap">
@@ -65,6 +84,27 @@ const keys = [
       <PostList items={allPosts} brief />
     </div>
   </section>
+
+  {open.length > 0 && (
+    <section class="section" id="wip" aria-labelledby="wip-title" data-file="wip/">
+      <div class="wrap">
+        <h2 id="wip-title">What I’m building now</h2>
+        <p class="intro">Filed from the projects as the work happens.{updated && <> Last update <time datetime={iso(updated)}>{day(updated)}</time>.</>}</p>
+        <ThreadList threads={open} />
+        <p class="actions"><a class="btn ghost" href={url("/log/")}>Read the full log</a></p>
+      </div>
+    </section>
+  )}
+
+  {(current.length > 0 || recent.length > 0) && (
+    <section class="section" id="now" aria-labelledby="now-title" data-file="now.md">
+      <div class="wrap">
+        <h2 id="now-title">What I’m reading and studying</h2>
+        <NowList items={current} finished={recent} />
+        <p class="actions"><a class="btn ghost" href={url("/now/")}>See everything I’m on</a></p>
+      </div>
+    </section>
+  )}
 
   <section class="section" id="projects" aria-labelledby="projects-title" data-file="projects/">
     <div class="wrap">

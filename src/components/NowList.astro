@@ -1,0 +1,36 @@
+---
+// Reading, studying and curious about, grouped like a short notes file.
+import { render } from "astro:content";
+import type { NowItem } from "../lib";
+import { day, iso } from "../lib";
+interface Props { items: NowItem[]; finished?: NowItem[] }
+const { items, finished = [] } = Astro.props;
+const groups = [
+  { kind: "reading", label: "Reading" },
+  { kind: "studying", label: "Studying" },
+  { kind: "curious", label: "Curious about" },
+] as const;
+const rendered = new Map(await Promise.all([...items, ...finished].map(async (n) => [n.id, n.body?.trim() ? (await render(n)).Content : undefined] as const)));
+---
+<div class="now">
+  {[...groups.map((g) => ({ ...g, list: items.filter((n) => n.data.kind === g.kind) })), { kind: "done", label: "Finished", list: finished }]
+    .filter((g) => g.list.length > 0)
+    .map((g) => (
+      <section aria-labelledby={`now-${g.kind}`}>
+        <h3 id={`now-${g.kind}`}>{g.label}</h3>
+        <ul>
+          {g.list.map((n) => {
+            const Note = rendered.get(n.id);
+            const d = n.data;
+            return (
+              <li>
+                <p class="title">{d.href ? <a href={d.href}>{d.title}</a> : d.title}{d.by && <span class="by"> by {d.by}</span>}</p>
+                <p class="meta">{d.done ? <>finished <time datetime={iso(d.done)}>{day(d.done)}</time></> : <>since <time datetime={iso(d.since)}>{day(d.since)}</time></>}</p>
+                {Note && <div class="note"><Note /></div>}
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    ))}
+</div>

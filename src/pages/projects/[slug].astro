@@ -1,7 +1,8 @@
 ---
 import { render } from "astro:content";
 import Base from "../../layouts/Base.astro";
-import { projects } from "../../lib";
+import LogEntry from "../../components/LogEntry.astro";
+import { projects, threads } from "../../lib";
 import { url } from "../../site";
 
 export async function getStaticPaths() {
@@ -10,6 +11,7 @@ export async function getStaticPaths() {
 const { project } = Astro.props;
 const d = project.data;
 const { Content } = await render(project);
+const updates = (await threads()).find((t) => t.project.id === project.id)?.updates ?? [];
 ---
 <Base title={d.name} description={d.tagline} file={`projects/${project.id}.md`}>
   <article class="reading" aria-labelledby="t">
@@ -25,6 +27,12 @@ const { Content } = await render(project);
     <div class="prose"><Content /></div>
     {d.links.length > 0 && (
       <p class="next">{d.links.map((l, i) => <a class:list={["btn", i > 0 && "ghost"]} href={l.href}>{l.label}</a>)}</p>
+    )}
+    {updates.length > 0 && (
+      <section class="project-log" id="log" aria-labelledby="log-t" data-file={`log/${project.id}`}>
+        <h2 id="log-t">Log</h2>
+        <div class="entries">{updates.map((e) => <LogEntry entry={e} />)}</div>
+      </section>
     )}
   </article>
 </Base>
