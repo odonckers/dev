@@ -1,0 +1,30 @@
+---
+import { render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import { projects } from "../../lib";
+import { url } from "../../site";
+
+export async function getStaticPaths() {
+  return (await projects()).map((project) => ({ params: { slug: project.id }, props: { project } }));
+}
+const { project } = Astro.props;
+const d = project.data;
+const { Content } = await render(project);
+---
+<Base title={d.name} description={d.tagline} file={`projects/${project.id}.md`}>
+  <article class="reading" aria-labelledby="t">
+    <header>
+      <p class="back"><a href={url("/projects/")}>projects/</a></p>
+      <h1 id="t">{d.name}</h1>
+      <p class="summary">{d.tagline}</p>
+      <ul class="chips" aria-label="Status and stack">
+        <li>{d.status.toLowerCase()}</li>
+        {d.stack.map((s) => <li>{s}</li>)}
+      </ul>
+    </header>
+    <div class="prose"><Content /></div>
+    {d.links.length > 0 && (
+      <p class="next">{d.links.map((l, i) => <a class:list={["btn", i > 0 && "ghost"]} href={l.href}>{l.label}</a>)}</p>
+    )}
+  </article>
+</Base>

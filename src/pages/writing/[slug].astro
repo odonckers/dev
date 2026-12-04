@@ -1,0 +1,36 @@
+---
+import { render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import { posts } from "../../lib";
+import { url } from "../../site";
+
+export async function getStaticPaths() {
+  const all = await posts();
+  return all.map((post, i) => ({ params: { slug: post.id }, props: { post, next: all[(i + 1) % all.length] } }));
+}
+
+const { post, next } = Astro.props;
+const { Content } = await render(post);
+const date = post.data.published.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+---
+<Base title={post.data.title} description={post.data.summary} file={`writing/${post.id}.md`}>
+  <article class="reading" aria-labelledby="t">
+    <header>
+      <p class="back"><a href={url("/writing/")}>writing/</a></p>
+      <h1 id="t">{post.data.title}</h1>
+      <p class="summary">{post.data.summary}</p>
+      <p class="meta"><time datetime={post.data.published.toISOString().slice(0, 10)}>{date}</time>, {post.data.topics.join(", ").toLowerCase()}</p>
+    </header>
+    <div class="prose"><Content /></div>
+    {post.data.lesson && (
+      <aside class="signoff" aria-labelledby="lesson-t">
+        <h2 id="lesson-t">What I took from it</h2>
+        <p>{post.data.lesson}</p>
+      </aside>
+    )}
+    <nav class="next" aria-label="More writing">
+      <a class="btn ghost" href={url("/writing/")}>All writing</a>
+      {next.id !== post.id && <a class="btn" href={url(`/writing/${next.id}/`)}>Next: {next.data.title}</a>}
+    </nav>
+  </article>
+</Base>

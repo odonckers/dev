@@ -1,0 +1,95 @@
+---
+import Base from "../layouts/Base.astro";
+import PostList from "../components/PostList.astro";
+import ProjectSheet from "../components/ProjectSheet.astro";
+import { posts, projects } from "../lib";
+
+const allPosts = await posts();
+const allProjects = await projects();
+const bets = [
+  { t: "Agents that do the busywork.", p: "Long-running automation that does a team’s repeatable work every day, with versioned instructions, test cases, run logs, and a person’s yes before anything leaves." },
+  { t: "Software that’s a joy to use.", p: "Fast, keyboard-first, local where it can be. Tools you’re done with quickly because nothing got in your way." },
+  { t: "More hours with people.", p: "The point of the first two. Less time at a screen is more time at a table with someone." },
+];
+const run = [
+  { b: "Instructions", s: "versioned and reviewed" },
+  { b: "Test cases", s: "must pass first" },
+  { b: "Run", s: "on a schedule" },
+  { b: "Run log", s: "every step kept" },
+  { b: "Approval", s: "a person says yes", gate: true },
+];
+const keys = [
+  ["j / k", "next or previous section"],
+  ["gg / G", "top or bottom of the page"],
+  [":", "open the command line"],
+  [":e redline", "open a project or post by name, Tab completes"],
+  ["?", "this table"],
+  [":q", "try it"],
+];
+---
+<Base file="README.md" field>
+  <section class="hero wrap enter" slot="field" aria-labelledby="hero-title">
+    <h1 id="hero-title" style="--i:0">Hand the busywork to agents.<br /> Go talk.<span class="cursor" aria-hidden="true"></span></h1>
+    <p class="lead" style="--i:1">Product engineer and architect. I build agentic automation and pleasant software, so people log off sooner.</p>
+    <p class="actions" style="--i:2">
+      <a class="btn" href="#build">See what I’m building</a>
+      <a class="btn ghost" href="#writing">Read how I work</a>
+    </p>
+    <p class="hint" style="--i:3">Press <kbd>j</kbd> to move down and <kbd>:</kbd> for commands.</p>
+  </section>
+
+  <section class="section" id="build" aria-labelledby="build-title" data-file="build.md">
+    <div class="wrap">
+      <h2 id="build-title">What I’m building toward</h2>
+      <p class="intro">Computers took too much of our day. I want them to give it back.</p>
+      <ul class="bets">
+        {bets.map((b) => <li><h3>{b.t}</h3><p>{b.p}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="line" aria-labelledby="line-title" data-file="run.log">
+    <div class="wrap">
+      <h2 id="line-title">Nothing leaves without a person</h2>
+      <p class="intro">Every agent I build runs the same line, and the last step is always a human.</p>
+      <ol class="run">
+        {run.map((r) => <li class:list={[r.gate && "gate"]}><b>{r.b}</b><span>{r.s}</span></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="writing" aria-labelledby="writing-title" data-file="writing/">
+    <div class="wrap">
+      <h2 id="writing-title">How I work</h2>
+      <p class="intro">Four stories from my day job and one essay. In every one, the technology was the easy part.</p>
+      <PostList items={allPosts} brief />
+    </div>
+  </section>
+
+  <section class="section" id="projects" aria-labelledby="projects-title" data-file="projects/">
+    <div class="wrap">
+      <h2 id="projects-title">What’s on my bench</h2>
+      <p class="intro">Apps, a design system and agent tools I build on my own time.</p>
+      <div class="bench">{allProjects.map((p) => <ProjectSheet project={p} brief />)}</div>
+    </div>
+  </section>
+
+  <section class="section" id="keys" aria-labelledby="keys-title" data-file="keys.md">
+    <div class="wrap">
+      <h2 id="keys-title">Built for the keyboard</h2>
+      <div class="keys">
+        <div>
+          <p class="intro">I came up in Neovim and the terminal. Good tools get out of your way, so this site answers to the same keys.</p>
+          <p>If your team cares about that too, we’ll get along.</p>
+          <p><button class="btn ghost" type="button" data-open-cmd>Open the command line</button></p>
+        </div>
+        <table>
+          <caption class="visually-hidden">Keys this page answers to</caption>
+          <tbody>
+            {keys.map(([k, v]) => <tr><th scope="row"><kbd>{k}</kbd></th><td>{v}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</Base>

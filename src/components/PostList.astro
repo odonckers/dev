@@ -1,0 +1,17 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { url } from "../site";
+interface Props { items: CollectionEntry<"writing">[]; brief?: boolean }
+const { items, brief = false } = Astro.props;
+---
+<ol class="posts">
+  {items.map((p) => (
+    <li>
+      <a href={url(`/writing/${p.id}/`)}>
+        <h3>{p.data.title}</h3>
+        {!brief && <p>{p.data.summary}</p>}
+        {!brief && p.data.lesson && <p class="lesson">{p.data.lesson}</p>}
+      </a>
+    </li>
+  ))}
+</ol>
