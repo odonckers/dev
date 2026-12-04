@@ -1,0 +1,23 @@
+{
+  "name": "portfolio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Owen Donckers' portfolio: an Astro site styled with domestic-ui.",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/rss": "4.0.20",
+    "@fontsource-variable/big-shoulders-display": "5.3.0",
+    "@fontsource-variable/source-serif-4": "5.3.1",
+    "astro": "7.4.14",
+    "domestic-ui": "github:odonckers/domestic-ui#378f310217e2d0627d82745de348f50545f9c120"
+  }
+}

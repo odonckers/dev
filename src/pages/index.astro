@@ -1,0 +1,46 @@
+---
+import { getEntry, render } from "astro:content";
+import Base from "../layouts/Base.astro";
+import FactoryLine from "../components/FactoryLine.astro";
+import PostList from "../components/PostList.astro";
+import ProjectSheet from "../components/ProjectSheet.astro";
+import { posts, projects } from "../lib";
+import { url } from "../site";
+
+const allPosts = await posts();
+const allProjects = await projects();
+const interests = await getEntry("pages", "interests");
+const { Content: Interests } = interests ? await render(interests) : { Content: null };
+---
+<Base sheet="1 of 3, Overview">
+  <section class="hero cy" aria-labelledby="hero-title">
+    <h1 id="hero-title">I build software factories.</h1>
+    <p class="lede">
+      Long-running AI automation that does a company's repeatable work every day, the way a production line does. Versioned instructions, test cases, run logs, and a person's approval at every step that matters.
+    </p>
+    <figure>
+      <FactoryLine />
+      <figcaption>One routine from the system I run my own work on. Nothing is sent, spent or deleted until a person signs off.</figcaption>
+    </figure>
+  </section>
+
+  <section class="section" aria-labelledby="writing-title">
+    <h2 id="writing-title">How I work</h2>
+    <p class="intro">Four stories from my day job and one essay. In each story the technology turned out to be the easy part.</p>
+    <PostList items={allPosts} />
+  </section>
+
+  <section class="section" aria-labelledby="projects-title">
+    <h2 id="projects-title">On the bench</h2>
+    <p class="intro">What I build on my own time: a design system, desktop and mobile apps, and the factory I run my life on.</p>
+    <div class="bench">
+      {allProjects.map((p, i) => <ProjectSheet project={p} print={i === 0} />)}
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="interests-title">
+    <h2 id="interests-title">{interests?.data.title}</h2>
+    <div class="interests">{Interests && <Interests />}</div>
+    <p><a href={url("/projects/")} data-button="primary large">See every project</a></p>
+  </section>
+</Base>

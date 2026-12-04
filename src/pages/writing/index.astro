@@ -1,0 +1,15 @@
+---
+import Base from "../../layouts/Base.astro";
+import PostList from "../../components/PostList.astro";
+import { posts } from "../../lib";
+const items = await posts();
+---
+<Base title="Writing" sheet="2 of 3, Writing" description="Stories about the work around the code, and essays on building software factories.">
+  <section class="hero cy" aria-labelledby="t">
+    <h1 id="t">Writing</h1>
+    <p class="lede">Stories about the work around the code: finding the real problem, building the smallest thing that pays for itself, and bringing people along.</p>
+  </section>
+  <section class="section" aria-label="Posts">
+    <PostList items={items} />
+  </section>
+</Base>

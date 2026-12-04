@@ -1,0 +1,11 @@
+---
+import Base from "../layouts/Base.astro";
+import { url } from "../site";
+---
+<Base title="Page not found" sheet="Missing">
+  <section class="hero cy" aria-labelledby="t">
+    <h1 id="t">This sheet isn't in the set.</h1>
+    <p class="lede">The page you asked for doesn't exist or has moved.</p>
+    <p><a href={url("/")} data-button="secondary large">Go to the overview</a></p>
+  </section>
+</Base>

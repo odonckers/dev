@@ -1,0 +1,17 @@
+---
+import Base from "../../layouts/Base.astro";
+import ProjectSheet from "../../components/ProjectSheet.astro";
+import { projects } from "../../lib";
+const items = await projects();
+---
+<Base title="Projects" sheet="3 of 3, Projects" description="Apps, a design system and the AI routines Owen Donckers builds on his own time.">
+  <section class="hero cy" aria-labelledby="t">
+    <h1 id="t">On the bench</h1>
+    <p class="lede">Apps I ship, a design system I'm writing toward the web platform, and the small factory I run my own work on.</p>
+  </section>
+  <section class="section" aria-label="Projects">
+    <div class="bench">
+      {items.map((p, i) => <ProjectSheet project={p} print={i === 0} />)}
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,22 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { url } from "../site";
+import { statusTone } from "../lib";
+interface Props { project: CollectionEntry<"projects">; print?: boolean }
+const { project, print = false } = Astro.props;
+const d = project.data;
+---
+<article class:list={["sheet", print && "is-print"]} data-featured={d.featured || undefined} aria-labelledby={`p-${project.id}`}>
+  <div class="meta">
+    <span data-badge={print ? "outline" : statusTone[d.status]}><span class="visually-hidden">Status: </span>{d.status}</span>
+    {d.draft && <span data-badge="warning">Draft, hidden on the live site</span>}
+  </div>
+  <h3 id={`p-${project.id}`}><a href={url(`/projects/${project.id}/`)}>{d.name}</a></h3>
+  <p class="tagline">{d.tagline}</p>
+  {d.stack.length > 0 && <p class="stack-list">{d.stack.join(", ")}</p>}
+  {d.links.length > 0 && (
+    <p class="links">
+      {d.links.map((l) => <a href={l.href} data-button={print ? "secondary small" : "secondary small"}>{l.label}<span class="visually-hidden"> for {d.name}</span></a>)}
+    </p>
+  )}
+</article>

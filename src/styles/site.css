@@ -1,0 +1,350 @@
+/*
+ * VOICE   Plain and confident: an engineer's working drawing, not a sales page.
+ * IDEA    A cyanotype blueprint of a software factory. Blue paper, white line work,
+ *         and a red pen for the one thing that matters: a person's approval.
+ * PICTURE The production line in the hero: instructions, test cases, run, run log,
+ *         approval. A work item rides the line once and the red pen signs it off.
+ * COLOUR  Prussian cyanotype blue, paper white, redline red. Film grain over all.
+ * TYPE    Big Shoulders Display (industrial signage) for titles; Source Serif 4 for reading.
+ *
+ * domestic-ui does the layout and components. This file only sets its semantic
+ * tokens and adds the few pieces that are this site's own.
+ */
+
+/* ---------- domestic-ui tokens ---------- */
+:root {
+  --cy: light-dark(#17457f, #0c2a4d); /* cyanotype field */
+  --cy-deep: light-dark(#10335f, #081d36);
+  --cy-ink: #f2f6fb; /* line work and text on the cyanotype field */
+  --cy-line: rgb(242 246 251 / 0.5);
+  --cy-faint: rgb(242 246 251 / 0.12);
+  --pen: light-dark(#c4262e, #ff6f68); /* redline red: approvals and nothing else */
+  --pen-on-cy: #ff8a80;
+
+  --dui-font-body: "Source Serif 4 Variable", "Iowan Old Style", Georgia, serif;
+  --dui-font-heading: "Big Shoulders Display Variable", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --dui-font-weight-heading: 750;
+  --dui-letter-spacing-heading: 0.005em;
+  --dui-letter-spacing-display: 0;
+  --dui-line-height-body: 1.6;
+
+  --dui-color-surface: light-dark(#fbfbf8, #071628);
+  --dui-color-surface-raised: light-dark(#f2f4f3, #0b1f36);
+  --dui-color-surface-sunken: light-dark(#e8ecee, #051120);
+  --dui-color-surface-hover: light-dark(#e3e8ec, #10284a);
+  --dui-color-text: light-dark(#0f2745, #e4ecf5);
+  --dui-color-primary: light-dark(#17457f, #e4ecf5);
+  --dui-color-primary-contrast: light-dark(#ffffff, #071628);
+  --dui-color-accent: light-dark(#17457f, #9cc2ee);
+  --dui-color-link-visited: var(--dui-color-link);
+
+  --dui-size-page: 72rem;
+  --dui-measure: 66ch;
+}
+
+/* ---------- film grain ---------- */
+/* Fixed noise over the whole page. It never takes clicks and stops jittering under reduced motion. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.1 -.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: light-dark(0.22, 0.16);
+  mix-blend-mode: overlay;
+  animation: grain 0.9s steps(6) infinite;
+}
+
+@keyframes grain {
+  0% { background-position: 0 0; }
+  20% { background-position: -37px 21px; }
+  40% { background-position: 53px -71px; }
+  60% { background-position: -88px -13px; }
+  80% { background-position: 61px 47px; }
+  100% { background-position: -19px 90px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::after { animation: none; }
+}
+
+html, body { overflow-x: clip; }
+
+/* ---------- the cyanotype field ---------- */
+/* .cy paints a full-bleed blueprint band behind an element in the page column. */
+.cy {
+  position: relative;
+  color: var(--cy-ink);
+  background-color: var(--cy);
+  box-shadow: 0 0 0 100vmax var(--cy);
+  clip-path: inset(0 -100vmax);
+  --dui-color-text: var(--cy-ink);
+  --dui-color-link: var(--cy-ink);
+  --dui-color-border: var(--cy-line);
+  --dui-color-focus: var(--cy-ink);
+}
+
+/* Blueprint grid, faint, on every cyanotype band. */
+.cy::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline: calc(50% - 50vw);
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--cy-faint) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, var(--cy-faint) 1px, transparent 1px) 0 0 / 24px 24px,
+    radial-gradient(ellipse at 50% 40%, transparent 40%, var(--cy-deep) 120%);
+}
+
+.cy :focus-visible { outline-color: var(--cy-ink); }
+
+/* ---------- header ---------- */
+body > header.cy {
+  border-block-end: 1px solid var(--cy-line);
+  isolation: isolate;
+}
+
+.brand {
+  font-family: var(--dui-font-heading);
+  font-weight: 800;
+  font-size: var(--dui-step-2);
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  color: inherit;
+}
+
+header.cy [data-nav] a {
+  font-family: var(--dui-font-heading);
+  font-size: var(--dui-step-1);
+  font-weight: 650;
+  color: var(--cy-ink);
+}
+
+header.cy [data-nav] a[aria-current="page"] {
+  background: transparent;
+  color: var(--cy-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--pen-on-cy);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.3em;
+}
+
+/* ---------- hero ---------- */
+/* A page that opens with a cyanotype hero joins it to the header band. */
+body > main:has(> .hero:first-child) { padding-block-start: 0; }
+
+.hero {
+  isolation: isolate;
+  padding-block: clamp(2.5rem, 6vw, 5rem) clamp(2rem, 4vw, 3.5rem);
+}
+
+.hero h1 {
+  font-size: clamp(3rem, 1.2rem + 7.5vw, 7.5rem);
+  line-height: 0.92;
+  font-weight: 800;
+  max-inline-size: 13ch;
+  margin: 0;
+}
+
+.hero .lede {
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  max-inline-size: 46ch;
+  margin-block-start: var(--dui-space-l);
+}
+
+.hero figure { margin: clamp(2rem, 5vw, 3.5rem) 0 0; }
+
+.hero figcaption {
+  color: inherit;
+  max-inline-size: 60ch;
+  font-size: var(--dui-step--1);
+  opacity: 0.85;
+  margin-block-start: var(--dui-space-s);
+}
+
+/* ---------- the production line drawing ---------- */
+.line { display: block; inline-size: 100%; block-size: auto; overflow: visible; }
+.line--tall { display: none; }
+
+@media (max-width: 40rem) {
+  .line--wide { display: none; }
+  .line--tall { display: block; max-inline-size: 26rem; }
+}
+
+.line text { fill: var(--cy-ink); }
+.line .t { font-family: var(--dui-font-heading); font-weight: 750; font-size: 24px; }
+.line .s { font-family: var(--dui-font-body); font-style: italic; font-size: 15px; opacity: 0.85; }
+.line .rail { stroke: var(--cy-ink); stroke-width: 2; }
+.line .tick { stroke: var(--cy-line); stroke-width: 1.5; }
+.line .box { fill: rgb(242 246 251 / 0.06); stroke: var(--cy-ink); stroke-width: 1.5; }
+.line .gate { stroke-dasharray: 6 5; }
+.line .lamp { fill: transparent; stroke: var(--cy-ink); stroke-width: 1.5; }
+.line .item { fill: var(--cy-ink); }
+.line .pen { fill: none; stroke: var(--pen-on-cy); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+
+/* One orchestrated moment: the item rides the line, each lamp lights as it passes,
+   and the red pen signs off at the gate. It plays once and stays at its end state. */
+.line .item { animation: var(--ride) 5.2s cubic-bezier(.6,0,.3,1) 0.4s both; }
+.line .lamp { animation: lamp 0.3s ease-out both; animation-delay: calc(0.4s + var(--at) * 5.2s); }
+.line .pen { stroke-dasharray: 1; stroke-dashoffset: 1; animation: pen 0.9s ease-in-out 5.5s forwards; }
+.line .pen + .pen { animation-delay: 6.2s; animation-duration: 0.45s; }
+
+@keyframes lamp { from { fill: transparent; } to { fill: var(--cy-ink); } }
+@keyframes pen { to { stroke-dashoffset: 0; } }
+@keyframes ride-x {
+  0%, 10% { transform: translateX(0); }
+  22%, 30% { transform: translateX(180px); }
+  42%, 50% { transform: translateX(360px); }
+  62%, 70% { transform: translateX(540px); }
+  90%, 100% { transform: translateX(750px); }
+}
+@keyframes ride-y {
+  0%, 10% { transform: translateY(0); }
+  22%, 30% { transform: translateY(120px); }
+  42%, 50% { transform: translateY(240px); }
+  62%, 70% { transform: translateY(360px); }
+  90%, 100% { transform: translateY(495px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line .item, .line .lamp, .line .pen { animation-duration: 1ms; animation-delay: 0s; }
+}
+
+/* ---------- sections on paper ---------- */
+.section { padding-block: clamp(3rem, 7vw, 5.5rem) 0; }
+.section > h2 {
+  font-size: clamp(2.25rem, 1.5rem + 3vw, 3.75rem);
+  line-height: 1;
+  margin: 0;
+}
+.section > .intro { max-inline-size: 52ch; color: var(--dui-color-text-muted); }
+
+/* Writing index: large titles, the lesson in red pen underneath. A real list, not cards. */
+.posts { list-style: none; padding: 0; margin-block: var(--dui-space-xl) 0; }
+.posts > li { max-inline-size: none; margin: 0; border-block-start: 1px solid var(--dui-color-border); }
+.posts > li:last-child { border-block-end: 1px solid var(--dui-color-border); }
+.posts a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--dui-space-xs) var(--dui-space-2xl);
+  padding-block: var(--dui-space-l);
+  text-decoration: none;
+  color: inherit;
+}
+.posts a > * { margin: 0; }
+.posts h3 {
+  font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.4rem);
+  line-height: 1.02;
+  grid-row: span 2;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.18em;
+  transition: text-decoration-color var(--dui-motion-duration-normal) var(--dui-motion-easing-standard);
+}
+.posts a:hover h3, .posts a:focus-visible h3 { text-decoration-color: var(--pen); }
+.posts .topics { font-size: var(--dui-step--1); color: var(--dui-color-text-muted); }
+@media (max-width: 48rem) {
+  .posts a { grid-template-columns: minmax(0, 1fr); }
+  .posts h3 { grid-row: auto; }
+}
+
+/* Lessons are the red-pen notes in the margin of each story. */
+.lesson { font-style: italic; color: var(--pen); }
+.lesson::before { content: "✓ "; font-style: normal; font-weight: 700; }
+
+/* Projects: a bench of uneven work, featured pieces wider. */
+.bench {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--dui-space-l);
+  margin-block-start: var(--dui-space-xl);
+}
+.bench > * { margin: 0; }
+.bench > [data-featured] { grid-column: span 3; }
+.bench > :not([data-featured]) { grid-column: span 2; }
+.bench > [data-featured]:first-child { grid-column: span 6; }
+@media (max-width: 56rem) {
+  .bench > [data-featured], .bench > :not([data-featured]), .bench > [data-featured]:first-child { grid-column: span 6; }
+}
+
+.sheet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--dui-space-s);
+  padding: var(--dui-space-l);
+  border: 1px solid var(--dui-color-border);
+  border-radius: 2px;
+  background: var(--dui-color-surface);
+}
+.sheet > * { margin: 0; }
+.sheet h3 { font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem); line-height: 1; }
+.sheet h3 a { color: inherit; text-decoration: none; }
+.sheet h3 a::after { content: ""; position: absolute; inset: 0; }
+.sheet h3 a:hover, .sheet h3 a:focus-visible { text-decoration: underline; text-decoration-color: var(--pen); text-decoration-thickness: 3px; }
+.sheet .stack-list { font-size: var(--dui-step--1); color: var(--dui-color-text-muted); }
+.sheet .meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--dui-space-xs); }
+.sheet .links { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: var(--dui-space-xs); margin-block-start: auto; padding-block-start: var(--dui-space-xs); }
+
+/* The first featured sheet is printed in cyanotype. */
+.sheet.is-print { background: var(--cy); color: var(--cy-ink); border-color: var(--cy); --dui-color-text: var(--cy-ink); --dui-color-text-muted: rgb(242 246 251 / 0.78); --dui-color-border: var(--cy-line); }
+.sheet.is-print h3 { font-size: clamp(2.5rem, 1.5rem + 4vw, 4.5rem); }
+.sheet.is-print .tagline { font-size: var(--dui-step-1); max-inline-size: 48ch; }
+
+/* Interests: Markdown paragraphs flowing into columns. */
+.interests { columns: 2 22rem; column-gap: var(--dui-space-2xl); margin-block-start: var(--dui-space-xl); }
+.interests p { break-inside: avoid; margin: 0 0 var(--dui-space-m); }
+.interests strong { font-family: var(--dui-font-heading); font-size: var(--dui-step-1); font-weight: 750; display: block; }
+
+/* ---------- reading ---------- */
+.reading { max-inline-size: var(--dui-measure); margin-inline: auto; }
+.reading > header { padding-block: clamp(2rem, 6vw, 4rem) var(--dui-space-l); }
+.reading > header > * { margin: 0; }
+.reading > header > * + * { margin-block-start: var(--dui-space-s); }
+.reading h1 { font-size: clamp(2.5rem, 1.4rem + 4.4vw, 4.75rem); line-height: 0.98; font-weight: 800; }
+.reading .summary { font-size: var(--dui-step-1); color: var(--dui-color-text-muted); }
+.prose { font-size: 1.125rem; }
+.prose > * + * { margin-block-start: var(--dui-space-m); }
+.prose > h2 { margin-block-end: calc(-1 * var(--dui-space-xs)); }
+.prose h2 { font-size: clamp(1.6rem, 1.3rem + 1vw, 2.1rem); margin-block-start: var(--dui-space-2xl); }
+.prose li + li { margin-block-start: var(--dui-space-2xs); }
+.signoff {
+  margin-block: var(--dui-space-2xl) 0;
+  padding: var(--dui-space-l) 0 0;
+  border-block-start: 2px solid var(--pen);
+  font-size: var(--dui-step-1);
+}
+.signoff > * { margin: 0; }
+.signoff h2 { font-size: var(--dui-step-0); font-family: var(--dui-font-body); font-weight: 600; color: var(--pen); }
+
+.next { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--dui-space-m); margin-block-start: var(--dui-space-2xl); }
+
+/* ---------- footer: an engineering drawing's title block ---------- */
+body > footer.cy {
+  margin-block-start: clamp(4rem, 8vw, 6rem);
+  padding-block: var(--dui-space-2xl);
+  border-block-start: 0;
+  isolation: isolate;
+}
+.titleblock {
+  display: grid;
+  grid-template-columns: 2fr repeat(3, minmax(0, 1fr));
+  border: 1.5px solid var(--cy-ink);
+  margin: 0;
+}
+.titleblock > div { margin: 0; padding: var(--dui-space-s) var(--dui-space-m); border-inline-start: 1px solid var(--cy-line); }
+.titleblock > div:first-child { border-inline-start: 0; }
+.titleblock dt { font-size: var(--dui-step--1); opacity: 0.8; }
+.titleblock dd { margin: 0; font-family: var(--dui-font-heading); font-size: var(--dui-step-2); font-weight: 700; line-height: 1.15; }
+.titleblock a { color: inherit; }
+@media (max-width: 48rem) {
+  .titleblock { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .titleblock > div:first-child { grid-column: 1 / -1; }
+  .titleblock > div:nth-child(n + 2) { border-block-start: 1px solid var(--cy-line); }
+  .titleblock > div:nth-child(2) { border-inline-start: 0; }
+}
+.colophon { margin-block-start: var(--dui-space-m); font-size: var(--dui-step--1); opacity: 0.85; }

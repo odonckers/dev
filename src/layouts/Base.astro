@@ -1,0 +1,66 @@
+---
+import "domestic-ui/css/domestic.css";
+import "@fontsource-variable/big-shoulders-display";
+import "@fontsource-variable/source-serif-4";
+import "@fontsource-variable/source-serif-4/wght-italic.css";
+import "../styles/site.css";
+import { site, url } from "../site";
+
+interface Props {
+  title?: string;
+  description?: string;
+  sheet: string;
+}
+
+const { title, description = site.description, sheet } = Astro.props;
+const fullTitle = title ? `${title} · ${site.name}` : site.title;
+const path = Astro.url.pathname;
+const nav = [
+  { href: url("/writing/"), label: "Writing" },
+  { href: url("/projects/"), label: "Projects" },
+  { href: site.resume, label: "Résumé" },
+  { href: site.github, label: "GitHub" },
+];
+const built = new Date().toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta name="theme-color" content="#17457f" />
+    <link rel="icon" href={url("/favicon.svg")} type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title="Writing" href={url("/rss.xml")} />
+  </head>
+  <body>
+    <a class="visually-hidden" href="#main">Skip to main content</a>
+    <header class="cy">
+      <a class="brand" href={url("/")}>Owen Donckers</a>
+      <nav aria-label="Main" data-nav="horizontal">
+        <ul>
+          {nav.map((n) => (
+            <li><a href={n.href} aria-current={path.startsWith(n.href) && n.href !== url("/") ? "page" : undefined}>{n.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <footer class="cy">
+      <dl class="titleblock">
+        <div><dt>Drawing</dt><dd>Software factories, and the person who builds them</dd></div>
+        <div><dt>Sheet</dt><dd>{sheet}</dd></div>
+        <div><dt>Drawn by</dt><dd>O. Donckers</dd></div>
+        <div><dt>Revised</dt><dd>{built}</dd></div>
+      </dl>
+      <p class="colophon">
+        Built with <a href="https://astro.build">Astro</a> and my own design system, <a href="https://odonckers.github.io/domestic-ui/">domestic-ui</a>. Posts are Markdown. <a href="https://github.com/odonckers/portfolio">Source on GitHub</a>.
+      </p>
+    </footer>
+  </body>
+</html>
