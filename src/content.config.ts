@@ -33,10 +33,4 @@ const projects = defineCollection({
   }),
 });
 
-// Free-standing Markdown sections of the home page, such as interests.
-const pages = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./src/content/pages" }),
-  schema: z.object({ title: z.string() }),
-});
-
-export const collections = { writing, projects, pages };
+export const collections = { writing, projects };

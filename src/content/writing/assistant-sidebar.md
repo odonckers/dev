@@ -1,6 +1,6 @@
 ---
 title: The sidebar that started a new architecture
-summary: How an AI assistant people actually wanted became the first step toward micro-frontends, without asking any team to change its stack.
+summary: How an AI assistant people asked for became the first step toward micro-frontends, without asking any team to change its stack.
 published: 2026-12-04
 topics: [AI assistant, Micro-frontends, Architecture]
 lesson: Know when to act, and make every step on a long road worth taking on its own.

@@ -4,14 +4,12 @@ import ProjectSheet from "../../components/ProjectSheet.astro";
 import { projects } from "../../lib";
 const items = await projects();
 ---
-<Base title="Projects" sheet="3 of 3, Projects" description="Apps, a design system and the AI routines Owen Donckers builds on his own time.">
-  <section class="hero cy" aria-labelledby="t">
-    <h1 id="t">On the bench</h1>
-    <p class="lede">Apps I ship, a design system I'm writing toward the web platform, and the small factory I run my own work on.</p>
+<Base title="Projects" file="projects/" field description="Apps, a design system and agent tools Owen Donckers builds on his own time.">
+  <section class="pagehead wrap" slot="field" aria-labelledby="t">
+    <h1 id="t">What’s on my bench</h1>
+    <p>Apps I ship, agent tools I run my own life on, and a design system written toward the web platform.</p>
   </section>
-  <section class="section" aria-label="Projects">
-    <div class="bench">
-      {items.map((p, i) => <ProjectSheet project={p} print={i === 0} />)}
-    </div>
+  <section class="section" aria-label="Projects" data-file="projects/">
+    <div class="wrap"><div class="bench">{items.map((p) => <ProjectSheet project={p} />)}</div></div>
   </section>
 </Base>

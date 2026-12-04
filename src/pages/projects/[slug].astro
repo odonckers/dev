@@ -1,7 +1,7 @@
 ---
 import { render } from "astro:content";
 import Base from "../../layouts/Base.astro";
-import { projects, statusTone } from "../../lib";
+import { projects } from "../../lib";
 import { url } from "../../site";
 
 export async function getStaticPaths() {
@@ -11,20 +11,20 @@ const { project } = Astro.props;
 const d = project.data;
 const { Content } = await render(project);
 ---
-<Base title={d.name} description={d.tagline} sheet="3 of 3, Projects">
+<Base title={d.name} description={d.tagline} file={`projects/${project.id}.md`}>
   <article class="reading" aria-labelledby="t">
     <header>
-      <p><a href={url("/projects/")} data-link="quiet">Projects</a></p>
+      <p class="back"><a href={url("/projects/")}>projects/</a></p>
       <h1 id="t">{d.name}</h1>
       <p class="summary">{d.tagline}</p>
-      <p class="cluster">
-        <span data-badge={statusTone[d.status]}><span class="visually-hidden">Status: </span>{d.status}</span>
-        {d.stack.map((s) => <span data-badge="outline">{s}</span>)}
-      </p>
+      <ul class="chips" aria-label="Status and stack">
+        <li>{d.status.toLowerCase()}</li>
+        {d.stack.map((s) => <li>{s}</li>)}
+      </ul>
     </header>
     <div class="prose"><Content /></div>
     {d.links.length > 0 && (
-      <p class="next">{d.links.map((l, i) => <a href={l.href} data-button={i === 0 ? "primary" : "secondary"}>{l.label}</a>)}</p>
+      <p class="next">{d.links.map((l, i) => <a class:list={["btn", i > 0 && "ghost"]} href={l.href}>{l.label}</a>)}</p>
     )}
   </article>
 </Base>

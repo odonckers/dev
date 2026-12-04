@@ -4,12 +4,12 @@ import PostList from "../../components/PostList.astro";
 import { posts } from "../../lib";
 const items = await posts();
 ---
-<Base title="Writing" sheet="2 of 3, Writing" description="Stories about the work around the code, and essays on building software factories.">
-  <section class="hero cy" aria-labelledby="t">
+<Base title="Writing" file="writing/" field description="Stories about the work around the code, and an essay on what agents should do for us.">
+  <section class="pagehead wrap" slot="field" aria-labelledby="t">
     <h1 id="t">Writing</h1>
-    <p class="lede">Stories about the work around the code: finding the real problem, building the smallest thing that pays for itself, and bringing people along.</p>
+    <p>Stories about the work around the code: finding the real problem, building the smallest thing that pays for itself, and bringing people along.</p>
   </section>
-  <section class="section" aria-label="Posts">
-    <PostList items={items} />
+  <section class="section" aria-label="Posts" data-file="writing/">
+    <div class="wrap"><PostList items={items} /></div>
   </section>
 </Base>

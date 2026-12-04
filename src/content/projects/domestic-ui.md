@@ -1,6 +1,6 @@
 ---
 name: domestic-ui
-tagline: A standards-first design system. Write semantic HTML, link one stylesheet, and the page is finished in light and dark. This site is built on it.
+tagline: A standards-first design system. Write semantic HTML, link one stylesheet, and the page is finished in light and dark.
 status: Pre-release
 stack: [HTML, CSS cascade layers, Web components]
 links:
@@ -17,5 +17,3 @@ domestic-ui treats the DOM as the contract. Semantic HTML renders finished with 
 Each of those components names the platform feature that will retire it, so "JavaScript only for interaction" is a plan with an end date, not a slogan. Patterns of our own are written up as explainers, in the shape of a platform proposal.
 
 It is built for people and for agents: an agent that writes plain, correct HTML gets a good-looking page without learning a styling API.
-
-This portfolio uses it as-is and changes only the tokens: the blueprint blue, the red pen and the type.

@@ -13,13 +13,13 @@ const { post, next } = Astro.props;
 const { Content } = await render(post);
 const date = post.data.published.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
 ---
-<Base title={post.data.title} description={post.data.summary} sheet="2 of 3, Writing">
+<Base title={post.data.title} description={post.data.summary} file={`writing/${post.id}.md`}>
   <article class="reading" aria-labelledby="t">
     <header>
-      <p><a href={url("/writing/")} data-link="quiet">Writing</a></p>
+      <p class="back"><a href={url("/writing/")}>writing/</a></p>
       <h1 id="t">{post.data.title}</h1>
       <p class="summary">{post.data.summary}</p>
-      <p data-text="small muted"><time datetime={post.data.published.toISOString().slice(0, 10)}>{date}</time>, {post.data.topics.join(", ")}</p>
+      <p class="meta"><time datetime={post.data.published.toISOString().slice(0, 10)}>{date}</time>, {post.data.topics.join(", ").toLowerCase()}</p>
     </header>
     <div class="prose"><Content /></div>
     {post.data.lesson && (
@@ -29,8 +29,8 @@ const date = post.data.published.toLocaleDateString("en-US", { year: "numeric", 
       </aside>
     )}
     <nav class="next" aria-label="More writing">
-      <a href={url("/writing/")} data-button="secondary">All writing</a>
-      {next.id !== post.id && <a href={url(`/writing/${next.id}/`)} data-button="primary">Next: {next.data.title}</a>}
+      <a class="btn ghost" href={url("/writing/")}>All writing</a>
+      {next.id !== post.id && <a class="btn" href={url(`/writing/${next.id}/`)}>Next: {next.data.title}</a>}
     </nav>
   </article>
 </Base>

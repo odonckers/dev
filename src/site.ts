@@ -1,9 +1,9 @@
 // Facts about Owen used across the site. Change them here, once.
 export const site = {
   name: "Owen Donckers",
-  title: "Owen Donckers builds software factories",
+  title: "Owen Donckers: agents for the busywork, software you enjoy",
   description:
-    "Product engineer and architect building long-running AI automation for the enterprise, run like a production line.",
+    "I build agentic automation and software that's a joy to use, so people spend less time at screens and more time with each other.",
   github: "https://github.com/odonckers",
   // The resumes repo publishes compiled PDFs; point this at the built file once it is live.
   resume: "https://github.com/odonckers/resumes",
