@@ -1,6 +1,6 @@
-# portfolio
+# dev
 
-Owen Donckers' portfolio site: what I want to build, what I hold to, how I work, and what I'm working on right now. Live at [odonckers.github.io/portfolio](https://odonckers.github.io/portfolio/).
+Owen Donckers' portfolio site: what I want to build, what I hold to, how I work, and what I'm working on right now. Live at [odonckers.dev](https://odonckers.dev/).
 
 Built with [Astro](https://astro.build) and plain CSS in `src/styles/site.css`. The page answers to Neovim keys: `j` and `k` move between sections, `:` opens a command line, and `:e now` jumps to the current work.
 
@@ -20,17 +20,17 @@ Built with [Astro](https://astro.build) and plain CSS in `src/styles/site.css`. 
 
 ```sh
 npm ci
-npm run dev       # http://localhost:4321/portfolio/
+npm run dev       # http://localhost:4321/
 npm run build     # writes dist/; DRAFTS=1 includes drafts
 npm run preview
 npm run entry -- log --project redline --status building --title "..."
 ```
 
-`SITE` and `BASE` set the deploy origin and path. They default to GitHub Pages at `https://odonckers.github.io/portfolio/`. For a custom domain, set `BASE=/`.
+`SITE` and `BASE` set the deploy origin and path. They default to the root of `https://odonckers.dev/`. To serve from a subpath, set `BASE`, such as `BASE=/dev`.
 
 ## Deploy
 
-`.github/workflows/deploy.yml` builds every push and pull request, and publishes `main` to GitHub Pages. It also rebuilds daily so entries age on time. `.github/workflows/entry.yml` turns a form or a `repository_dispatch` into a pull request with one new entry.
+`.github/workflows/deploy.yml` builds every push and pull request, and publishes `main` to GitHub Pages at odonckers.dev. It also rebuilds daily so entries age on time. `.github/workflows/entry.yml` turns a form or a `repository_dispatch` into a pull request with one new entry.
 
 ## Design skills
 
