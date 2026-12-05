@@ -24,6 +24,10 @@ Generated from Conventional Commits.
 
 - **projects:** add Remembrancer and OwenOS; first real log and now entries
 
+### Documentation
+
+- **journal:** add odonckers.dev as a project, with write-ups for 2026-12-04 (the Neovim keys and command line) and 2026-12-05 (the sky, the ASCII sun and moon, the journal)
+
 ### Chores
 
 - **deploy:** serve the site from the root of odonckers.dev; the repo is now `odonckers/dev`
