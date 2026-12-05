@@ -4,6 +4,8 @@ tagline: An open source memory platform for AI agents. Any agent can pick up whe
 status: In progress
 stack: [TypeScript, Postgres, MCP, Docker]
 links:
+  - label: Docs
+    href: https://odonckers.github.io/remembrancer/
   - label: Source
     href: https://github.com/odonckers/remembrancer
 order: 2
