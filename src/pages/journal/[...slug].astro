@@ -1,0 +1,55 @@
+---
+import { render } from "astro:content";
+import { Image } from "astro:assets";
+import Base from "../../layouts/Base.astro";
+import { journal, projects, day, iso, minutes } from "../../lib";
+import { url } from "../../site";
+
+export async function getStaticPaths() {
+  const all = await journal();
+  const byId = new Map((await projects()).map((p) => [p.id, p]));
+  return all.map((entry) => {
+    const sameProject = all.filter((e) => e.data.project.id === entry.data.project.id);
+    const i = sameProject.indexOf(entry);
+    return {
+      params: { slug: entry.id },
+      props: { entry, project: byId.get(entry.data.project.id)!, newer: sameProject[i - 1], older: sameProject[i + 1] },
+    };
+  });
+}
+
+const { entry, project, newer, older } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const closed = project.data.source === "closed";
+---
+<Base title={d.title} description={d.summary} file={`journal/${entry.id}.md`}>
+  <article class="reading writeup" aria-labelledby="t">
+    <header>
+      <p class="back"><a href={url("/journal/")}>journal/</a><a href={url(`/projects/${project.id}/`)}>{project.data.name}</a></p>
+      <h1 id="t">{d.title}</h1>
+      <p class="summary">{d.summary}</p>
+      <p class="meta">
+        <time datetime={iso(d.date)}>{day(d.date)}</time>
+        <span class:list={["kind", d.kind]}>{d.kind}</span>
+        <span class:list={["state", d.status]}>{d.status}</span>
+        {closed && <span class="state">closed source</span>}
+        <span>{minutes(entry.body)} min read</span>
+      </p>
+    </header>
+    {d.cover && (
+      <figure class="cover-figure">
+        <Image src={d.cover} alt={d.coverAlt!} widths={[720, 1280, 1600]} sizes="(max-width: 60rem) 100vw, 56rem" loading="eager" />
+      </figure>
+    )}
+    <div class="prose"><Content /></div>
+    {d.links.length > 0 && <p class="links">{d.links.map((l) => <a href={l.href}>{l.label}</a>)}</p>}
+    {d.by === "routine" && (
+      <p class="provenance">Drafted at the end of the day by an agent from the day’s commits and notes, then read, edited and merged by me.</p>
+    )}
+    <nav class="next" aria-label={`More from ${project.data.name}`}>
+      {older ? <a class="btn ghost" href={url(`/journal/${older.id}/`)}>Earlier: {older.data.title}</a> : <a class="btn ghost" href={url(`/projects/${project.id}/`)}>About {project.data.name}</a>}
+      {newer && <a class="btn" href={url(`/journal/${newer.id}/`)}>Later: {newer.data.title}</a>}
+    </nav>
+  </article>
+</Base>

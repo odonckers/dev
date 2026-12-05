@@ -20,32 +20,50 @@ const writing = defineCollection({
 // Things Owen builds. One Markdown file per project in src/content/projects/.
 const projects = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/projects" }),
-  schema: z.object({
-    name: z.string(),
-    tagline: z.string(),
-    status: z.enum(["Shipping", "Pre-release", "In progress", "Concept", "Running"]),
-    stack: z.array(z.string()).default([]),
-    links: z.array(z.object({ label: z.string(), href: z.string().url() })).default([]),
-    featured: z.boolean().default(false),
-    order: z.number().default(100),
-    // Drafts build locally but stay off the live site until Owen says they can be public.
-    draft: z.boolean().default(false),
-  }),
+  schema: ({ image }) =>
+    z.object({
+      name: z.string(),
+      tagline: z.string(),
+      status: z.enum(["Shipping", "Pre-release", "In progress", "Concept", "Running"]),
+      stack: z.array(z.string()).default([]),
+      links: z.array(z.object({ label: z.string(), href: z.string().url() })).default([]),
+      // open: the source is public. closed: a private repo, written about in the open but never linked or quoted.
+      source: z.enum(["open", "closed"]).default("open"),
+      // GitHub repos ("owner/name") whose daily work the journal routine writes up under this project.
+      repos: z.array(z.string().regex(/^[\w.-]+\/[\w.-]+$/, "use owner/name")).default([]),
+      // A picture of the thing itself: a screenshot, a diagram, a photo. Kept beside the file.
+      cover: image().optional(),
+      coverAlt: z.string().optional(),
+      featured: z.boolean().default(false),
+      order: z.number().default(100),
+      // Drafts build locally but stay off the live site until Owen says they can be public.
+      draft: z.boolean().default(false),
+    }).refine((d) => !d.cover || d.coverAlt, { message: "a cover needs coverAlt", path: ["coverAlt"] }),
 });
 
-// What Owen did on a project, one Markdown file per update in src/content/log/.
-// Written by hand, by an agent in another repo, or by scripts/entry.mjs. CONTRIBUTING.md is the spec.
-const log = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./src/content/log" }),
-  schema: z.object({
-    // Must name a file in src/content/projects/, so only listed projects reach the site.
-    project: reference("projects"),
-    date: z.coerce.date(),
-    status: z.enum(["building", "shipped", "paused", "done"]),
-    title: z.string().min(3).max(100),
-    links: z.array(z.object({ label: z.string(), href: z.string().url() })).default([]),
-    draft: z.boolean().default(false),
-  }),
+// What Owen worked on, one write-up per project per day, in src/content/journal/.
+// Each write-up is a folder: index.md plus any pictures it uses. CONTRIBUTING.md is the spec.
+const journal = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/journal" }),
+  schema: ({ image }) =>
+    z.object({
+      // Must name a file in src/content/projects/, so only listed projects reach the site.
+      project: reference("projects"),
+      date: z.coerce.date(),
+      title: z.string().min(3).max(90),
+      // One or two sentences: the hook on cards, in feeds and in link previews.
+      summary: z.string().min(20).max(280),
+      // What kind of day it was.
+      kind: z.enum(["spike", "build", "fix", "ship", "research", "design"]),
+      // Where the project stands after this day.
+      status: z.enum(["building", "shipped", "paused", "done"]),
+      // hand: Owen wrote it. routine: the daily routine drafted it from the day's work and Owen merged it.
+      by: z.enum(["hand", "routine"]).default("hand"),
+      cover: image().optional(),
+      coverAlt: z.string().optional(),
+      links: z.array(z.object({ label: z.string(), href: z.string().url() })).default([]),
+      draft: z.boolean().default(false),
+    }).refine((d) => !d.cover || d.coverAlt, { message: "a cover needs coverAlt", path: ["coverAlt"] }),
 });
 
 // What Owen is reading, studying and curious about, one file per item in src/content/now/.
@@ -75,4 +93,4 @@ const values = defineCollection({
   }),
 });
 
-export const collections = { writing, projects, log, now, values };
+export const collections = { writing, projects, journal, now, values };

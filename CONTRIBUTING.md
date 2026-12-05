@@ -1,47 +1,127 @@
-# Adding to the site
+# Writing for the site
 
-Most changes here are one new Markdown file. This page is the full spec, so a person or an agent can file an entry with no other context.
+Most changes here are one Markdown file. This page is the whole spec, so Owen, or an agent with no other context, can add to the site.
 
 ## The rules
 
-- **One file per entry.** Never edit someone else's entry to add news. Write a new one.
-- **Public facts only.** Write what anyone may read: what was built, shipped or learned. Leave out clients, coworkers, private projects, personal life, secrets and numbers you can't point to.
+- **Public facts only.** The repo and the site are public. Leave out secrets, personal life, clients, employers and other people, and any number you can't point to.
+- **Closed source, open thinking.** A project with `source: closed` gets write-ups like any other, but no code, file paths, internal names, repo links, customers, prices or revenue.
 - **Plain words.** Short sentences, active voice, no hype. Say what changed and why it matters.
-- **Every entry arrives as a pull request.** Owen merges it. Nothing goes live without that.
-- **The build is the check.** A wrong field fails `npm run build` with a message that says which file and field.
+- **Owen merges.** Anything an agent writes arrives as a pull request. Nothing goes live without his yes.
+- **The build is the check.** A wrong field fails `npm run build` with a message naming the file and field.
 
-## Log entry: what happened on a project
+## Journal write-ups
 
-Path: `src/content/log/YYYY-MM-DD-<project>-<short-title>.md`
+One write-up per project for each day it changed. Each is a folder, so its pictures sit beside it:
+
+```
+src/content/journal/2026-12-04-remembrancer/
+  index.md
+  docs-site.png
+  try-the-rule.png
+```
+
+Start one with:
+
+```sh
+npm run new -- journal remembrancer "From a name to version 0.1"
+```
+
+### Fields
 
 ```markdown
 ---
-project: redline            # required. A file name in src/content/projects/, without .md
-date: 2026-12-04            # required. The day the work happened, YYYY-MM-DD
-status: shipped             # required. building | shipped | paused | done
-title: "Saved searches"     # required. One plain line, 100 characters or fewer
-links:                      # optional
-  - label: "PR 12"
-    href: "https://github.com/odonckers/redline/pull/12"
+project: remembrancer        # required. A file name in src/content/projects/, without .md
+date: 2026-12-04             # required. The day of the work, YYYY-MM-DD, New York time
+title: "From a name to version 0.1"   # required. 90 characters or fewer
+summary: "One or two sentences that make someone want to read on."   # required. 20 to 280 characters
+kind: build                  # required. spike | build | fix | ship | research | design
+status: building             # required. building | shipped | paused | done
+by: hand                     # optional. hand (default) or routine, if the daily routine drafted it
+cover: ./docs-site.png       # optional. A picture in this folder, shown on cards and at the top
+coverAlt: "What the picture shows"    # required with cover
+links:                       # optional. PRs, docs, releases. Never for closed-source repos
+  - label: "PR 1"
+    href: "https://github.com/odonckers/remembrancer/pull/1"
+draft: true                  # optional. Shows in npm run dev only
 ---
-
-Optional body: one to three sentences of Markdown on what changed and why.
 ```
 
-`status` describes the project after this update:
+`kind` is the kind of day:
 
-| Status | Meaning |
+| Kind | Use it for |
 | --- | --- |
-| `building` | Work is under way. |
-| `shipped` | Something went out to users. |
-| `paused` | Set down for now, on purpose. |
-| `done` | Finished. The project leaves the home page. |
+| `spike` | A quick experiment to answer one question. |
+| `build` | New capability. |
+| `fix` | Bugs, review findings, hardening. |
+| `ship` | Something went out to users. |
+| `research` | Reading, comparing, deciding. |
+| `design` | The shape of the thing: interfaces, models, flows. |
 
-The `project` must already have a file in `src/content/projects/`. To log a new project, add its project file first, in the same pull request, with `draft: true` until Owen says it can be public.
+`status` is where the project stands after the day. `done` takes it off the home page.
 
-## Now entry: reading, studying, curious about
+### The body
 
-Path: `src/content/now/<short-title>.md`
+Write it for a curious engineer who has never seen the project. A good write-up answers three things:
+
+1. **Why.** Open with the problem or the question. Not "Today I worked on".
+2. **What.** What changed, in plain words. Technical detail is welcome when you explain it.
+3. **What it took.** The trade-off, the bug, the dead end, the review that caught something.
+
+Use `##` headings when it runs past a few paragraphs. End with what's next, in a line or two.
+
+### Diagrams
+
+Any fenced block marked `mermaid` becomes a diagram, drawn in the site's colours in light and dark:
+
+````markdown
+```mermaid
+flowchart LR
+  A[Agent asks] --> B{Allowed?}
+  B -- yes --> C[Memory]
+  B -- no --> D[Not found]
+```
+````
+
+Flowcharts, sequence, state and class diagrams all work. Keep labels short; use `<br/>` to break a long one. With scripting off, the reader sees the source text.
+
+### Pictures
+
+Put the file in the write-up's folder and link it relatively. The build resizes it and serves WebP.
+
+```markdown
+![The dashboard after the change, with three agents listed](./dashboard.png)
+*An optional caption, in italics on the line straight after the picture.*
+```
+
+- Alt text says what the picture shows, for someone who can't see it.
+- Screenshots: 1280×800 at 2× pixel density, PNG, cropped to what changed, sample data only.
+- Set your best picture as `cover`, so the home page card shows it.
+
+## Projects
+
+Path: `src/content/projects/<name>.md`. The file name is the id write-ups use.
+
+| Field | Notes |
+| --- | --- |
+| `name`, `tagline` | Required. |
+| `status` | `Shipping`, `Pre-release`, `In progress`, `Concept` or `Running`. |
+| `stack` | List of short names. |
+| `links` | `label` and `href`. Leave empty for closed source. |
+| `source` | `open` (default) or `closed`. |
+| `repos` | GitHub repos as `owner/name`. The daily routine only writes up work in these. |
+| `cover`, `coverAlt` | A picture beside the file, shown on the project page and its card. |
+| `featured`, `order`, `draft` | Order on the bench. A draft project hides its write-ups too. |
+
+The body is a few paragraphs: what it is, the problem, how it works.
+
+To add a new project, add its file with `draft: true` in the same pull request as its first write-up. Owen removes the line when it can be public.
+
+## Now: reading, studying, curious about
+
+```sh
+npm run new -- now reading "A Pattern Language" --by "Christopher Alexander"
+```
 
 ```markdown
 ---
@@ -49,55 +129,22 @@ kind: reading               # required. reading | studying | curious
 title: "A Pattern Language" # required. 100 characters or fewer
 by: "Christopher Alexander" # optional
 href: "https://..."         # optional
-since: 2026-12-01           # required. When it started, YYYY-MM-DD
+since: 2026-12-01           # required
 done: 2026-12-20            # optional. Add it when finished; never delete the file
 ---
 
-Optional: one line on why it's worth the time.
+One line on why it's worth the time.
 ```
 
-## How entries age
+## How things age
 
 The site rebuilds every day, so ages stay true without a commit.
 
-- A project with no update in **30 days** shows as quiet.
-- After **90 days**, or once its latest status is `done`, it leaves the home page. Its updates stay on `/log/` and on its project page.
-- A finished book or course stays on the home page for **30 days**, and on `/now/` for good.
+- A project with no write-up in **30 days** shows as quiet.
+- After **90 days**, or once its latest status is `done`, it leaves the home page. Its write-ups stay on `/journal/` and its project page.
+- A finished book stays on the home page for **30 days**, and on `/now/` for good.
 
 The numbers live in `src/lib.ts`.
-
-## Three ways to file an entry
-
-**1. Write the file.** By hand or from an agent session with access to this repo: add the file on a branch and open a pull request. Use `draft: true` to see it in `npm run dev` without publishing it.
-
-**2. Use the script.** It checks every field and writes the file for you:
-
-```sh
-npm run entry -- log --project redline --status shipped --title "Saved searches" --link "PR 12=https://github.com/odonckers/redline/pull/12"
-npm run entry -- now --kind reading --title "A Pattern Language" --by "Christopher Alexander"
-```
-
-**3. Use the workflow.** The `entry` workflow writes the file, builds the site, and opens a pull request.
-
-- From GitHub: Actions, entry, Run workflow. It works from a phone.
-- From another repo's workflow, send a `repository_dispatch`. The other repo needs a secret holding a fine-grained token with **Contents: read and write** on this repo only:
-
-```yaml
-- name: Log this release on the portfolio
-  env:
-    GH_TOKEN: ${{ secrets.PORTFOLIO_TOKEN }}
-  run: |
-    gh api repos/odonckers/dev/dispatches \
-      -f event_type=portfolio-entry \
-      -f "client_payload[type]=log" \
-      -f "client_payload[project]=redline" \
-      -f "client_payload[status]=shipped" \
-      -f "client_payload[title]=Released ${{ github.ref_name }}" \
-      -f "client_payload[link]=Release notes=${{ github.server_url }}/${{ github.repository }}/releases/tag/${{ github.ref_name }}" \
-      -f "client_payload[source]=${{ github.repository }}"
-```
-
-The payload takes the same fields as the script: `type`, `project`, `status`, `kind`, `title`, `body`, `link`, `by`, `href`, `date`, plus `source`, which names the sender in the pull request.
 
 ## Other content
 
@@ -105,10 +152,9 @@ The payload takes the same fields as the script: `type`, `project`, `status`, `k
 | --- | --- | --- |
 | Values | `src/content/values/` | `title`, `story` (a file name in `writing/`), `order`, `draft` |
 | Writing | `src/content/writing/` | `title`, `summary`, `published`, `topics`, `lesson`, `order`, `draft` |
-| Projects | `src/content/projects/` | `name`, `tagline`, `status`, `stack`, `links`, `featured`, `order`, `draft` |
 
 The schema for all of it is `src/content.config.ts`.
 
 ## Commits
 
-Lowercase [Conventional Commits](https://www.conventionalcommits.org/). Entries use `docs(log): ...` or `docs(now): ...`. `CHANGELOG.md` is built from the commit history.
+Lowercase [Conventional Commits](https://www.conventionalcommits.org/). Write-ups use `docs(journal): ...`, reading uses `docs(now): ...`. `CHANGELOG.md` is built from the commit history.

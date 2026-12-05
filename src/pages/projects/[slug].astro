@@ -1,7 +1,8 @@
 ---
 import { render } from "astro:content";
 import Base from "../../layouts/Base.astro";
-import LogEntry from "../../components/LogEntry.astro";
+import { Image } from "astro:assets";
+import JournalCard from "../../components/JournalCard.astro";
 import { projects, threads } from "../../lib";
 import { url } from "../../site";
 
@@ -21,17 +22,23 @@ const updates = (await threads()).find((t) => t.project.id === project.id)?.upda
       <p class="summary">{d.tagline}</p>
       <ul class="chips" aria-label="Status and stack">
         <li>{d.status.toLowerCase()}</li>
+        {d.source === "closed" && <li>closed source</li>}
         {d.stack.map((s) => <li>{s}</li>)}
       </ul>
     </header>
+    {d.cover && (
+      <figure class="cover-figure">
+        <Image src={d.cover} alt={d.coverAlt!} widths={[720, 1280, 1600]} sizes="(max-width: 60rem) 100vw, 56rem" loading="eager" />
+      </figure>
+    )}
     <div class="prose"><Content /></div>
     {d.links.length > 0 && (
       <p class="next">{d.links.map((l, i) => <a class:list={["btn", i > 0 && "ghost"]} href={l.href}>{l.label}</a>)}</p>
     )}
     {updates.length > 0 && (
-      <section class="project-log" id="log" aria-labelledby="log-t" data-file={`log/${project.id}`}>
-        <h2 id="log-t">Log</h2>
-        <div class="entries">{updates.map((e) => <LogEntry entry={e} />)}</div>
+      <section class="project-log" id="journal" aria-labelledby="log-t" data-file={`journal/${project.id}`}>
+        <h2 id="log-t">Journal</h2>
+        <div class="cards stack">{updates.map((e) => <JournalCard entry={e} />)}</div>
       </section>
     )}
   </article>

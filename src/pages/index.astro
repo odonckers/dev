@@ -2,18 +2,18 @@
 import Base from "../layouts/Base.astro";
 import PostList from "../components/PostList.astro";
 import ProjectSheet from "../components/ProjectSheet.astro";
-import ThreadList from "../components/ThreadList.astro";
+import JournalCard from "../components/JournalCard.astro";
 import NowList from "../components/NowList.astro";
 import ValueList from "../components/ValueList.astro";
-import { posts, projects, threads, nowItems, values, lastUpdated, day, iso } from "../lib";
+import { posts, projects, journal, nowItems, values, day, iso } from "../lib";
 import { url } from "../site";
 
 const allPosts = await posts();
 const allProjects = await projects();
 const allValues = await values();
-const open = (await threads()).filter((t) => t.freshness !== "archived").slice(0, 5);
+const latest = (await journal()).slice(0, 3);
+const names = new Map(allProjects.map((p) => [p.id, p.data.name]));
 const { current, recent } = await nowItems();
-const updated = await lastUpdated();
 const bets = [
   { t: "Agents that do the busywork.", p: "Long-running automation that does a team’s repeatable work every day, with versioned instructions, test cases, run logs, and a person’s yes before anything leaves." },
   { t: "Software that’s a joy to use.", p: "Fast, keyboard-first, local where it can be. Tools you’re done with quickly because nothing got in your way." },
@@ -30,6 +30,7 @@ const keys = [
   ["j / k", "next or previous section"],
   ["gg / G", "top or bottom of the page"],
   [":", "open the command line"],
+  [":e journal", "what I worked on each day, and why"],
   [":e now", "what I’m building and reading right now"],
   [":e redline", "open a project or post by name, Tab completes"],
   ["?", "this table"],
@@ -56,6 +57,27 @@ const keys = [
       </ul>
     </div>
   </section>
+
+  {latest.length > 0 && (
+    <section class="section" id="wip" aria-labelledby="wip-title" data-file="journal/">
+      <div class="wrap">
+        <h2 id="wip-title">What I’m working on</h2>
+        <p class="intro">I work in the open. At the end of any day a project moves, it gets a write-up: what I did, why, and what it took.{latest[0] && <> Last one <time datetime={iso(latest[0].data.date)}>{day(latest[0].data.date)}</time>.</>}</p>
+        <div class="cards lead">{latest.map((e) => <JournalCard entry={e} projectName={names.get(e.data.project.id)} />)}</div>
+        <p class="actions"><a class="btn ghost" href={url("/journal/")}>Read the journal</a></p>
+      </div>
+    </section>
+  )}
+
+  {(current.length > 0 || recent.length > 0) && (
+    <section class="section" id="now" aria-labelledby="now-title" data-file="now.md">
+      <div class="wrap">
+        <h2 id="now-title">What I’m reading and studying</h2>
+        <NowList items={current} finished={recent} />
+        <p class="actions"><a class="btn ghost" href={url("/now/")}>See everything I’m on</a></p>
+      </div>
+    </section>
+  )}
 
   {allValues.length > 0 && (
     <section class="section" id="values" aria-labelledby="values-title" data-file="values.md">
@@ -84,27 +106,6 @@ const keys = [
       <PostList items={allPosts} brief />
     </div>
   </section>
-
-  {open.length > 0 && (
-    <section class="section" id="wip" aria-labelledby="wip-title" data-file="wip/">
-      <div class="wrap">
-        <h2 id="wip-title">What I’m building now</h2>
-        <p class="intro">Filed from the projects as the work happens.{updated && <> Last update <time datetime={iso(updated)}>{day(updated)}</time>.</>}</p>
-        <ThreadList threads={open} />
-        <p class="actions"><a class="btn ghost" href={url("/log/")}>Read the full log</a></p>
-      </div>
-    </section>
-  )}
-
-  {(current.length > 0 || recent.length > 0) && (
-    <section class="section" id="now" aria-labelledby="now-title" data-file="now.md">
-      <div class="wrap">
-        <h2 id="now-title">What I’m reading and studying</h2>
-        <NowList items={current} finished={recent} />
-        <p class="actions"><a class="btn ghost" href={url("/now/")}>See everything I’m on</a></p>
-      </div>
-    </section>
-  )}
 
   <section class="section" id="projects" aria-labelledby="projects-title" data-file="projects/">
     <div class="wrap">

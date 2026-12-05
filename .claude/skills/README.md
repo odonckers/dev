@@ -16,3 +16,7 @@ npm run build && node .claude/skills/taste-skill/scripts/copy-lint.mjs dist/inde
 ```
 
 To update, run `scripts/update-skills.sh`, read the diff, and commit it as `chore(skills): update design skills`.
+
+## Daily journal
+
+`daily-journal/` is this repo's own skill, not a copy. It is the procedure the end-of-day routine follows to write journal entries. Run it by hand by asking Claude Code to "write up today".
