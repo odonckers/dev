@@ -4,13 +4,14 @@ import "@fontsource/commit-mono/700.css";
 import "@fontsource-variable/atkinson-hyperlegible-next";
 import "../styles/site.css";
 import { site, url } from "../site";
-import { posts, projects, journal } from "../lib";
+import { posts, projects } from "../lib";
+import sky from "../sky.js?raw";
 
 interface Props {
   title?: string;
   description?: string;
   file: string; // what the statusline shows for this page
-  field?: boolean; // the header sits on the yellow field
+  field?: boolean; // the header sits on the field, whose colour follows the clock
 }
 
 const { title, description = site.description, file, field = false } = Astro.props;
@@ -24,8 +25,6 @@ const nav = [
   { href: site.resume, label: "résumé" },
   { href: site.github, label: "github" },
 ];
-// Words that surface in the header's moving background: project names and the latest write-up titles.
-const asciiWords = [...(await projects()).map((p) => p.data.name), ...(await journal()).slice(0, 6).map((e) => e.data.title)].join(" · ");
 // Targets the command line can open with :e, built from the Markdown collections.
 const targets = Object.fromEntries([
   ["home", url("/")],
@@ -49,6 +48,7 @@ const targets = Object.fromEntries([
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta name="theme-color" content="#f5cf3a" />
+    <script is:inline set:html={sky} />
     <link rel="icon" href={url("/favicon.svg")} type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title="Writing" href={url("/rss.xml")} />
     <link rel="alternate" type="application/rss+xml" title="Journal" href={url("/journal.xml")} />
@@ -56,7 +56,7 @@ const targets = Object.fromEntries([
   <body>
     <a class="skip" href="#main">Skip to main content</a>
     <div class:list={[field && "field", field && "alive"]}>
-      {field && <pre class="ascii" aria-hidden="true" data-ascii data-words={asciiWords}></pre>}
+      {field && <pre class="ascii" aria-hidden="true" data-ascii></pre>}
       <header class="top wrap">
         <a class="name" href={url("/")}>owen donckers</a>
         <nav aria-label="Main">
@@ -102,7 +102,7 @@ const targets = Object.fromEntries([
         <label for="cmd">:</label>
         <input id="cmd" name="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" list="cmd-list" />
         <datalist id="cmd-list">
-          {["help", "now", "journal", "writing", "projects", "home", "q", ...Object.keys(targets).map((t) => `e ${t}`)].map((c) => <option value={c} />)}
+          {["help", "now", "journal", "writing", "projects", "home", "time", "q", ...Object.keys(targets).map((t) => `e ${t}`)].map((c) => <option value={c} />)}
         </datalist>
       </form>
       <p class="complete">Try <code>help</code>, <code>e journal</code>, <code>e redline</code> or <code>q</code>. Tab completes.</p>
