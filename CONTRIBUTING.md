@@ -153,6 +153,48 @@ done: 2026-12-20            # optional. Add it when finished; never delete the f
 One line on why it's worth the time.
 ```
 
+## Home page sections
+
+Every section of the home page is one Markdown file in `src/content/home/`. The page holds no words of its own.
+
+- **The file name is the section's anchor.** `build.md` is `#build`. Rename it and update any `href: "#build"` that points at it.
+- **`order` sets its place.** Lower comes first. The hero is `0`.
+- **The body is the words under the heading.** The first paragraph reads as the intro; any more read as plain text.
+- **`draft: true` hides a section** from the live site. Delete the file to drop it for good.
+- A section fed by a collection hides by itself while that collection is empty.
+
+```yaml
+---
+title: What I’m building toward   # the heading. For the hero, each line of a |- block is its own line
+order: 1
+shows: points                     # what fills the section, below
+file: build.md                    # optional. The name the statusline shows; defaults to <anchor>.md
+items:                            # for points, steps and keys
+  - title: Agents that do the busywork.
+    text: Long-running automation that does a team’s repeatable work.
+actions:                          # optional buttons under the section
+  - label: Read the journal
+    href: /journal/               # a site path or an anchor like "#build"
+---
+
+Computers took too much of our day. I want them to give it back.
+```
+
+| `shows` | Fills the section with |
+| --- | --- |
+| `text` | only the body |
+| `hero` | the first screen on the yellow field: title, body as the lead, actions as buttons |
+| `points` | `items` as statement beside reason |
+| `steps` | `items` as a numbered line; `gate: true` marks the step a person approves |
+| `journal` | the three latest write-ups, plus the date of the last one |
+| `now` | what I'm reading and studying, from `src/content/now/` |
+| `values` | everything in `src/content/values/` |
+| `writing` | the posts in `src/content/writing/` |
+| `projects` | the projects in `src/content/projects/` |
+| `keys` | `items` as a table of keys (`title`) and what they do (`text`), beside the body |
+
+To add a section, copy a file, give it a new name and `order`, and pick `shows`. A new kind of section needs a line in `src/pages/index.astro`.
+
 ## How things age
 
 The site rebuilds every day, so ages stay true without a commit.

@@ -16,6 +16,11 @@ export async function values(): Promise<CollectionEntry<"values">[]> {
   return (await getCollection("values", visible)).sort((a, b) => a.data.order - b.data.order);
 }
 
+/** The home page's sections, in order. A draft section hides from the live site. */
+export async function homeSections(): Promise<CollectionEntry<"home">[]> {
+  return (await getCollection("home", visible)).sort((a, b) => a.data.order - b.data.order || a.id.localeCompare(b.id));
+}
+
 // ---------- freshness ----------
 // Ages count from the build. The deploy workflow rebuilds daily, so they hold without a commit.
 export const builtAt = new Date();

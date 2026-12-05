@@ -235,6 +235,11 @@ kbd {
 main[data-file="README.md"] > .section { display: flex; flex-direction: column; justify-content: center; min-block-size: calc(100svh - var(--bar-h)); }
 .section > .wrap > * + * { margin-block-start: var(--space-lg); }
 .intro { max-inline-size: 52ch; font-size: var(--text-lead); line-height: 1.45; color: var(--color-ink-2); }
+/* A home section's own words, from src/content/home/: the first paragraph leads, the rest read as body. */
+.say > * { max-inline-size: 52ch; }
+.say > * + * { margin-block-start: var(--space-md); }
+.say > :first-child { font-size: var(--text-lead); line-height: 1.45; color: var(--color-ink-2); }
+.hero .lead > * + * { margin-block-start: var(--space-md); }
 
 /* What I'm building toward: three bets, statement beside reason. */
 .bets { list-style: none; }
@@ -385,7 +390,7 @@ main[data-file="README.md"] > .section { display: flex; flex-direction: column; 
 
 /* Keys: the nod to Neovim, and a working table of what the page answers to. */
 .keys { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-2xl); align-items: start; }
-.keys p + p, .keys p + .btn { margin-block-start: var(--space-md); }
+.keys p + p, .keys p + .btn, .keys .say + p { margin-block-start: var(--space-md); }
 .keys table { font-variant-numeric: tabular-nums; inline-size: 100%; border-collapse: collapse; font-size: var(--text-sm); }
 .keys th, .keys td { padding: var(--space-sm) var(--space-md) var(--space-sm) 0; border-block-end: 1px solid var(--color-rule); text-align: start; vertical-align: baseline; font-weight: 400; }
 .keys th { white-space: nowrap; }

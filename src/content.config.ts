@@ -93,4 +93,22 @@ const values = defineCollection({
   }),
 });
 
-export const collections = { writing, projects, journal, now, values };
+// The home page, one Markdown file per section in src/content/home/. The file name is the section's #anchor,
+// `order` sets its place, and the body is the words under its heading. `shows` picks what fills the rest.
+const home = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/home" }),
+  schema: z.object({
+    title: z.string(),
+    order: z.number(),
+    shows: z.enum(["hero", "text", "points", "steps", "journal", "now", "values", "writing", "projects", "keys"]).default("text"),
+    // For points, steps and keys: the rows themselves. `gate` marks the step a person must approve.
+    items: z.array(z.object({ title: z.string(), text: z.string().default(""), gate: z.boolean().default(false) })).default([]),
+    // Buttons under the section. A path like /journal/ or an anchor like #build.
+    actions: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
+    // The name the statusline shows while this section is on screen.
+    file: z.string().optional(),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { writing, projects, journal, now, values, home };
