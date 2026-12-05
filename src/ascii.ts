@@ -1,14 +1,12 @@
 // The header's living background: a field of characters that drifts like weather, faded in from the right.
 // A steady sun by day or moon by night sits in it, and the pulse ripples out from there.
 // Where the field runs dense, words from the journal surface and scroll past.
-// Day and night come from <html data-hour>, set by src/sky.js, which also colours the field.
+// Day and night come from <html data-sun>, set by src/sky.js from the reader's sunrise and sunset.
 // Decoration only: aria-hidden, paused off screen, one still frame for reduced motion.
 
 const RAMP = " .·:-~=+*";
 const FPS = 12;
 const DISC = "-=+*#%@";
-const RISE = 6.5; // in step with the colours in src/sky.js
-const SET = 18.75;
 
 export function startAscii() {
   const el = document.querySelector<HTMLPreElement>("[data-ascii]");
@@ -35,8 +33,7 @@ export function startAscii() {
   };
 
   const frame = (t: number) => {
-    const h = parseFloat(document.documentElement.dataset.hour ?? "") || new Date().getHours();
-    const day = h >= RISE && h < SET;
+    const day = document.documentElement.dataset.sun !== "night";
     // The sun or moon: right of the headline, high on wide screens; lower on phones, where the top is masked.
     const narrow = cols < 90;
     const bx = cols * (narrow ? 0.74 : 0.84);

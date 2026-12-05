@@ -6,7 +6,7 @@ Generated from Conventional Commits.
 
 ### Features
 
-- **sky:** the field follows the reader's clock: navy at night, purple before dawn, lilac in the morning, yellow by day, coral at sunset and plum at dusk; preview any hour with `?at=21:30` or `:time 21`
+- **sky:** the field follows the sun where the reader is: sunrise and sunset come from their time zone (no location prompt), with a colour stop at every 0.1 of the day and of the night, blended in between: lilac at sunrise, yellow by day, coral at sunset, plum, navy through the night and purple before dawn; preview any hour with `?at=21:30` or `:time 21`; `node scripts/zones.mjs` refreshes the zone map
 - **header:** a steady sun by day or crescent moon by night sits in the ASCII field, and the pulse ripples out from it; the pointer no longer moves the ripple
 
 - **journal:** daily write-ups replace the one-line log: one folder per project per day, with Markdown, Mermaid diagrams and pictures, on the home page, `/journal/`, each project page and `/journal.xml`; `/log/` redirects there

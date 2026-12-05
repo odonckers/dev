@@ -5,7 +5,8 @@ import "@fontsource-variable/atkinson-hyperlegible-next";
 import "../styles/site.css";
 import { site, url } from "../site";
 import { posts, projects, journal } from "../lib";
-import sky from "../sky.js?raw";
+import skyScript from "../sky.js?raw";
+import zones from "../zones.txt?raw";
 
 interface Props {
   title?: string;
@@ -50,7 +51,7 @@ const targets = Object.fromEntries([
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta name="theme-color" content="#f5cf3a" />
-    <script is:inline set:html={sky} />
+    <script is:inline set:html={skyScript.replace("__ZONES__", zones.trim())} />
     <link rel="icon" href={url("/favicon.svg")} type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title="Writing" href={url("/rss.xml")} />
     <link rel="alternate" type="application/rss+xml" title="Journal" href={url("/journal.xml")} />
