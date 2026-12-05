@@ -113,7 +113,9 @@ const targets = Object.fromEntries([
       import { startVim } from "../vim";
       import { renderDiagrams } from "../mermaid";
       import { startAscii } from "../ascii";
+      import { inlineFigures } from "../figures";
       startVim();
+      inlineFigures();
       startAscii();
       renderDiagrams();
     </script>

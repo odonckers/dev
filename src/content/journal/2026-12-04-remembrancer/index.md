@@ -36,16 +36,7 @@ Tell your agent something in a private chat with Bob, and it can use it there. A
 
 The check runs **inside the search**, in the SQL query itself, before anything reaches the model. Each memory has to pass every gate:
 
-```mermaid
-flowchart TD
-  Q[An agent asks to recall] --> A{Was everyone listening<br/>in the room when<br/>it was stored?}
-  A -- yes --> S{Can every viewer<br/>still read its sources?}
-  S -- yes --> G{Does the grant cover<br/>this kind of memory?}
-  G -- yes --> R[The memory comes back]
-  A -- no --> N[Not found]
-  S -- no --> N
-  G -- no --> N
-```
+![How Remembrancer checks a recall: a memory comes back only if everyone listening was in its audience, every viewer can still read its sources, and the agent's grant covers it. Failing any check gives the same "not found".](./recall-check.svg)
 
 A missing memory and a forbidden one give the same answer, so a refusal leaks nothing.
 

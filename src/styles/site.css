@@ -23,7 +23,19 @@
   --color-focus: light-dark(oklch(45% 0.2 255), oklch(80% 0.18 255));
   --color-bar: light-dark(oklch(19% 0.012 95), oklch(25% 0.012 95));
   --color-bar-ink: oklch(94% 0.012 95);
-  --mask-solid: #000; /* mask-image reads only alpha */
+  --mask-solid: #000;
+
+  /* Diagram skin (docs/diagram-style-guide.md) as site tokens, so drawn diagrams follow light and dark. */
+  --d-paper: var(--color-paper);
+  --d-paper-2: var(--color-paper-2);
+  --d-ink: var(--color-ink);
+  --d-ink-strong: oklch(15% 0 0);
+  --d-muted: var(--color-ink-2);
+  --d-soft: var(--color-ink-2);
+  --d-rule: var(--color-rule);
+  --d-accent: light-dark(oklch(48% 0.1 85), oklch(87% 0.17 95));
+  --d-accent-tint: light-dark(oklch(87% 0.17 95 / 0.45), oklch(87% 0.17 95 / 0.16));
+  --d-link: var(--color-accent); /* mask-image reads only alpha */
 
   --font-display: "Commit Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --font-body: "Atkinson Hyperlegible Next Variable", "Atkinson Hyperlegible", system-ui, sans-serif;
@@ -495,6 +507,9 @@ main[data-file="README.md"] > .section { display: flex; flex-direction: column; 
 .prose ol { padding-inline-start: 1.5em; }
 .diagram { margin: var(--space-xl) 0; padding: var(--space-lg); overflow-x: auto; border: 1px solid var(--color-rule); border-radius: var(--radius); background: var(--color-paper-2); text-align: center; }
 .diagram svg { max-inline-size: 100%; block-size: auto; }
+/* A drawn diagram sits on the page paper and keeps a readable size; a narrow screen scrolls it. */
+.diagram.drawn { padding: var(--space-md); background: var(--color-paper); text-align: start; }
+.diagram.drawn svg { display: block; inline-size: 100%; max-inline-size: none; }
 .prose pre:has(> code.language-mermaid) { background: var(--color-paper-2); color: var(--color-ink-2); }
 .writeup .links { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); margin-block-start: var(--space-2xl); padding-block-start: var(--space-lg); border-block-start: 1px solid var(--color-rule); font-family: var(--font-display); font-size: var(--text-sm); }
 .writeup .links a { display: inline-block; padding-block: var(--space-xs); }

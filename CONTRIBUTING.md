@@ -72,7 +72,24 @@ Use `##` headings when it runs past a few paragraphs. End with what's next, in a
 
 ### Diagrams
 
-Any fenced block marked `mermaid` becomes a diagram, drawn in the site's colours in light and dark:
+Two ways, depending on the diagram.
+
+**Drawn diagrams, for the main picture.** Use the `diagram-design` skill in `.claude/skills/` (ask Claude Code to "draw a diagram of …"). It is already skinned with the site's colours and faces, so skip its first-run questions. It picks the right type (flowchart, architecture, sequence, state machine, timeline, quadrant and about fifty more) and writes one HTML file. Keep that file in the write-up's folder as the source, export the SVG next to it, and link the SVG like any picture:
+
+```sh
+cd .claude/skills/diagram-design
+python3 scripts/self_check.py --offline <folder>/recall-check.html
+python3 scripts/verify_geometry.py <folder>/recall-check.html
+python3 scripts/export_svg.py <folder>/recall-check.html <folder>/recall-check.svg --system-fonts
+```
+
+```markdown
+![What the diagram shows, in one sentence](./recall-check.svg)
+```
+
+On the page the SVG is inlined, so it takes the site's fonts and follows light and dark. See `src/content/journal/2026-12-04-remembrancer/` for a full example.
+
+**Mermaid, for a quick sketch.** Any fenced block marked `mermaid` becomes a diagram in the browser:
 
 ````markdown
 ```mermaid
@@ -83,7 +100,7 @@ flowchart LR
 ```
 ````
 
-Flowcharts, sequence, state and class diagrams all work. Keep labels short; use `<br/>` to break a long one. With scripting off, the reader sees the source text.
+Use it for a small flow in the middle of a write-up. With scripting off, the reader sees the source text.
 
 ### Pictures
 

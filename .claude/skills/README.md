@@ -1,12 +1,13 @@
 # Design skills
 
-Four MIT-licensed design skills, copied in so every agent that works on this repo has them. Each folder keeps its upstream `LICENSE`.
+Five MIT-licensed design skills, copied in so every agent that works on this repo has them. Each folder keeps its upstream `LICENSE`.
 
 | Skill | Upstream | Commit |
 | --- | --- | --- |
 | `hallmark` | [Nutlope/hallmark](https://github.com/Nutlope/hallmark) `skills/hallmark` | `04977e1` |
 | `taste-skill` | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) `skills/taste-skill` | `952435f` |
 | `gridlines` | [pritamux/gridlines](https://github.com/pritamux/gridlines) `skills/gridlines` | `ae39319` |
+| `diagram-design` | [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) `skills/diagram-design` | `d493a68` |
 | `ui-ux-pro-max` | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) `.claude/skills/ui-ux-pro-max` | `6bebbb9` |
 
 Checks to run before a design change ships:
@@ -20,6 +21,8 @@ node .claude/skills/gridlines/audit.mjs http://localhost:4321/ .gridlines 390
 ```
 
 The site's recorded edge lines are in `docs/design-policy.md`. Gridlines reads them as the target.
+
+`diagram-design` is skinned with the site's colours and faces. The skin lives in `docs/diagram-style-guide.md`, and the update script copies it back after every update.
 
 To update, run `scripts/update-skills.sh`, read the diff, and commit it as `chore(skills): update design skills`.
 

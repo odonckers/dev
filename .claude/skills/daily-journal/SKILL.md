@@ -64,7 +64,8 @@ Before writing, read two pieces from `src/content/writing/` and the newest write
 
 Add a picture whenever it explains faster than words. Most write-ups should have at least one.
 
-- **Diagrams.** A ```mermaid block for any flow, set of parts, state change or sequence. Keep labels short; `flowchart TD` or `LR`, `sequenceDiagram`, `stateDiagram-v2` all work.
+- **Diagrams.** Draw the write-up's main diagram with the `diagram-design` skill (`.claude/skills/diagram-design/SKILL.md`): architecture, flowchart, sequence, state machine, timeline, before-and-after, whatever fits the day. It is already skinned for this site in its `references/style-guide.md`, so skip its first-run gate. Don't pause to confirm the plan: put it in one line of the pull request. Use the `doc-inline` size or a `fit` canvas about 768 wide. Save the HTML source and the exported SVG (`scripts/export_svg.py … --system-fonts`) in the write-up's folder, run `self_check.py` and `verify_geometry.py` until they report nothing, and link the SVG as an image. CONTRIBUTING.md has the commands.
+- **Quick sketches.** A ```mermaid block is fine for a small extra flow in the middle of the text.
 - **Screenshots.** When something visible changed, run the project (its README says how) or open its public URL, and take a screenshot with Playwright at 1280×800 and `deviceScaleFactor: 2`. Save it as PNG in the write-up's folder. Crop to the part that changed. Show only sample data.
 - Every image needs alt text that says what it shows. An italic line straight after an image becomes its caption.
 - The best picture also goes in `cover:` with `coverAlt:`, so the card on the home page has it.
