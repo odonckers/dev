@@ -4,7 +4,7 @@ import "@fontsource/commit-mono/700.css";
 import "@fontsource-variable/atkinson-hyperlegible-next";
 import "../styles/site.css";
 import { site, url } from "../site";
-import { posts, projects } from "../lib";
+import { posts, projects, journal } from "../lib";
 
 interface Props {
   title?: string;
@@ -17,19 +17,22 @@ const { title, description = site.description, file, field = false } = Astro.pro
 const fullTitle = title ? `${title} | ${site.name}` : site.title;
 const path = Astro.url.pathname;
 const nav = [
+  { href: url("/journal/"), label: "journal" },
   { href: url("/now/"), label: "now" },
   { href: url("/writing/"), label: "writing" },
   { href: url("/projects/"), label: "projects" },
   { href: site.resume, label: "résumé" },
   { href: site.github, label: "github" },
 ];
+// Words that surface in the header's moving background: project names and the latest write-up titles.
+const asciiWords = [...(await projects()).map((p) => p.data.name), ...(await journal()).slice(0, 6).map((e) => e.data.title)].join(" · ");
 // Targets the command line can open with :e, built from the Markdown collections.
 const targets = Object.fromEntries([
   ["home", url("/")],
   ["writing", url("/writing/")],
   ["projects", url("/projects/")],
   ["now", url("/now/")],
-  ["log", url("/log/")],
+  ["journal", url("/journal/")],
   ["values", `${url("/")}#values`],
   ...(await posts()).map((p) => [p.id, url(`/writing/${p.id}/`)]),
   ...(await projects()).map((p) => [p.id, url(`/projects/${p.id}/`)]),
@@ -48,10 +51,12 @@ const targets = Object.fromEntries([
     <meta name="theme-color" content="#f5cf3a" />
     <link rel="icon" href={url("/favicon.svg")} type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title="Writing" href={url("/rss.xml")} />
+    <link rel="alternate" type="application/rss+xml" title="Journal" href={url("/journal.xml")} />
   </head>
   <body>
     <a class="skip" href="#main">Skip to main content</a>
-    <div class:list={[field && "field"]}>
+    <div class:list={[field && "field", field && "alive"]}>
+      {field && <pre class="ascii" aria-hidden="true" data-ascii data-words={asciiWords}></pre>}
       <header class="top wrap">
         <a class="name" href={url("/")}>owen donckers</a>
         <nav aria-label="Main">
@@ -76,7 +81,8 @@ const targets = Object.fromEntries([
           <ul>
             <li><a href={site.github}>github.com/odonckers</a></li>
             <li><a href={site.resume}>résumé</a></li>
-            <li><a href={url("/rss.xml")}>rss</a></li>
+            <li><a href={url("/journal.xml")}>journal rss</a></li>
+            <li><a href={url("/rss.xml")}>writing rss</a></li>
           </ul>
         </nav>
         <p class="colophon">© 2026 Owen Donckers. <a href="https://github.com/odonckers/dev">Source on GitHub</a>.</p>
@@ -96,16 +102,22 @@ const targets = Object.fromEntries([
         <label for="cmd">:</label>
         <input id="cmd" name="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" list="cmd-list" />
         <datalist id="cmd-list">
-          {["help", "now", "log", "writing", "projects", "home", "q", ...Object.keys(targets).map((t) => `e ${t}`)].map((c) => <option value={c} />)}
+          {["help", "now", "journal", "writing", "projects", "home", "q", ...Object.keys(targets).map((t) => `e ${t}`)].map((c) => <option value={c} />)}
         </datalist>
       </form>
-      <p class="complete">Try <code>help</code>, <code>e now</code>, <code>e redline</code> or <code>q</code>. Tab completes.</p>
+      <p class="complete">Try <code>help</code>, <code>e journal</code>, <code>e redline</code> or <code>q</code>. Tab completes.</p>
     </dialog>
 
     <script is:inline type="application/json" id="targets" set:html={JSON.stringify(targets)} />
     <script>
       import { startVim } from "../vim";
+      import { renderDiagrams } from "../mermaid";
+      import { startAscii } from "../ascii";
+      import { inlineFigures } from "../figures";
       startVim();
+      inlineFigures();
+      startAscii();
+      renderDiagrams();
     </script>
   </body>
 </html>

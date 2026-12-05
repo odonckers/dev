@@ -10,6 +10,7 @@ links:
     href: https://github.com/odonckers/domestic-ui
 featured: true
 order: 4
+repos: [odonckers/domestic-ui]
 ---
 
 domestic-ui treats the DOM as the contract. Semantic HTML renders finished with no author CSS, every visual value is a semantic `--dui-*` token, and a few light-DOM web components add only the behavior the platform still lacks.

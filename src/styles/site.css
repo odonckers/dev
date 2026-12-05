@@ -1,5 +1,5 @@
 /* Hallmark · v2.0.0 · theme: custom · idea: "the page is a buffer you drive like Neovim, and its last command is :q, go talk to someone" · vibe: "keyboard-first, loud yellow, plain words, human" · paper: white and ink, field: search-highlight yellow (committed) · faces: Commit Mono (display, controls), Atkinson Hyperlegible Next (body) · hero: the headline on a full yellow field with a block cursor, the statusline live below · posture: light/mono-heavy/chromatic-yellow · signature: vim keys, a working command line and a statusline that follows you down the page · copy: Owen's own angle, no invented figures */
-/* Hallmark · critique · P4 the argument is fewer hours at screens · O4 the page works like the editor it is named after · C4 two faces, three colours · M4 one entrance, one cursor that stops after five blinks · I4 the keys work, :q answers · S3 thin on pictures: no product screenshots yet */
+/* Hallmark · critique · P4 the argument is fewer hours at screens · O4 the page works like the editor it is named after · C4 two faces, three colours · M4 one entrance, one cursor that stops after five blinks · I4 the keys work, :q answers · S4 pictures: real screenshots and Mermaid diagrams in the journal, a living ASCII field behind the header */
 /* Hallmark · dismissed 58 · the home page indexes five posts and six projects by title, each a link to its own page */
 /* Hallmark · dismissed F4 · the second hero action is the ghost style, outlined, not filled */
 /* Hallmark · waive 64 · mono carries headings, keys and the statusline · Commit Mono and the Neovim statusline are the material of a page for a terminal and Neovim user */
@@ -23,6 +23,19 @@
   --color-focus: light-dark(oklch(45% 0.2 255), oklch(80% 0.18 255));
   --color-bar: light-dark(oklch(19% 0.012 95), oklch(25% 0.012 95));
   --color-bar-ink: oklch(94% 0.012 95);
+  --mask-solid: #000;
+
+  /* Diagram skin (docs/diagram-style-guide.md) as site tokens, so drawn diagrams follow light and dark. */
+  --d-paper: var(--color-paper);
+  --d-paper-2: var(--color-paper-2);
+  --d-ink: var(--color-ink);
+  --d-ink-strong: oklch(15% 0 0);
+  --d-muted: var(--color-ink-2);
+  --d-soft: var(--color-ink-2);
+  --d-rule: var(--color-rule);
+  --d-accent: light-dark(oklch(48% 0.1 85), oklch(87% 0.17 95));
+  --d-accent-tint: light-dark(oklch(87% 0.17 95 / 0.45), oklch(87% 0.17 95 / 0.16));
+  --d-link: var(--color-accent); /* mask-image reads only alpha */
 
   --font-display: "Commit Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --font-body: "Atkinson Hyperlegible Next Variable", "Atkinson Hyperlegible", system-ui, sans-serif;
@@ -122,20 +135,22 @@ kbd {
 .btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   min-block-size: 2.75rem;
-  padding: 0 var(--space-lg);
+  padding: var(--space-xs) var(--space-lg);
   border: 2px solid var(--color-ink);
   border-radius: var(--radius);
   background: var(--color-ink);
   color: var(--color-paper);
-  font: 600 1rem / 1 var(--font-display);
+  font: 600 1rem / 1.25 var(--font-display);
+  text-align: center;
   text-decoration: none;
   cursor: pointer;
   transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
 }
 .btn:hover { transform: translateY(-2px); }
 .btn:active { transform: translateY(1px); }
-.btn.ghost { background: transparent; color: var(--color-ink); }
+.btn.ghost { background: var(--color-paper); color: var(--color-ink); } /* paper, not clear, so the header field never shows through */
 .btn.ghost:hover { background: var(--color-ink); color: var(--color-paper); }
 
 /* ---------- the yellow field ---------- */
@@ -148,6 +163,27 @@ kbd {
   --color-focus: var(--color-field-ink);
 }
 .field ::selection { background: var(--color-field-ink); color: var(--color-field); }
+
+/* The header's living background (src/ascii.ts): characters drifting on the field, faded in from the right. */
+.alive { position: relative; isolation: isolate; overflow: hidden; }
+.alive > :not(.ascii) { position: relative; z-index: 1; }
+.ascii {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  margin: 0;
+  overflow: hidden;
+  font: 400 13px / 1.3 var(--font-display);
+  color: var(--color-field-ink);
+  opacity: 0.42;
+  white-space: pre;
+  pointer-events: none;
+  user-select: none;
+  /* Clear under the name and nav, and under the headline on the left. */
+  mask-image: linear-gradient(to right, transparent 40%, var(--mask-solid) 88%), linear-gradient(to bottom, transparent 2.5rem, var(--mask-solid) 7rem);
+  mask-composite: intersect;
+}
+@media (max-width: 48rem) { .ascii { opacity: 0.22; mask-image: linear-gradient(to right, transparent 35%, var(--mask-solid)), linear-gradient(to bottom, transparent 9rem, var(--mask-solid) 16rem); } }
 
 /* ---------- header ---------- */
 .top {
@@ -199,11 +235,16 @@ kbd {
 main[data-file="README.md"] > .section { display: flex; flex-direction: column; justify-content: center; min-block-size: calc(100svh - var(--bar-h)); }
 .section > .wrap > * + * { margin-block-start: var(--space-lg); }
 .intro { max-inline-size: 52ch; font-size: var(--text-lead); line-height: 1.45; color: var(--color-ink-2); }
+/* A home section's own words, from src/content/home/: the first paragraph leads, the rest read as body. */
+.say > * { max-inline-size: 52ch; }
+.say > * + * { margin-block-start: var(--space-md); }
+.say > :first-child { font-size: var(--text-lead); line-height: 1.45; color: var(--color-ink-2); }
+.hero .lead > * + * { margin-block-start: var(--space-md); }
 
 /* What I'm building toward: three bets, statement beside reason. */
 .bets { list-style: none; }
 .section > .wrap > .bets, .section > .wrap > .run, .section > .wrap > .posts, .section > .wrap > .bench, .section > .wrap > .keys,
-.section > .wrap > .values, .section > .wrap > .threads, .section > .wrap > .now, .section > .wrap > .entries { margin-block-start: var(--space-2xl); }
+.section > .wrap > .values, .section > .wrap > .threads, .section > .wrap > .now { margin-block-start: var(--space-2xl); }
 .section > .wrap > .actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-block-start: var(--space-xl); }
 .aside { font-family: var(--font-display); font-size: var(--text-sm); color: var(--color-ink-2); }
 .bets li {
@@ -341,15 +382,7 @@ main[data-file="README.md"] > .section { display: flex; flex-direction: column; 
 .now .meta { font-family: var(--font-display); font-size: var(--text-sm); color: var(--color-ink-2); }
 .now .note { margin-block-start: var(--space-2xs); color: var(--color-ink-2); }
 
-/* log/: dated entries. */
-.entries > * + * { border-block-start: 1px solid var(--color-rule); }
-.entry { display: grid; gap: var(--space-xs); padding-block: var(--space-lg); max-inline-size: 48rem; }
-.entry .meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-sm); font-family: var(--font-display); font-size: var(--text-sm); color: var(--color-ink-2); }
-.entry h3 { font-size: 1.375rem; }
-.entry .body > * + * { margin-block-start: var(--space-xs); }
-.entry .body { color: var(--color-ink-2); }
-.entry .links { display: flex; flex-wrap: wrap; gap: var(--space-md); font-family: var(--font-display); font-size: var(--text-sm); }
-.entry .links a { display: inline-block; padding-block: var(--space-xs); }
+/* journal/ and project pages: write-ups grouped by month. */
 .log { padding-block: var(--space-xl); }
 .log h2 { font-size: 1.625rem; }
 .project-log { margin-block-start: var(--space-3xl); }
@@ -357,7 +390,7 @@ main[data-file="README.md"] > .section { display: flex; flex-direction: column; 
 
 /* Keys: the nod to Neovim, and a working table of what the page answers to. */
 .keys { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-2xl); align-items: start; }
-.keys p + p, .keys p + .btn { margin-block-start: var(--space-md); }
+.keys p + p, .keys p + .btn, .keys .say + p { margin-block-start: var(--space-md); }
 .keys table { font-variant-numeric: tabular-nums; inline-size: 100%; border-collapse: collapse; font-size: var(--text-sm); }
 .keys th, .keys td { padding: var(--space-sm) var(--space-md) var(--space-sm) 0; border-block-end: 1px solid var(--color-rule); text-align: start; vertical-align: baseline; font-weight: 400; }
 .keys th { white-space: nowrap; }
@@ -373,7 +406,7 @@ main[data-file="README.md"] > .section { display: flex; flex-direction: column; 
 .quit .colophon a { color: inherit; }
 
 /* ---------- reading ---------- */
-.reading { inline-size: min(100% - 2 * var(--gutter), 42rem); margin-inline: auto; padding-block: var(--space-2xl) 0; }
+.reading { inline-size: min(100% - 2 * var(--gutter), 42rem); margin-inline: auto; padding-block: var(--space-2xl) var(--space-3xl); }
 .reading > header > * + * { margin-block-start: var(--space-md); }
 .reading h1 { font-size: clamp(2.25rem, 1.2rem + 3.6vw, 3.75rem); line-height: 1.04; letter-spacing: -0.03em; }
 .back { font-family: var(--font-display); font-size: var(--text-sm); }
@@ -388,12 +421,107 @@ main[data-file="README.md"] > .section { display: flex; flex-direction: column; 
 .signoff { margin-block-start: var(--space-2xl); padding: var(--space-lg); border-radius: var(--radius); background: var(--color-select); color: var(--color-field-ink); }
 .signoff h2 { font-size: var(--text-sm); letter-spacing: 0; color: var(--color-field-ink-2); max-inline-size: none; }
 .signoff p { margin-block-start: var(--space-xs); font-family: var(--font-display); font-size: 1.125rem; line-height: 1.45; }
-.next { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-md); margin-block-start: var(--space-2xl); }
+.next { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-block-start: var(--space-2xl); }
+
+/* Back and forward: two equal boxes on the column's box line, the way on always in the right half. */
+.pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); margin-block-start: var(--space-2xl); }
+.links + .pager, .provenance + .pager { margin-block-start: var(--space-lg); }
+.pager a {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  padding: var(--space-md) var(--space-lg);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius);
+  color: inherit;
+  text-decoration: none;
+  transition: transform var(--dur-micro) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+}
+.pager a:hover { transform: translateY(-2px); border-color: var(--color-ink); }
+.pager .on-link { grid-column: 2; text-align: end; }
+.pager .dir { font-family: var(--font-display); font-size: var(--text-sm); color: var(--color-ink-2); }
+.pager .t { font: 700 1.0625rem / 1.3 var(--font-display); text-wrap: balance; }
+@media (max-width: 40rem) {
+  .pager { grid-template-columns: minmax(0, 1fr); }
+  .pager .on-link { grid-column: auto; text-align: start; }
+}
+/* On a phone, stacked actions share one width. */
+@media (max-width: 40rem) { .actions { flex-direction: column; align-items: stretch; } }
 .pagehead { padding-block: var(--space-2xl) var(--space-3xl); }
 .pagehead h1 { font-size: clamp(2.75rem, 1.2rem + 5vw, 5rem); line-height: 1; letter-spacing: -0.035em; }
 .pagehead p { margin-block-start: var(--space-lg); max-inline-size: 44ch; font-size: var(--text-lead); line-height: 1.45; }
 .chips { display: flex; flex-wrap: wrap; gap: var(--space-xs); list-style: none; font-size: var(--text-sm); }
 .chips li { padding: var(--space-2xs) var(--space-xs); border: 1px solid var(--color-rule); border-radius: var(--radius); }
+
+/* ---------- journal ---------- */
+/* Cards: the newest write-ups. The first card with a picture spans two columns. */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: var(--space-lg); }
+.section > .wrap > .cards { margin-block-start: var(--space-2xl); }
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius);
+  background: var(--color-paper);
+  transition: transform var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+}
+.card:hover { transform: translateY(-2px); border-color: var(--color-ink); }
+.cards > .has-cover:first-child { grid-column: span 2; }
+@media (max-width: 44rem) { .cards > .has-cover:first-child { grid-column: auto; } }
+.card .cover { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top center; border-block-end: 1px solid var(--color-rule); }
+.card-body { display: flex; flex: 1; flex-direction: column; gap: var(--space-sm); padding: var(--space-lg); }
+.card h3 { font-size: 1.375rem; }
+.card h3 a { color: inherit; text-decoration: none; }
+.card h3 a::after { content: ""; position: absolute; inset: 0; }
+.card h3 a:focus-visible { outline: none; }
+.card:has(h3 a:focus-visible) { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.card .summary { color: var(--color-ink-2); }
+.card .meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-xs) var(--space-sm); font-family: var(--font-display); font-size: var(--text-sm); color: var(--color-ink-2); }
+.card .read { margin-block-start: auto; }
+/* Home: the newest write-up large on the left, the next two stacked beside it. */
+.cards.lead { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cards.lead > :first-child { grid-column: span 2; grid-row: span 2; }
+@media (max-width: 56rem) { .cards.lead { grid-template-columns: minmax(0, 1fr); } .cards.lead > :first-child { grid-column: auto; grid-row: auto; } }
+.cards.stack { grid-template-columns: minmax(0, 1fr); }
+.cards.stack > .has-cover:first-child { grid-column: auto; }
+
+/* The kind of day, set like a filetype tag. */
+.kind { font-family: var(--font-display); font-size: var(--text-sm); color: var(--color-ink); }
+.kind::before { content: "#"; color: var(--color-ink-2); }
+
+/* A write-up: wider than an essay, so diagrams and screenshots have room. */
+.writeup { inline-size: min(100% - 2 * var(--gutter), 46rem); }
+.writeup .meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-xs) var(--space-md); }
+.back a + a { margin-inline-start: 1ch; }
+.cover-figure { margin: var(--space-2xl) 0 0; }
+.cover-figure img, .prose img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius);
+}
+/* An italic line right after a picture is its caption. */
+.prose p:has(> img:only-child) + p > em:only-child { display: block; margin-block-start: calc(-1 * var(--space-xs)); font-family: var(--font-display); font-size: var(--text-sm); font-style: normal; color: var(--color-ink-2); }
+.prose pre { overflow-x: auto; padding: var(--space-md); border-radius: var(--radius); font-size: var(--text-sm); line-height: 1.5; }
+.prose :not(pre) > code { padding: 0.05em 0.3em; border-radius: var(--radius); background: var(--color-paper-2); }
+.prose blockquote { margin-inline: 0; padding: var(--space-md) var(--space-lg); border-radius: var(--radius); background: var(--color-select); color: var(--color-field-ink); font-size: var(--text-lead); line-height: 1.45; }
+.prose h3 { margin-block-start: var(--space-xl); font-size: 1.25rem; }
+.prose ol { padding-inline-start: 1.5em; }
+.diagram { margin: var(--space-xl) 0; padding: var(--space-lg); overflow-x: auto; border: 1px solid var(--color-rule); border-radius: var(--radius); background: var(--color-paper-2); text-align: center; }
+.diagram svg { max-inline-size: 100%; block-size: auto; }
+/* A drawn diagram sits on the page paper and keeps a readable size; a narrow screen scrolls it. */
+.diagram.drawn { padding: var(--space-md); background: var(--color-paper); text-align: start; }
+.diagram.drawn svg { display: block; inline-size: 100%; max-inline-size: none; }
+.prose pre:has(> code.language-mermaid) { background: var(--color-paper-2); color: var(--color-ink-2); }
+.writeup .links { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); margin-block-start: var(--space-2xl); padding-block-start: var(--space-lg); border-block-start: 1px solid var(--color-rule); font-family: var(--font-display); font-size: var(--text-sm); }
+.writeup .links a { display: inline-block; padding-block: var(--space-xs); }
+.provenance { margin-block-start: var(--space-lg); font-family: var(--font-display); font-size: var(--text-sm); color: var(--color-ink-2); }
+
+/* Project sheets with a picture show it on top. */
+.sheet .thumb { display: block; inline-size: calc(100% + 2 * var(--space-lg)); max-inline-size: none; block-size: auto; aspect-ratio: 16 / 9; margin: calc(-1 * var(--space-lg)) calc(-1 * var(--space-lg)) var(--space-xs); object-fit: cover; object-position: top left; border-block-end: 1px solid var(--color-rule); border-radius: var(--radius) var(--radius) 0 0; }
 
 /* ---------- statusline and command line ---------- */
 .statusline {

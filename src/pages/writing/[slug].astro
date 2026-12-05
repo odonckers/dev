@@ -1,6 +1,7 @@
 ---
 import { render } from "astro:content";
 import Base from "../../layouts/Base.astro";
+import Pager from "../../components/Pager.astro";
 import { posts } from "../../lib";
 import { url } from "../../site";
 
@@ -28,9 +29,10 @@ const date = post.data.published.toLocaleDateString("en-US", { year: "numeric", 
         <p>{post.data.lesson}</p>
       </aside>
     )}
-    <nav class="next" aria-label="More writing">
-      <a class="btn ghost" href={url("/writing/")}>All writing</a>
-      {next.id !== post.id && <a class="btn" href={url(`/writing/${next.id}/`)}>Next: {next.data.title}</a>}
-    </nav>
+    <Pager
+      label="More writing"
+      back={{ href: url("/writing/"), label: "writing/", title: "All writing" }}
+      on={next.id !== post.id ? { href: url(`/writing/${next.id}/`), label: "next", title: next.data.title } : undefined}
+    />
   </article>
 </Base>

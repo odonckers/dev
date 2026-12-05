@@ -6,6 +6,13 @@ Generated from Conventional Commits.
 
 ### Features
 
+- **journal:** daily write-ups replace the one-line log: one folder per project per day, with Markdown, Mermaid diagrams and pictures, on the home page, `/journal/`, each project page and `/journal.xml`; `/log/` redirects there
+- **routine:** a `daily-journal` skill that drafts each day's write-ups from the repos listed on each project and opens a pull request
+- **header:** a living ASCII background on the yellow field, faded in from the right, where journal titles surface and the pointer stirs it
+- **projects:** `source: closed` for private projects, `repos:` to tie a project to its GitHub repos, and cover pictures
+- **home:** every home page section is a Markdown file in `src/content/home/`: heading, intro, items, buttons and order, with `shows` picking what fills it
+- **new:** `npm run new` starts a write-up or a now item; it replaces `npm run entry` and the `entry` workflow
+
 - **log:** a Markdown log of project updates, shown as `wip/` on the home page, on `/log/`, on each project page and as `/log.xml`
 - **now:** reading, studying and curious-about entries on the home page and `/now/`
 - **values:** a `values.md` section of design principles, each linked to the story it came from

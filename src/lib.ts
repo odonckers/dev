@@ -16,15 +16,20 @@ export async function values(): Promise<CollectionEntry<"values">[]> {
   return (await getCollection("values", visible)).sort((a, b) => a.data.order - b.data.order);
 }
 
+/** The home page's sections, in order. A draft section hides from the live site. */
+export async function homeSections(): Promise<CollectionEntry<"home">[]> {
+  return (await getCollection("home", visible)).sort((a, b) => a.data.order - b.data.order || a.id.localeCompare(b.id));
+}
+
 // ---------- freshness ----------
 // Ages count from the build. The deploy workflow rebuilds daily, so they hold without a commit.
 export const builtAt = new Date();
 const DAY = 86_400_000;
 const age = (d: Date) => Math.floor((builtAt.getTime() - d.getTime()) / DAY);
 
-/** A project with no update for this long reads as quiet. */
+/** A project with no write-up for this long reads as quiet. */
 export const QUIET_AFTER_DAYS = 30;
-/** After this long, or once marked done, a project leaves the home page. Its updates stay in /log/. */
+/** After this long, or once marked done, a project leaves the home page. Its write-ups stay in /journal/. */
 export const ARCHIVE_AFTER_DAYS = 90;
 /** A finished book or course stays on the home page this long. */
 export const FINISHED_SHOWN_DAYS = 30;
@@ -32,17 +37,19 @@ export const FINISHED_SHOWN_DAYS = 30;
 const newestFirst = <T extends { id: string }>(date: (e: T) => Date) => (a: T, b: T) =>
   date(b).getTime() - date(a).getTime() || b.id.localeCompare(a.id);
 
-/** Every update for a listed project, newest first. Updates for a draft project hide with it. */
-export async function log(): Promise<CollectionEntry<"log">[]> {
+export type WriteUp = CollectionEntry<"journal">;
+
+/** Every write-up for a listed project, newest first. Write-ups for a draft project hide with it. */
+export async function journal(): Promise<WriteUp[]> {
   // Astro only warns about a bad reference. Fail the build instead, so a PR shows the mistake.
   const known = new Set((await getCollection("projects")).map((p) => p.id));
-  const unknown = (await getCollection("log")).filter((e) => !known.has(e.data.project.id));
+  const unknown = (await getCollection("journal")).filter((e) => !known.has(e.data.project.id));
   if (unknown.length) {
     const list = unknown.map((e) => `${e.id} -> "${e.data.project.id}"`).join(", ");
-    throw new Error(`src/content/log: unknown project in ${list}. Use a file name from src/content/projects/: ${[...known].join(", ")}.`);
+    throw new Error(`src/content/journal: unknown project in ${list}. Use a file name from src/content/projects/: ${[...known].join(", ")}.`);
   }
   const listed = new Set((await projects()).map((p) => p.id));
-  return (await getCollection("log", visible))
+  return (await getCollection("journal", visible))
     .filter((e) => listed.has(e.data.project.id))
     .sort(newestFirst((e) => e.data.date));
 }
@@ -51,15 +58,15 @@ export type Freshness = "active" | "quiet" | "archived";
 
 export interface Thread {
   project: CollectionEntry<"projects">;
-  updates: CollectionEntry<"log">[]; // newest first, never empty
+  updates: WriteUp[]; // newest first, never empty
   freshness: Freshness;
 }
 
-/** One thread per project that has updates, the most recently touched first. */
+/** One thread per project that has write-ups, the most recently touched first. */
 export async function threads(): Promise<Thread[]> {
   const byId = new Map((await projects()).map((p) => [p.id, p]));
-  const grouped = new Map<string, CollectionEntry<"log">[]>();
-  for (const e of await log()) grouped.set(e.data.project.id, [...(grouped.get(e.data.project.id) ?? []), e]);
+  const grouped = new Map<string, WriteUp[]>();
+  for (const e of await journal()) grouped.set(e.data.project.id, [...(grouped.get(e.data.project.id) ?? []), e]);
   return [...grouped].map(([id, updates]) => {
     const latest = updates[0].data;
     const days = age(latest.date);
@@ -80,10 +87,10 @@ export async function nowItems(): Promise<{ current: NowItem[]; recent: NowItem[
   return { current, recent, finished };
 }
 
-/** The newest date across log updates and now items: what "last updated" means on the site. */
+/** The newest date across write-ups and now items: what "last updated" means on the site. */
 export async function lastUpdated(): Promise<Date | undefined> {
   const dates = [
-    ...(await log()).map((e) => e.data.date),
+    ...(await journal()).map((e) => e.data.date),
     ...(await getCollection("now", visible)).flatMap((n) => [n.data.since, n.data.done ?? n.data.since]),
   ];
   return dates.length ? new Date(Math.max(...dates.map((d) => d.getTime()))) : undefined;
@@ -95,3 +102,6 @@ const monthFmt = new Intl.DateTimeFormat("en-US", { month: "long", year: "numeri
 export const day = (d: Date) => dayFmt.format(d);
 export const month = (d: Date) => monthFmt.format(d);
 export const iso = (d: Date) => d.toISOString().slice(0, 10);
+
+/** Rough reading time, so a reader can tell a spike note from a long write-up. */
+export const minutes = (body = "") => Math.max(1, Math.round(body.split(/\s+/).filter(Boolean).length / 230));

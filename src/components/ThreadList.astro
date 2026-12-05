@@ -1,5 +1,5 @@
 ---
-// The latest update per project: what's being built right now.
+// The latest write-up per project: what's being built right now.
 import type { Thread } from "../lib";
 import { day, iso } from "../lib";
 import { url } from "../site";
@@ -11,7 +11,7 @@ const { threads } = Astro.props;
     const latest = updates[0].data;
     return (
       <li class:list={[freshness]}>
-        <a href={url(`/projects/${project.id}/`)}>
+        <a href={url(`/journal/${updates[0].id}/`)}>
           <span class="who">{project.data.name}</span>
           <span class="what">{latest.title}</span>
           <span class="when">

@@ -92,7 +92,7 @@ export function startVim() {
         const hits = Object.keys(targets).filter((k) => k.startsWith(arg));
         if (hits.length) input.value = `${head} ${hits[0]}`;
       } else {
-        const hit = ["help", "now", "log", "writing", "projects", "home", "quit"].find((c) => c.startsWith(head));
+        const hit = ["help", "now", "journal", "writing", "projects", "home", "quit"].find((c) => c.startsWith(head));
         if (hit) input.value = hit;
       }
     }

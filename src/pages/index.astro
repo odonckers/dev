@@ -1,135 +1,93 @@
 ---
+import { render } from "astro:content";
 import Base from "../layouts/Base.astro";
 import PostList from "../components/PostList.astro";
 import ProjectSheet from "../components/ProjectSheet.astro";
-import ThreadList from "../components/ThreadList.astro";
+import JournalCard from "../components/JournalCard.astro";
 import NowList from "../components/NowList.astro";
 import ValueList from "../components/ValueList.astro";
-import { posts, projects, threads, nowItems, values, lastUpdated, day, iso } from "../lib";
+import { posts, projects, journal, nowItems, values, homeSections, day, iso } from "../lib";
 import { url } from "../site";
 
+// Every section's words live in src/content/home/. This page only decides how each kind is drawn.
 const allPosts = await posts();
 const allProjects = await projects();
 const allValues = await values();
-const open = (await threads()).filter((t) => t.freshness !== "archived").slice(0, 5);
+const latest = (await journal()).slice(0, 3);
+const names = new Map(allProjects.map((p) => [p.id, p.data.name]));
 const { current, recent } = await nowItems();
-const updated = await lastUpdated();
-const bets = [
-  { t: "Agents that do the busywork.", p: "Long-running automation that does a team’s repeatable work every day, with versioned instructions, test cases, run logs, and a person’s yes before anything leaves." },
-  { t: "Software that’s a joy to use.", p: "Fast, keyboard-first, local where it can be. Tools you’re done with quickly because nothing got in your way." },
-  { t: "More hours with people.", p: "The point of the first two. Less time at a screen is more time at a table with someone." },
-];
-const run = [
-  { b: "Instructions", s: "versioned and reviewed" },
-  { b: "Test cases", s: "must pass first" },
-  { b: "Run", s: "on a schedule" },
-  { b: "Run log", s: "every step kept" },
-  { b: "Approval", s: "a person says yes", gate: true },
-];
-const keys = [
-  ["j / k", "next or previous section"],
-  ["gg / G", "top or bottom of the page"],
-  [":", "open the command line"],
-  [":e now", "what I’m building and reading right now"],
-  [":e redline", "open a project or post by name, Tab completes"],
-  ["?", "this table"],
-  [":q", "try it"],
-];
+
+// A section fed by a collection hides while that collection is empty.
+const empty: Record<string, boolean> = {
+  journal: latest.length === 0,
+  now: current.length === 0 && recent.length === 0,
+  values: allValues.length === 0,
+  writing: allPosts.length === 0,
+  projects: allProjects.length === 0,
+};
+const sections = await Promise.all(
+  (await homeSections())
+    .filter((s) => !empty[s.data.shows])
+    .map(async (s) => ({ ...s, Content: (await render(s)).Content, hasBody: Boolean(s.body?.trim()) })),
+);
+const hero = sections.find((s) => s.data.shows === "hero");
+const rest = sections.filter((s) => s !== hero);
+const href = (h: string) => (h.startsWith("/") ? url(h) : h);
 ---
 <Base file="README.md" field>
-  <section class="hero wrap enter" slot="field" aria-labelledby="hero-title">
-    <h1 id="hero-title" style="--i:0">Hand the busywork to agents.<br /> Go talk.<span class="cursor" aria-hidden="true"></span></h1>
-    <p class="lead" style="--i:1">Product engineer and architect. I build agents for the busywork and software people enjoy, so we log off sooner and talk to each other more.</p>
-    <p class="actions" style="--i:2">
-      <a class="btn" href="#build">See what I’m building</a>
-      <a class="btn ghost" href="#writing">Read how I work</a>
-    </p>
-    <p class="hint" style="--i:3">Press <kbd>j</kbd> to move down and <kbd>:</kbd> for commands.</p>
-  </section>
-
-  <section class="section" id="build" aria-labelledby="build-title" data-file="build.md">
-    <div class="wrap">
-      <h2 id="build-title">What I’m building toward</h2>
-      <p class="intro">Computers took too much of our day. I want them to give it back.</p>
-      <ul class="bets">
-        {bets.map((b) => <li><h3>{b.t}</h3><p>{b.p}</p></li>)}
-      </ul>
-    </div>
-  </section>
-
-  {allValues.length > 0 && (
-    <section class="section" id="values" aria-labelledby="values-title" data-file="values.md">
-      <div class="wrap">
-        <h2 id="values-title">What I hold to</h2>
-        <p class="intro">The rules I design by. Most came out of the stories further down.</p>
-        <ValueList items={allValues} />
-      </div>
+  {hero && (
+    <section class="hero wrap enter" slot="field" aria-labelledby="hero-title">
+      <h1 id="hero-title" style="--i:0">
+        {hero.data.title.split("\n").map((line, i, all) => <>{line}{i < all.length - 1 && <br />}</>)}<span class="cursor" aria-hidden="true"></span>
+      </h1>
+      {hero.hasBody && <div class="lead" style="--i:1"><hero.Content /></div>}
+      {hero.data.actions.length > 0 && (
+        <p class="actions" style="--i:2">
+          {hero.data.actions.map((a, i) => <a class:list={["btn", i > 0 && "ghost"]} href={href(a.href)}>{a.label}</a>)}
+        </p>
+      )}
+      <p class="hint" style="--i:3">Press <kbd>j</kbd> to move down and <kbd>:</kbd> for commands.</p>
     </section>
   )}
 
-  <section class="section" id="line" aria-labelledby="line-title" data-file="run.log">
-    <div class="wrap">
-      <h2 id="line-title">Nothing leaves without a person</h2>
-      <p class="intro">Every agent I build runs the same line, and the last step is always a human.</p>
-      <ol class="run">
-        {run.map((r) => <li class:list={[r.gate && "gate"]}><b>{r.b}</b><span>{r.s}</span></li>)}
-      </ol>
-    </div>
-  </section>
-
-  <section class="section" id="writing" aria-labelledby="writing-title" data-file="writing/">
-    <div class="wrap">
-      <h2 id="writing-title">How I work</h2>
-      <p class="intro">Four stories from my day job and one essay. In every one, the technology was the easy part.</p>
-      <PostList items={allPosts} brief />
-    </div>
-  </section>
-
-  {open.length > 0 && (
-    <section class="section" id="wip" aria-labelledby="wip-title" data-file="wip/">
-      <div class="wrap">
-        <h2 id="wip-title">What I’m building now</h2>
-        <p class="intro">Filed from the projects as the work happens.{updated && <> Last update <time datetime={iso(updated)}>{day(updated)}</time>.</>}</p>
-        <ThreadList threads={open} />
-        <p class="actions"><a class="btn ghost" href={url("/log/")}>Read the full log</a></p>
+  {rest.map((s) => {
+    const { title, shows, items, actions, file } = s.data;
+    const say = (s.hasBody || shows === "journal") && (
+      <div class="say">
+        <s.Content />
+        {shows === "journal" && latest[0] && <p>Last one <time datetime={iso(latest[0].data.date)}>{day(latest[0].data.date)}</time>.</p>}
       </div>
-    </section>
-  )}
-
-  {(current.length > 0 || recent.length > 0) && (
-    <section class="section" id="now" aria-labelledby="now-title" data-file="now.md">
-      <div class="wrap">
-        <h2 id="now-title">What I’m reading and studying</h2>
-        <NowList items={current} finished={recent} />
-        <p class="actions"><a class="btn ghost" href={url("/now/")}>See everything I’m on</a></p>
-      </div>
-    </section>
-  )}
-
-  <section class="section" id="projects" aria-labelledby="projects-title" data-file="projects/">
-    <div class="wrap">
-      <h2 id="projects-title">What’s on my bench</h2>
-      <p class="intro">Apps, a design system and agent tools I build on my own time.</p>
-      <div class="bench">{allProjects.map((p) => <ProjectSheet project={p} brief />)}</div>
-    </div>
-  </section>
-
-  <section class="section" id="keys" aria-labelledby="keys-title" data-file="keys.md">
-    <div class="wrap">
-      <h2 id="keys-title">Built for the keyboard</h2>
-      <div class="keys">
-        <div>
-          <p class="intro">I came up in Neovim and the terminal. Good tools get out of your way, so this site answers to the same keys.</p>
-          <p>If your team cares about that too, we’ll get along.</p>
-          <p><button class="btn ghost" type="button" data-open-cmd>Open the command line</button></p>
+    );
+    return (
+      <section class="section" id={s.id} aria-labelledby={`${s.id}-title`} data-file={file ?? `${s.id}.md`}>
+        <div class="wrap">
+          <h2 id={`${s.id}-title`}>{title}</h2>
+          {shows === "keys" ? (
+            <div class="keys">
+              <div>
+                {say}
+                <p><button class="btn ghost" type="button" data-open-cmd>Open the command line</button></p>
+              </div>
+              <table>
+                <caption class="visually-hidden">Keys this page answers to</caption>
+                <tbody>
+                  {items.map((k) => <tr><th scope="row"><kbd>{k.title}</kbd></th><td>{k.text}</td></tr>)}
+                </tbody>
+              </table>
+            </div>
+          ) : say}
+          {shows === "points" && <ul class="bets">{items.map((b) => <li><h3>{b.title}</h3><p>{b.text}</p></li>)}</ul>}
+          {shows === "steps" && <ol class="run">{items.map((r) => <li class:list={[r.gate && "gate"]}><b>{r.title}</b><span>{r.text}</span></li>)}</ol>}
+          {shows === "journal" && <div class="cards lead">{latest.map((e) => <JournalCard entry={e} projectName={names.get(e.data.project.id)} />)}</div>}
+          {shows === "now" && <NowList items={current} finished={recent} />}
+          {shows === "values" && <ValueList items={allValues} />}
+          {shows === "writing" && <PostList items={allPosts} brief />}
+          {shows === "projects" && <div class="bench">{allProjects.map((p) => <ProjectSheet project={p} brief />)}</div>}
+          {actions.length > 0 && (
+            <p class="actions">{actions.map((a) => <a class="btn ghost" href={href(a.href)}>{a.label}</a>)}</p>
+          )}
         </div>
-        <table>
-          <caption class="visually-hidden">Keys this page answers to</caption>
-          <tbody>
-            {keys.map(([k, v]) => <tr><th scope="row"><kbd>{k}</kbd></th><td>{v}</td></tr>)}
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
+      </section>
+    );
+  })}
 </Base>

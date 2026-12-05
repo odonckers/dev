@@ -9,6 +9,9 @@ links:
   - label: Source
     href: https://github.com/odonckers/remembrancer
 order: 2
+repos: [odonckers/remembrancer]
+cover: ./remembrancer.png
+coverAlt: "The Remembrancer docs site: the headline 'Memory your agents can rely on' beside a box where a visitor tries the recall rule."
 ---
 
 Agents forget everything between sessions, or they remember too much and repeat it to the wrong person. And the memory they do keep is locked inside one vendor's product. Remembrancer fixes each of these. It is one memory that any agent can use, so the context you give it stays yours and stays reliable.

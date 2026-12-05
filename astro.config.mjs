@@ -10,5 +10,9 @@ export default defineConfig({
   build: { assets: "assets" },
   markdown: {
     shikiConfig: { theme: "github-dark-dimmed" },
+    // Mermaid blocks stay as plain text here and render as diagrams in the browser (src/mermaid.ts).
+    syntaxHighlight: { type: "shiki", excludeLangs: ["mermaid", "math"] },
   },
+  // The short log became the journal on 2026-12-05.
+  redirects: { "/log/": "/journal/" },
 });
