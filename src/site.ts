@@ -9,7 +9,7 @@ export const site = {
   resume: "https://github.com/odonckers/resumes",
 };
 
-/** Prefix an internal path with the deploy base, so links work under /portfolio/ or at "/". */
+/** Prefix an internal path with the deploy base, so links work at "/" or under a subpath. */
 export function url(path = "/"): string {
   const base = import.meta.env.BASE_URL.replace(/\/$/, "");
   return `${base}${path.startsWith("/") ? path : `/${path}`}`;

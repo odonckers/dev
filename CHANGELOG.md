@@ -16,5 +16,7 @@ Generated from Conventional Commits.
 
 ### Chores
 
+- **deploy:** serve the site from the root of odonckers.dev; the repo is now `odonckers/dev`
+
 - **skills:** vendor hallmark, taste-skill and ui-ux-pro-max into `.claude/skills/`
 - **deploy:** rebuild daily so entries age on time

@@ -87,7 +87,7 @@ npm run entry -- now --kind reading --title "A Pattern Language" --by "Christoph
   env:
     GH_TOKEN: ${{ secrets.PORTFOLIO_TOKEN }}
   run: |
-    gh api repos/odonckers/portfolio/dispatches \
+    gh api repos/odonckers/dev/dispatches \
       -f event_type=portfolio-entry \
       -f "client_payload[type]=log" \
       -f "client_payload[project]=redline" \
