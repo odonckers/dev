@@ -16,3 +16,4 @@ pull() { # repo, path in repo, skill name
 pull Nutlope/hallmark skills/hallmark hallmark
 pull Leonxlnx/taste-skill skills/taste-skill taste-skill
 pull nextlevelbuilder/ui-ux-pro-max-skill .claude/skills/ui-ux-pro-max ui-ux-pro-max
+pull pritamux/gridlines skills/gridlines gridlines

@@ -1,11 +1,12 @@
 # Design skills
 
-Three MIT-licensed design skills, copied in so every agent that works on this repo has them. Each folder keeps its upstream `LICENSE`.
+Four MIT-licensed design skills, copied in so every agent that works on this repo has them. Each folder keeps its upstream `LICENSE`.
 
 | Skill | Upstream | Commit |
 | --- | --- | --- |
 | `hallmark` | [Nutlope/hallmark](https://github.com/Nutlope/hallmark) `skills/hallmark` | `04977e1` |
 | `taste-skill` | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) `skills/taste-skill` | `952435f` |
+| `gridlines` | [pritamux/gridlines](https://github.com/pritamux/gridlines) `skills/gridlines` | `ae39319` |
 | `ui-ux-pro-max` | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) `.claude/skills/ui-ux-pro-max` | `6bebbb9` |
 
 Checks to run before a design change ships:
@@ -13,7 +14,12 @@ Checks to run before a design change ships:
 ```sh
 node .claude/skills/hallmark/scripts/sloplint.mjs src/styles/site.css
 npm run build && node .claude/skills/taste-skill/scripts/copy-lint.mjs dist/index.html --kind service
+# with `npm run preview` running: draw the edge lines and list every item off them
+node .claude/skills/gridlines/audit.mjs http://localhost:4321/ .gridlines 1440
+node .claude/skills/gridlines/audit.mjs http://localhost:4321/ .gridlines 390
 ```
+
+The site's recorded edge lines are in `docs/design-policy.md`. Gridlines reads them as the target.
 
 To update, run `scripts/update-skills.sh`, read the diff, and commit it as `chore(skills): update design skills`.
 

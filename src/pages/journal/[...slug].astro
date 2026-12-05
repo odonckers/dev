@@ -2,6 +2,7 @@
 import { render } from "astro:content";
 import { Image } from "astro:assets";
 import Base from "../../layouts/Base.astro";
+import Pager from "../../components/Pager.astro";
 import { journal, projects, day, iso, minutes } from "../../lib";
 import { url } from "../../site";
 
@@ -47,9 +48,10 @@ const closed = project.data.source === "closed";
     {d.by === "routine" && (
       <p class="provenance">Drafted at the end of the day by an agent from the day’s commits and notes, then read, edited and merged by me.</p>
     )}
-    <nav class="next" aria-label={`More from ${project.data.name}`}>
-      {older ? <a class="btn ghost" href={url(`/journal/${older.id}/`)}>Earlier: {older.data.title}</a> : <a class="btn ghost" href={url(`/projects/${project.id}/`)}>About {project.data.name}</a>}
-      {newer && <a class="btn" href={url(`/journal/${newer.id}/`)}>Later: {newer.data.title}</a>}
-    </nav>
+    <Pager
+      label={`More from ${project.data.name}`}
+      back={older ? { href: url(`/journal/${older.id}/`), label: "earlier", title: older.data.title } : { href: url(`/projects/${project.id}/`), label: "the project", title: project.data.name }}
+      on={newer ? { href: url(`/journal/${newer.id}/`), label: "later", title: newer.data.title } : { href: url("/journal/"), label: "the journal", title: "Every write-up" }}
+    />
   </article>
 </Base>
