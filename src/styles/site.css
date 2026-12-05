@@ -1,5 +1,5 @@
-/* Hallmark · v2.0.0 · theme: custom · idea: "the page is a buffer you drive like Neovim, and its last command is :q, go talk to someone" · vibe: "keyboard-first, loud yellow, plain words, human" · paper: white and ink, field: search-highlight yellow (committed) · faces: Commit Mono (display, controls), Atkinson Hyperlegible Next (body) · hero: the headline on a full yellow field with a block cursor, the statusline live below · posture: light/mono-heavy/chromatic-yellow · signature: vim keys, a working command line and a statusline that follows you down the page · copy: Owen's own angle, no invented figures */
-/* Hallmark · critique · P4 the argument is fewer hours at screens · O4 the page works like the editor it is named after · C4 two faces, three colours · M4 one entrance, one cursor that stops after five blinks · I4 the keys work, :q answers · S4 pictures: real screenshots and Mermaid diagrams in the journal, a living ASCII field behind the header */
+/* Hallmark · v2.0.0 · theme: custom · idea: "the page is a buffer you drive like Neovim, and its last command is :q, go talk to someone" · vibe: "keyboard-first, loud yellow, plain words, human" · paper: white and ink, field: follows the clock, search-highlight yellow by day (src/sky.js) · faces: Commit Mono (display, controls), Atkinson Hyperlegible Next (body) · hero: the headline on a full yellow field with a block cursor, the statusline live below · posture: light/mono-heavy/chromatic-yellow · signature: vim keys, a working command line and a statusline that follows you down the page · copy: Owen's own angle, no invented figures */
+/* Hallmark · critique · P4 the argument is fewer hours at screens · O4 the page works like the editor it is named after · C4 two faces, three colours · M4 one entrance, one cursor that stops after five blinks · I4 the keys work, :q answers · S4 pictures: real screenshots and Mermaid diagrams in the journal, a living ASCII field behind the header round a sun or moon */
 /* Hallmark · dismissed 58 · the home page indexes five posts and six projects by title, each a link to its own page */
 /* Hallmark · dismissed F4 · the second hero action is the ghost style, outlined, not filled */
 /* Hallmark · waive 64 · mono carries headings, keys and the statusline · Commit Mono and the Neovim statusline are the material of a page for a terminal and Neovim user */
@@ -15,10 +15,12 @@
   --color-ink: light-dark(oklch(19% 0.012 95), oklch(94% 0.012 95));
   --color-ink-2: light-dark(oklch(40% 0.012 95), oklch(78% 0.012 95));
   --color-rule: light-dark(oklch(86% 0.01 95), oklch(32% 0.01 95));
-  --color-field: oklch(87% 0.17 95); /* search-highlight yellow, the same in both schemes */
+  /* The field follows the reader's clock (src/sky.js sets these on <html>): navy at night, purple and
+     lilac in the morning, search-highlight yellow by day, coral and plum at dusk. Yellow is the fallback. */
+  --color-field: oklch(87% 0.17 95);
   --color-field-ink: oklch(19% 0.012 95);
   --color-field-ink-2: oklch(34% 0.03 95);
-  --color-select: light-dark(oklch(87% 0.17 95), oklch(80% 0.16 95));
+  --color-select: var(--color-field);
   --color-accent: light-dark(oklch(45% 0.13 255), oklch(78% 0.11 255)); /* links: a Neovim-ish directory blue */
   --color-focus: light-dark(oklch(45% 0.2 255), oklch(80% 0.18 255));
   --color-bar: light-dark(oklch(19% 0.012 95), oklch(25% 0.012 95));
@@ -153,7 +155,7 @@ kbd {
 .btn.ghost { background: var(--color-paper); color: var(--color-ink); } /* paper, not clear, so the header field never shows through */
 .btn.ghost:hover { background: var(--color-ink); color: var(--color-paper); }
 
-/* ---------- the yellow field ---------- */
+/* ---------- the field ---------- */
 .field {
   background: var(--color-field);
   color: var(--color-field-ink);
@@ -164,7 +166,7 @@ kbd {
 }
 .field ::selection { background: var(--color-field-ink); color: var(--color-field); }
 
-/* The header's living background (src/ascii.ts): characters drifting on the field, faded in from the right. */
+/* The header's living background (src/ascii.ts): characters drifting on the field round a sun or moon, faded in from the right. */
 .alive { position: relative; isolation: isolate; overflow: hidden; }
 .alive > :not(.ascii) { position: relative; z-index: 1; }
 .ascii {

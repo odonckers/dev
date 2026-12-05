@@ -1,9 +1,12 @@
 // The header's living background: a field of characters that drifts like weather, faded in from the right.
-// Where the field runs dense, words from the journal surface and scroll past. The pointer stirs it.
+// A steady sun by day or moon by night sits in it, and the pulse ripples out from there.
+// Where the field runs dense, words from the journal surface and scroll past.
+// Day and night come from <html data-sun>, set by src/sky.js from the reader's sunrise and sunset.
 // Decoration only: aria-hidden, paused off screen, one still frame for reduced motion.
 
 const RAMP = " .·:-~=+*";
 const FPS = 12;
+const DISC = "-=+*#%@";
 
 export function startAscii() {
   const el = document.querySelector<HTMLPreElement>("[data-ascii]");
@@ -16,8 +19,6 @@ export function startAscii() {
   let cols = 0;
   let rows = 0;
   let cell = { w: 8, h: 16 };
-  let focus = { x: 0.72, y: 0.45 }; // where the ripple starts, as a share of the box
-  let target = { ...focus };
 
   const measure = () => {
     const probe = document.createElement("span");
@@ -32,10 +33,14 @@ export function startAscii() {
   };
 
   const frame = (t: number) => {
-    focus.x += (target.x - focus.x) * 0.06;
-    focus.y += (target.y - focus.y) * 0.06;
-    const fx = focus.x * cols;
-    const fy = focus.y * rows * 2; // cells are about twice as tall as wide
+    const day = document.documentElement.dataset.sun !== "night";
+    // The sun or moon: right of the headline, high on wide screens; lower on phones, where the top is masked.
+    const narrow = cols < 90;
+    const bx = cols * (narrow ? 0.74 : 0.84);
+    const by = rows * (narrow ? 0.62 : 0.3);
+    const r = Math.max(2.5, Math.min(4.5, rows * 0.09)); // in rows; columns are half as wide
+    const fx = bx;
+    const fy = by * 2; // cells are about twice as tall as wide
     const shift = Math.floor(t * 2.2);
     let out = "";
     for (let y = 0; y < rows; y++) {
@@ -54,11 +59,29 @@ export function startAscii() {
           Math.sin(d * 0.2 - t * 1.2) * Math.max(0, 1 - d / 70) * 1.6;
         v = Math.min(1, Math.max(0, (v + 1.6) / 4.6)); // to 0..1, most cells low
         v = v * v * (3 - 2 * v);
+        const b = Math.hypot((x - bx) / 2, y - by) / r; // distance from the sun or moon, in radii
+        if (b < 1.55) { out += body((x - bx) / 2, y - by, b, r, day); continue; }
         out += v > 0.72 ? stream[offset + x] : RAMP[Math.min(RAMP.length - 1, Math.floor((v / 0.72) * RAMP.length))];
       }
       out += "\n";
     }
     el.textContent = out;
+  };
+
+  // A plain disc for the sun with eight short rays; a crescent for the moon. Both hold still.
+  const body = (dx: number, dy: number, b: number, r: number, day: boolean) => {
+    if (day) {
+      if (b <= 1) return DISC[Math.min(DISC.length - 1, Math.round((1 - b * b * 0.7) * (DISC.length - 1)))];
+      const a = Math.atan2(dy, dx);
+      if (b > 1.2 && Math.cos(a * 8) > 0.9) {
+        const deg = ((a * 180) / Math.PI + 360) % 180;
+        return deg < 22 || deg > 158 ? "-" : deg < 68 ? "\\" : deg < 112 ? "|" : "/";
+      }
+      return " ";
+    }
+    if (b > 1) return " ";
+    const inner = Math.hypot(dx - r * 0.45, dy + r * 0.2) / r; // a second disc bites the crescent out
+    return inner < 0.85 ? " " : b > 0.85 ? "o" : "@";
   };
 
   measure();
@@ -67,6 +90,8 @@ export function startAscii() {
   frame(now());
   if (still) {
     new ResizeObserver(() => { measure(); frame(now()); }).observe(host);
+    document.addEventListener("sky", () => frame(now()));
+    setInterval(() => frame(now()), 60_000);
     return;
   }
 
@@ -84,10 +109,6 @@ export function startAscii() {
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); }).observe(host);
   document.addEventListener("visibilitychange", run);
   new ResizeObserver(() => measure()).observe(host);
-  host.addEventListener("pointermove", (e) => {
-    const r = host.getBoundingClientRect();
-    target = { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height };
-  }, { passive: true });
-  host.addEventListener("pointerleave", () => { target = { x: 0.72, y: 0.45 }; });
+  document.addEventListener("sky", () => frame(now()));
   run();
 }

@@ -183,7 +183,7 @@ Computers took too much of our day. I want them to give it back.
 | `shows` | Fills the section with |
 | --- | --- |
 | `text` | only the body |
-| `hero` | the first screen on the yellow field: title, body as the lead, actions as buttons |
+| `hero` | the first screen on the field (its colour follows the time of day): title, body as the lead, actions as buttons |
 | `points` | `items` as statement beside reason |
 | `steps` | `items` as a numbered line; `gate: true` marks the step a person approves |
 | `journal` | the three latest write-ups, plus the date of the last one |
