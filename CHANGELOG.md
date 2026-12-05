@@ -7,7 +7,7 @@ Generated from Conventional Commits.
 ### Features
 
 - **sky:** the field follows the reader's clock: navy at night, purple before dawn, lilac in the morning, yellow by day, coral at sunset and plum at dusk; preview any hour with `?at=21:30` or `:time 21`
-- **header:** the ASCII background becomes a scene: the sun crosses the sky by day, the moon in its real phase by night, waves break on a shore, and a small figure sits on the sand and breathes; journal titles no longer surface in it
+- **header:** a steady sun by day or crescent moon by night sits in the ASCII field, and the pulse ripples out from it; the pointer no longer moves the ripple
 
 - **journal:** daily write-ups replace the one-line log: one folder per project per day, with Markdown, Mermaid diagrams and pictures, on the home page, `/journal/`, each project page and `/journal.xml`; `/log/` redirects there
 - **routine:** a `daily-journal` skill that drafts each day's write-ups from the repos listed on each project and opens a pull request

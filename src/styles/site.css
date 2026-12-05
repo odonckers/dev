@@ -1,5 +1,5 @@
 /* Hallmark · v2.0.0 · theme: custom · idea: "the page is a buffer you drive like Neovim, and its last command is :q, go talk to someone" · vibe: "keyboard-first, loud yellow, plain words, human" · paper: white and ink, field: follows the clock, search-highlight yellow by day (src/sky.js) · faces: Commit Mono (display, controls), Atkinson Hyperlegible Next (body) · hero: the headline on a full yellow field with a block cursor, the statusline live below · posture: light/mono-heavy/chromatic-yellow · signature: vim keys, a working command line and a statusline that follows you down the page · copy: Owen's own angle, no invented figures */
-/* Hallmark · critique · P4 the argument is fewer hours at screens · O4 the page works like the editor it is named after · C4 two faces, three colours · M4 one entrance, one cursor that stops after five blinks · I4 the keys work, :q answers · S4 pictures: real screenshots and Mermaid diagrams in the journal, an ASCII sky behind the header that follows the reader's clock */
+/* Hallmark · critique · P4 the argument is fewer hours at screens · O4 the page works like the editor it is named after · C4 two faces, three colours · M4 one entrance, one cursor that stops after five blinks · I4 the keys work, :q answers · S4 pictures: real screenshots and Mermaid diagrams in the journal, a living ASCII field behind the header round a sun or moon */
 /* Hallmark · dismissed 58 · the home page indexes five posts and six projects by title, each a link to its own page */
 /* Hallmark · dismissed F4 · the second hero action is the ghost style, outlined, not filled */
 /* Hallmark · waive 64 · mono carries headings, keys and the statusline · Commit Mono and the Neovim statusline are the material of a page for a terminal and Neovim user */
@@ -166,35 +166,26 @@ kbd {
 }
 .field ::selection { background: var(--color-field-ink); color: var(--color-field); }
 
-/* The header's living background (src/ascii.ts): an ASCII sky over a sea and a shore, faded in from the right. */
+/* The header's living background (src/ascii.ts): characters drifting on the field round a sun or moon, faded in from the right. */
 .alive { position: relative; isolation: isolate; overflow: hidden; }
-.alive > :not(.ascii, .ascii-figure) { position: relative; z-index: 1; }
-.ascii, .ascii-figure {
+.alive > :not(.ascii) { position: relative; z-index: 1; }
+.ascii {
   position: absolute;
+  inset: 0;
+  z-index: 0;
   margin: 0;
+  overflow: hidden;
   font: 400 13px / 1.3 var(--font-display);
   color: var(--color-field-ink);
+  opacity: 0.42;
   white-space: pre;
   pointer-events: none;
   user-select: none;
-}
-.ascii {
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  opacity: 0.5;
   /* Clear under the name and nav, and under the headline on the left. */
-  mask-image: linear-gradient(to right, transparent 38%, var(--mask-solid) 70%), linear-gradient(to bottom, transparent 2.5rem, var(--mask-solid) 7rem);
+  mask-image: linear-gradient(to right, transparent 40%, var(--mask-solid) 88%), linear-gradient(to bottom, transparent 2.5rem, var(--mask-solid) 7rem);
   mask-composite: intersect;
 }
-/* The small figure on the sand. It breathes: about seven slow breaths a minute. */
-.ascii-figure { inset: 0 auto auto 0; z-index: 0; opacity: 0.7; }
-.ascii-figure { transform-origin: 50% 100%; }
-@media (prefers-reduced-motion: no-preference) {
-  .ascii-figure { animation: breathe 8s ease-in-out infinite; }
-  @keyframes breathe { 45% { scale: 1.04 1.09; } }
-}
-@media (max-width: 48rem) { .ascii { opacity: 0.3; mask-image: linear-gradient(to right, transparent 30%, var(--mask-solid)), linear-gradient(to bottom, transparent 9rem, var(--mask-solid) 16rem); } .ascii-figure { opacity: 0.45; } }
+@media (max-width: 48rem) { .ascii { opacity: 0.22; mask-image: linear-gradient(to right, transparent 35%, var(--mask-solid)), linear-gradient(to bottom, transparent 9rem, var(--mask-solid) 16rem); } }
 
 /* ---------- header ---------- */
 .top {

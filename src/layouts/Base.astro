@@ -4,7 +4,7 @@ import "@fontsource/commit-mono/700.css";
 import "@fontsource-variable/atkinson-hyperlegible-next";
 import "../styles/site.css";
 import { site, url } from "../site";
-import { posts, projects } from "../lib";
+import { posts, projects, journal } from "../lib";
 import sky from "../sky.js?raw";
 
 interface Props {
@@ -25,6 +25,8 @@ const nav = [
   { href: site.resume, label: "résumé" },
   { href: site.github, label: "github" },
 ];
+// Words that surface in the header's moving background: project names and the latest write-up titles.
+const asciiWords = [...(await projects()).map((p) => p.data.name), ...(await journal()).slice(0, 6).map((e) => e.data.title)].join(" · ");
 // Targets the command line can open with :e, built from the Markdown collections.
 const targets = Object.fromEntries([
   ["home", url("/")],
@@ -56,7 +58,7 @@ const targets = Object.fromEntries([
   <body>
     <a class="skip" href="#main">Skip to main content</a>
     <div class:list={[field && "field", field && "alive"]}>
-      {field && <pre class="ascii" aria-hidden="true" data-ascii></pre>}
+      {field && <pre class="ascii" aria-hidden="true" data-ascii data-words={asciiWords}></pre>}
       <header class="top wrap">
         <a class="name" href={url("/")}>owen donckers</a>
         <nav aria-label="Main">
