@@ -46,35 +46,13 @@ jobs:
       - id: deployment
         uses: actions/deploy-pages@v4
 
-  # The terminal site (term/): build it natively and drive it over SSH, on every pull request.
-  term:
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: term
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
-        with:
-          node-version: 24
-          cache: npm
-          cache-dependency-path: term/package-lock.json
-      - run: sudo apt-get install -y --no-install-recommends lld
-      - run: npm ci
-      - run: sh vendor.sh
-      - run: npm ci --prefix ..
-      - run: npm run content
-      - run: npm run build
-      - run: npm test
-
-  # AWS (github.com/odonckers/infra): the web site to S3 + CloudFront (services/aws/web/), and the
-  # terminal site to the term.odonckers.dev server (services/aws/term/). Runs once the repo variable
-  # AWS_ACCOUNT_ID is set, after the infra pull request is applied. GitHub Pages keeps serving
-  # odonckers.dev until its DNS moves.
+  # AWS (github.com/odonckers/infra): the web site to S3 + CloudFront (services/aws/web/). Runs once
+  # the repo variable AWS_ACCOUNT_ID is set, after the infra pull request is applied. GitHub Pages
+  # keeps serving odonckers.dev until its DNS moves.
   aws:
     if: github.ref == 'refs/heads/main' && vars.AWS_ACCOUNT_ID != ''
-    needs: [build, term]
-    runs-on: ubuntu-24.04-arm # the term server is ARM (t4g)
+    needs: build
+    runs-on: ubuntu-latest
     permissions:
       contents: read
       id-token: write
@@ -83,25 +61,14 @@ jobs:
       cancel-in-progress: false
     env:
       WEB_BUCKET: odonckers-web-${{ vars.AWS_ACCOUNT_ID }}
-      TERM_BUCKET: odonckers-term-builds-${{ vars.AWS_ACCOUNT_ID }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: npm
-      - run: sudo apt-get install -y --no-install-recommends lld
       - run: npm ci
       - run: npm run build
-      - name: build the terminal site
-        working-directory: term
-        run: |
-          npm ci
-          sh vendor.sh
-          npm run content
-          npm run build
-          npm prune --omit=dev
-      - run: deploy/bundle.sh "$RUNNER_TEMP/term.tar.gz"
       - uses: aws-actions/configure-aws-credentials@v5
         with:
           role-to-assume: arn:aws:iam::${{ vars.AWS_ACCOUNT_ID }}:role/site-deploy
@@ -120,29 +87,3 @@ jobs:
           id=$(aws cloudfront list-distributions \
             --query "DistributionList.Items[?Aliases.Items && contains(Aliases.Items, 'odonckers.dev')].Id | [0]" --output text)
           aws cloudfront create-invalidation --distribution-id "$id" --paths "/*" --query Invalidation.Id --output text
-
-      - name: terminal build to S3
-        run: |
-          aws s3 cp "$RUNNER_TEMP/term.tar.gz" "s3://$TERM_BUCKET/releases/$GITHUB_SHA.tar.gz"
-          aws s3 cp "s3://$TERM_BUCKET/releases/$GITHUB_SHA.tar.gz" "s3://$TERM_BUCKET/current.tar.gz"
-      - name: switch the term server to it
-        run: |
-          id=$(aws ssm send-command \
-            --document-name AWS-RunShellScript \
-            --targets Key=tag:Name,Values=term \
-            --comment "deploy odonckers/dev $GITHUB_SHA" \
-            --parameters "commands=[\"/usr/local/bin/term-deploy $GITHUB_SHA\"]" \
-            --query Command.CommandId --output text)
-          status=None
-          for _ in $(seq 1 60); do
-            status=$(aws ssm list-command-invocations --command-id "$id" --details \
-              --query 'CommandInvocations[0].Status' --output text)
-            case "$status" in
-              Success) break ;;
-              Pending|InProgress|Delayed|None) sleep 5 ;;
-              *) echo "::error::deploy $status"; break ;;
-            esac
-          done
-          aws ssm list-command-invocations --command-id "$id" --details \
-            --query 'CommandInvocations[0].CommandPlugins[0].Output' --output text
-          [ "$status" = Success ]

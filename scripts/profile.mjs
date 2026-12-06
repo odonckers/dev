@@ -6,16 +6,52 @@
 // The profile is a snippet of the site, so it says nothing the site doesn't: the hero, the values,
 // the projects and the latest journal write-ups. Drafts stay out. odonckers/odonckers runs this on a
 // schedule and commits the result, so edit the Markdown here, never the profile README.
-import { load, date, oneLine } from "./content.mjs";
+import { readdirSync, readFileSync, existsSync } from "node:fs";
+import { join } from "node:path";
+import { parse } from "yaml";
 
+const root = new URL("..", import.meta.url).pathname;
+const content = join(root, "src/content");
 const SITE = "https://odonckers.dev";
 const LATEST = 5;
 
-const all = load();
-const home = Object.fromEntries(all.home.map((s) => [s.id, s]));
-const { live, values, layered } = all;
-const tech = [...all.tech].sort((a, b) => a.data.name.localeCompare(b.data.name));
-const journal = all.journal.slice(0, LATEST);
+/** Front matter and body of one Markdown file. */
+function read(path) {
+  const [, fm, body] = readFileSync(path, "utf8").match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/) ?? [];
+  if (fm === undefined) throw new Error(`profile: no front matter in ${path}`);
+  return { data: parse(fm) ?? {}, body: body.trim() };
+}
+
+/** Every live file in a collection, with its id as the site builds it (folder/index.md → folder). */
+function collection(name) {
+  const dir = join(content, name);
+  return readdirSync(dir, { withFileTypes: true })
+    .flatMap((d) => {
+      if (d.isFile() && d.name.endsWith(".md")) return [{ id: d.name.slice(0, -3), ...read(join(dir, d.name)) }];
+      const index = join(dir, d.name, "index.md");
+      return d.isDirectory() && existsSync(index) ? [{ id: d.name, ...read(index) }] : [];
+    })
+    .filter((e) => !e.data.draft);
+}
+
+const byOrder = (a, b) => (a.data.order ?? 100) - (b.data.order ?? 100) || a.id.localeCompare(b.id);
+const date = (d) => (d instanceof Date ? d.toISOString() : String(d)).slice(0, 10);
+const oneLine = (s) => s.replace(/\s+/g, " ").trim();
+
+const home = Object.fromEntries(collection("home").map((s) => [s.id, s]));
+const projects = collection("projects").sort(byOrder);
+const live = new Map(projects.map((p) => [p.id, p]));
+const values = collection("values").sort(byOrder);
+// Projects by layer, the ground first. A project that names no layer is one of the projects.
+const layers = collection("layers").sort((a, b) => a.data.level - b.data.level || byOrder(a, b));
+const layered = layers
+  .map((l) => ({ layer: l, items: projects.filter((p) => (p.data.layer ?? "projects") === l.id) }))
+  .filter((g) => g.items.length > 0);
+const tech = collection("tech").sort((a, b) => a.data.name.localeCompare(b.data.name));
+const journal = collection("journal")
+  .filter((e) => live.has(e.data.project))
+  .sort((a, b) => date(b.data.date).localeCompare(date(a.data.date)) || a.id.localeCompare(b.id))
+  .slice(0, LATEST);
 
 const project = (p) => {
   const source = p.data.source !== "closed" && p.data.links?.find((l) => l.label === "Source");
