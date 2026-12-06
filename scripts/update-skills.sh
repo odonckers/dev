@@ -19,5 +19,6 @@ pull nextlevelbuilder/ui-ux-pro-max-skill .claude/skills/ui-ux-pro-max ui-ux-pro
 pull pritamux/gridlines skills/gridlines gridlines
 pull ronykax/skills skills/draw-icons draw-icons
 pull cathrynlavery/diagram-design skills/diagram-design diagram-design
+pull ibelick/skills skills/extract-taste extract-taste
 # Our skin: the site's colours and faces. Keep it after every update.
 cp "$root/docs/diagram-style-guide.md" "$root/.claude/skills/diagram-design/references/style-guide.md"
