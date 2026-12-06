@@ -106,7 +106,10 @@ export function startVim() {
 
   let pending = "";
   addEventListener("keydown", (e) => {
-    if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.defaultPrevented) return;
+    // ⌘K or Ctrl+K opens the command line too, the way a search field opens on a Mac.
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k" && !dialog.open) { e.preventDefault(); return openCmd(); }
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
     const t = e.target as HTMLElement;
     if (dialog.open || t.closest("input, textarea, select, [contenteditable]")) return;
     const k = e.key;

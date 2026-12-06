@@ -15,6 +15,7 @@ export function startAscii() {
   const words = (el.dataset.words || "owen donckers").toLowerCase();
   const stream = `${words} · `.repeat(Math.ceil(400 / (words.length + 3)));
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const sunAt = { x: Number(el.dataset.sunX ?? 0.72), y: Number(el.dataset.sunY ?? 0.42) };
 
   let cols = 0;
   let rows = 0;
@@ -34,11 +35,10 @@ export function startAscii() {
 
   const frame = (t: number) => {
     const day = document.documentElement.dataset.sun !== "night";
-    // The sun or moon: right of the headline, high on wide screens; lower on phones, where the top is masked.
-    const narrow = cols < 90;
-    const bx = cols * (narrow ? 0.74 : 0.84);
-    const by = rows * (narrow ? 0.62 : 0.3);
-    const r = Math.max(2.5, Math.min(4.5, rows * 0.09)); // in rows; columns are half as wide
+    // The sun or moon sits where the window asks (data-sun-x, data-sun-y as fractions), right of centre by default.
+    const bx = cols * sunAt.x;
+    const by = rows * sunAt.y;
+    const r = Math.max(2.5, Math.min(5.5, rows * 0.13)); // in rows; columns are half as wide
     const fx = bx;
     const fy = by * 2; // cells are about twice as tall as wide
     const shift = Math.floor(t * 2.2);

@@ -2,11 +2,11 @@
 import Icon from "../components/Icon.astro";
 import "@fontsource/commit-mono/400.css";
 import "@fontsource/commit-mono/700.css";
-import "@fontsource-variable/atkinson-hyperlegible-next";
+import "@fontsource-variable/inter/opsz.css";
 import "../styles/site.css";
 import { site, url } from "../site";
 import { getCollection } from "astro:content";
-import { posts, projects, journal } from "../lib";
+import { posts, projects } from "../lib";
 import skyScript from "../sky.js?raw";
 import zones from "../zones.txt?raw";
 
@@ -14,7 +14,7 @@ interface Props {
   title?: string;
   description?: string;
   file: string; // what the statusline shows for this page
-  field?: boolean; // the header sits on the field, whose colour follows the clock
+  field?: boolean; // the page opens with a head of its own, slotted in as "field"
 }
 
 const { title, description = site.description, file, field = false } = Astro.props;
@@ -32,8 +32,6 @@ const elsewhere = [
   { href: site.x, label: "Owen on X", logo: "x" },
   { href: site.github, label: "Owen on GitHub", logo: "github" },
 ];
-// Words that surface in the header's moving background: project names and the latest write-up titles.
-const asciiWords = [...(await projects()).map((p) => p.data.name), ...(await journal()).slice(0, 6).map((e) => e.data.title)].join(" · ");
 // Targets the command line can open with :e, built from the Markdown collections.
 const targets = Object.fromEntries([
   ["home", url("/")],
@@ -58,7 +56,8 @@ const targets = Object.fromEntries([
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta name="theme-color" content="#f5cf3a" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
     <script is:inline set:html={skyScript.replace("__ZONES__", zones.trim())} />
     <link rel="icon" href={url("/favicon.svg")} type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title="Writing" href={url("/rss.xml")} />
@@ -66,9 +65,8 @@ const targets = Object.fromEntries([
   </head>
   <body>
     <a class="skip" href="#main">Skip to main content</a>
-    <div class:list={[field && "field", field && "alive"]}>
-      {field && <pre class="ascii" aria-hidden="true" data-ascii data-words={asciiWords}></pre>}
-      <header class="top wrap">
+    <header class="globalnav">
+      <div class="top wrap">
         <div class="who">
           <a class="name" href={url("/")}>owen donckers</a>
           <ul class="elsewhere" aria-label="Elsewhere">
@@ -82,13 +80,13 @@ const targets = Object.fromEntries([
             ))}
           </ul>
         </nav>
-      </header>
-      <slot name="field" />
-    </div>
+      </div>
+    </header>
+    {field && <div class="pagetop"><p class="eyebrow wrap" aria-hidden="true">~/{file}</p><slot name="field" /></div>}
     <main id="main" tabindex="-1" data-file={file}>
       <slot />
     </main>
-    <footer class="quit field" data-file=":q">
+    <footer class="quit" data-file=":q">
       <div class="wrap">
         <p class="cmd" aria-hidden="true">:q</p>
         <h2 class="visually-hidden">Contact</h2>
@@ -110,7 +108,7 @@ const targets = Object.fromEntries([
       <span class="file" data-file-name>{file}</span>
       <span class="msg" data-msg></span>
       <span class="pct" data-pct>Top</span>
-      <button type="button" data-open-cmd aria-label="Open the command line">: commands</button>
+      <button type="button" data-open-cmd aria-label="Open the command line"><kbd>:</kbd> commands</button>
     </div>
 
     <dialog class="cmdline" aria-label="Command line">
