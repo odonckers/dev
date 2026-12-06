@@ -1,6 +1,6 @@
-/* Hallmark · v2.0.0 · theme: custom · idea: "a calm, bright page with a terminal living inside it: Apple's restraint, a Neovim user's keys" · vibe: "airy, fog-grey tiles, one rust accent, mono where the machine shows through" · taste: taste/apple-developer (extract-taste canvas) · paper: Owen's Rex themes, Newsprint Fog #f2f2f0 by day and Charcoal Atelier #161616 by night · field: one still field of ASCII down the left edge, under the rail, fading out to the right · faces: Inter Variable with optical sizes (display, body), Commit Mono (terminal layer: eyebrows, keys, meta, statusline) · hero: a headline with a block cursor, set flush left beside the rail · posture: light/sans-led/one accent · signature: file-path eyebrows, a frosted rail down the left, the scroll position and : in the corner, a Spotlight-style command line · copy: Owen's own angle, no invented figures */
+/* Hallmark · v2.0.0 · theme: custom · idea: "a calm, bright page with a terminal living inside it: Apple's restraint, a Neovim user's keys" · vibe: "airy, fog-grey tiles, one rust accent, mono where the machine shows through" · taste: taste/apple-developer (extract-taste canvas) · paper: Owen's Rex themes, Newsprint Fog #f2f2f0 by day and Charcoal Atelier #161616 by night · faces: Inter Variable with optical sizes (display, body), Commit Mono (terminal layer: eyebrows, keys, meta, statusline) · hero: a headline with a block cursor, set flush left beside the rail · posture: light/sans-led/one accent · signature: file-path eyebrows, a frosted rail down the left, the scroll position and : in the corner, a Spotlight-style command line · copy: Owen's own angle, no invented figures */
 /* Hallmark · posture note · no top or bottom bars: a rail centred down the left holds the areas, and the scroll position and : sit in the bottom-left corner. Everything hangs off the left: no right-hand margin to balance the rail (Owen, 2026-12-06) */
-/* Hallmark · critique · P4 the argument is fewer hours at screens · O4 the page still drives like the editor · C4 one sans, one mono, one rust, one still field · M4 one entrance, one cursor that stops after five blinks · I4 the keys work, ⌘K and : open the command line · S4 the ASCII field and Owen's photo carry the left edge */
+/* Hallmark · critique · P4 the argument is fewer hours at screens · O4 the page still drives like the editor · C4 one sans, one mono, one rust · M4 one entrance, one cursor that stops after five blinks · I4 the keys work, ⌘K and : open the command line · S4 Owen's photo tops the rail */
 /* Hallmark · dismissed 58 · the home page indexes five posts and six projects by title, each a link to its own page */
 /* Hallmark · waive 64 · --font-outlier is Commit Mono · eyebrows, keys, meta and the statusline are the terminal layer the redesign keeps on purpose */
 
@@ -227,8 +227,8 @@ kbd + kbd { margin-inline-start: 0.2em; }
 .rail a[aria-current="page"] { background: var(--color-hair); color: var(--color-ink); font-weight: 600; }
 .rail a[aria-current="page"] .icon { color: var(--color-accent); }
 /* Owen's photo, then his name: who the site is, before where it goes. */
-.rail a.rail-name { flex-direction: column; align-items: flex-start; gap: var(--space-sm); padding-block: var(--space-xs); margin-block-end: var(--space-2xs); font: 600 var(--text-sm) / 1 var(--font-mono); letter-spacing: -0.01em; }
-.rail-name img { display: block; inline-size: 3rem; block-size: 3rem; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1px var(--color-hair); }
+.rail a.rail-name { flex-direction: column; align-items: stretch; gap: var(--space-sm); padding-block: var(--space-xs); margin-block-end: var(--space-2xs); font: 600 var(--text-sm) / 1 var(--font-mono); letter-spacing: -0.01em; }
+.rail-name img { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 1; border-radius: var(--radius); box-shadow: 0 0 0 1px var(--color-hair); }
 .rail-name span::after { content: "_"; color: var(--color-accent); }
 .rail ul { display: grid; gap: 2px; list-style: none; }
 .rail-links a { font-size: var(--text-sm); letter-spacing: -0.006em; }
@@ -287,27 +287,6 @@ kbd + kbd { margin-inline-start: 0.2em; }
   @keyframes settle { from { opacity: 0; transform: translateY(8px); } }
 }
 @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
-
-/* ---------- the backdrop: a still ASCII field down the left, under the rail ---------- */
-.backdrop {
-  position: fixed;
-  inset-block: 0;
-  inset-inline-start: 0;
-  z-index: 1;
-  inline-size: calc(var(--rail-w) + 5rem);
-  margin: 0;
-  overflow: hidden;
-  font: 400 12px / 1.3 var(--font-mono);
-  color: var(--color-ink-3);
-  opacity: 0.45;
-  white-space: pre;
-  pointer-events: none;
-  user-select: none;
-  mask-image: linear-gradient(to right, var(--mask-solid) 45%, transparent);
-  -webkit-mask-image: linear-gradient(to right, var(--mask-solid) 45%, transparent);
-}
-/* On a phone the page has the whole width, so the field steps aside. */
-@media (max-width: 59.99rem) { .backdrop { display: none; } }
 
 /* ---------- page heads ---------- */
 .pagetop { padding-block: var(--space-3xl) 0; }

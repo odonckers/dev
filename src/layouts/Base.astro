@@ -1,6 +1,5 @@
 ---
 import Icon from "../components/Icon.astro";
-import Backdrop from "../components/Backdrop.astro";
 import "@fontsource/commit-mono/400.css";
 import "@fontsource/commit-mono/700.css";
 import "@fontsource-variable/inter/opsz.css";
@@ -64,11 +63,10 @@ const targets = Object.fromEntries([
   </head>
   <body>
     <a class="skip" href="#main">Skip to main content</a>
-    <Backdrop />
     <!-- The site's areas on a rail down the left, centred top to bottom. On a phone it opens from the corner. -->
     <nav class="rail" id="rail" aria-label="Main">
       <a class="rail-name" href={url("/")} aria-current={path === url("/") ? "page" : undefined}>
-        <img src={url("/owen.jpg")} alt="" width="96" height="96" decoding="async" />
+        <img src={url("/owen.jpg")} alt="" width="160" height="160" decoding="async" />
         <span>owen donckers</span>
       </a>
       <ul class="rail-links">
