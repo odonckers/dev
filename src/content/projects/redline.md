@@ -1,11 +1,11 @@
 ---
 name: Redline
-tagline: A fast, keyboard-first desktop client for Redmine, in the style of Linear. Works with any Redmine server and your own API key.
+tagline: Your issue trackers in the terminal, at the speed of Vim. Redmine first, more trackers to come.
 status: Pre-release
-stack: [tauri, rust]
+stack: [typescript]
 links:
-  - label: Releases
-    href: https://github.com/odonckers/redline/releases
+  - label: Website
+    href: https://odonckers.github.io/redline/
   - label: Source
     href: https://github.com/odonckers/redline
 featured: true
@@ -13,6 +13,6 @@ order: 5
 repos: [odonckers/redline]
 ---
 
-Redline lists and edits issues, teams and cycles from the keyboard or a command menu. It keeps a local copy for speed and works with servers behind a proxy, with no admin rights or plugins needed.
+Issue trackers live in browser tabs that are slow to open, slow to search and built for the mouse. Redline puts your work in the terminal, behind Vim keys and arrow keys alike, with one query language whichever tracker holds the work.
 
-It runs on macOS and Windows. It is open source under Apache-2.0 and in early development; pre-release builds are on the releases page.
+It is quiet on the network: it loads only what's on screen, caches every answer, and paces each request so it never gets anyone rate-limited. It is open source under Apache-2.0, with Redmine as its first tracker.

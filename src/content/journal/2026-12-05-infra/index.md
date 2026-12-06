@@ -42,6 +42,12 @@ The infrastructure repo is one of the repos it manages, so it has to be careful 
 
 Two gaps came from the GitHub provider itself. Read-only tokens can't see merge settings, so pull request plans would show them all as off. I stopped managing them. The provider also drops a Pages custom domain when it saves, so custom domains stay in each repo's settings, with a check that warns when one differs from the code.
 
+## Later that evening
+
+Once the repos were in code, the chores started paying off. One pull request turned on "delete the branch after merge" for all 35 active repos and filled in each one's About section: description, website and topics, drafted from its README for me to review. Without Terraform, that's 35 settings pages to click through. Here it was one table to read in a pull request.
+
+I also created my GitHub profile repo from code, gave Redline its own subdomain and Pages site, and brought my SSH keys under Terraform. Only their public halves live in code. The provider that reads my password manager would have copied private keys into Terraform's state, and any CI token able to read them could leak them to a pull request. So CI never touches the password manager, and a script on my own machine checks that every key GitHub trusts has its private half stored safely.
+
 ## What's next
 
 Point the remaining project site at its subdomain, and bring the next service in as its own module when a project needs it.
