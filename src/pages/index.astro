@@ -36,7 +36,7 @@ const hero = sections.find((s) => s.data.shows === "hero");
 const rest = sections.filter((s) => s !== hero);
 const href = (h: string) => (h.startsWith("/") ? url(h) : h);
 ---
-<Base file="README.md">
+<Base file="README.md" card={hero && { title: hero.data.title, description: hero.body?.trim() }}>
   {hero && (
     <section class="hero wrap enter" aria-labelledby="hero-title">
       <Me />
