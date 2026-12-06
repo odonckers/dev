@@ -2,19 +2,17 @@
 import Icon from "../components/Icon.astro";
 import "@fontsource/commit-mono/400.css";
 import "@fontsource/commit-mono/700.css";
-import "@fontsource-variable/atkinson-hyperlegible-next";
+import "@fontsource-variable/inter/opsz.css";
 import "../styles/site.css";
 import { site, url } from "../site";
 import { getCollection } from "astro:content";
-import { posts, projects, journal } from "../lib";
-import skyScript from "../sky.js?raw";
-import zones from "../zones.txt?raw";
+import { posts, projects } from "../lib";
 
 interface Props {
   title?: string;
   description?: string;
   file: string; // what the statusline shows for this page
-  field?: boolean; // the header sits on the field, whose colour follows the clock
+  field?: boolean; // the page opens with a head of its own, slotted in as "field"
 }
 
 const { title, description = site.description, file, field = false } = Astro.props;
@@ -32,8 +30,6 @@ const elsewhere = [
   { href: site.x, label: "Owen on X", logo: "x" },
   { href: site.github, label: "Owen on GitHub", logo: "github" },
 ];
-// Words that surface in the header's moving background: project names and the latest write-up titles.
-const asciiWords = [...(await projects()).map((p) => p.data.name), ...(await journal()).slice(0, 6).map((e) => e.data.title)].join(" · ");
 // Targets the command line can open with :e, built from the Markdown collections.
 const targets = Object.fromEntries([
   ["home", url("/")],
@@ -58,37 +54,35 @@ const targets = Object.fromEntries([
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta name="theme-color" content="#f5cf3a" />
-    <script is:inline set:html={skyScript.replace("__ZONES__", zones.trim())} />
+    <meta name="theme-color" content="#f2f2f0" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#161616" media="(prefers-color-scheme: dark)" />
+    <script is:inline>document.documentElement.classList.add("js");</script>
     <link rel="icon" href={url("/favicon.svg")} type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title="Writing" href={url("/rss.xml")} />
     <link rel="alternate" type="application/rss+xml" title="Journal" href={url("/journal.xml")} />
   </head>
   <body>
     <a class="skip" href="#main">Skip to main content</a>
-    <div class:list={[field && "field", field && "alive"]}>
-      {field && <pre class="ascii" aria-hidden="true" data-ascii data-words={asciiWords}></pre>}
-      <header class="top wrap">
-        <div class="who">
-          <a class="name" href={url("/")}>owen donckers</a>
-          <ul class="elsewhere" aria-label="Elsewhere">
-            {elsewhere.map((n) => <li><a href={n.href} aria-label={n.label} title={n.label}><Icon logo={n.logo} /></a></li>)}
-          </ul>
-        </div>
-        <nav aria-label="Main">
-          <ul>
-            {nav.map((n) => (
-              <li><a href={n.href} aria-current={path.startsWith(n.href) ? "page" : undefined}><Icon name={n.icon} />{n.label}</a></li>
-            ))}
-          </ul>
-        </nav>
-      </header>
-      <slot name="field" />
-    </div>
+    <!-- The site's areas on a rail down the left, centred top to bottom. On a phone it opens from the corner. -->
+    <nav class="rail" id="rail" aria-label="Main">
+      <a class="rail-name" href={url("/")} aria-current={path === url("/") ? "page" : undefined}>
+        <img src={url("/owen.jpg")} alt="" width="160" height="160" decoding="async" />
+        <span>owen donckers</span>
+      </a>
+      <ul class="rail-links">
+        {nav.map((n) => (
+          <li><a href={n.href} aria-current={path.startsWith(n.href) ? "page" : undefined}><Icon name={n.icon} /><span>{n.label}</span></a></li>
+        ))}
+      </ul>
+      <ul class="elsewhere" aria-label="Elsewhere">
+        {elsewhere.map((n) => <li><a href={n.href} aria-label={n.label} title={n.label}><Icon logo={n.logo} /></a></li>)}
+      </ul>
+    </nav>
+    {field && <div class="pagetop"><p class="eyebrow wrap" aria-hidden="true">~/{file}</p><slot name="field" /></div>}
     <main id="main" tabindex="-1" data-file={file}>
       <slot />
     </main>
-    <footer class="quit field" data-file=":q">
+    <footer class="quit" data-file=":q">
       <div class="wrap">
         <p class="cmd" aria-hidden="true">:q</p>
         <h2 class="visually-hidden">Contact</h2>
@@ -105,12 +99,16 @@ const targets = Object.fromEntries([
       </div>
     </footer>
 
-    <div class="statusline" role="status" aria-live="polite">
-      <span class="mode" data-mode>NORMAL</span>
-      <span class="file" data-file-name>{file}</span>
-      <span class="msg" data-msg></span>
-      <span class="pct" data-pct>Top</span>
-      <button type="button" data-open-cmd aria-label="Open the command line">: commands</button>
+    <!-- The corner: how far down the page you are, and the command line. -->
+    <div class="corner">
+      <button class="menu" type="button" aria-controls="rail" aria-expanded="false" data-rail-toggle><span class="visually-hidden">Open the menu</span><i aria-hidden="true"></i></button>
+      <div class="statusline" role="status" aria-live="polite">
+        <span class="mode visually-hidden" data-mode>NORMAL</span>
+        <span class="file visually-hidden" data-file-name>{file}</span>
+        <span class="msg" data-msg></span>
+        <span class="pct" data-pct title="How far down the page you are">Top</span>
+        <button type="button" data-open-cmd aria-label="Open the command line" title="Command line ( : or ⌘K )"><kbd>:</kbd></button>
+      </div>
     </div>
 
     <dialog class="cmdline" aria-label="Command line">
@@ -118,7 +116,7 @@ const targets = Object.fromEntries([
         <label for="cmd">:</label>
         <input id="cmd" name="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" list="cmd-list" />
         <datalist id="cmd-list">
-          {["help", "now", "journal", "writing", "projects", "stack", "home", "time", "q", ...Object.keys(targets).map((t) => `e ${t}`)].map((c) => <option value={c} />)}
+          {["help", "now", "journal", "writing", "projects", "stack", "home", "q", ...Object.keys(targets).map((t) => `e ${t}`)].map((c) => <option value={c} />)}
         </datalist>
       </form>
       <p class="complete">Try <code>help</code>, <code>e journal</code>, <code>e redline</code> or <code>q</code>. Tab completes.</p>
@@ -128,11 +126,9 @@ const targets = Object.fromEntries([
     <script>
       import { startVim } from "../vim";
       import { renderDiagrams } from "../mermaid";
-      import { startAscii } from "../ascii";
       import { inlineFigures } from "../figures";
       startVim();
       inlineFigures();
-      startAscii();
       renderDiagrams();
     </script>
   </body>

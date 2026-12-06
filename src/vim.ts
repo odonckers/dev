@@ -66,11 +66,6 @@ export function startVim() {
       const keys = document.getElementById("keys");
       return keys ? keys.scrollIntoView({ behavior: smooth }) : go(`${targets.home}#keys`);
     }
-    if (head === "time") {
-      if (arg && !/^\d{1,2}(:\d{2})?$/.test(arg)) return say(`E474: Try :time 21 or :time 6:30`);
-      document.dispatchEvent(new CustomEvent("sky", { detail: arg || null }));
-      return say(arg ? `The sky at ${arg}. :time on its own goes back to your clock.` : "Back to your clock.");
-    }
     if (head === "$") return scrollTo({ top: document.documentElement.scrollHeight, behavior: smooth });
     if (/^\d+$/.test(head)) return scrollTo({ top: 0, behavior: smooth });
     if ((head === "e" || head === "edit") && arg) {
@@ -97,16 +92,31 @@ export function startVim() {
         const hits = Object.keys(targets).filter((k) => k.startsWith(arg));
         if (hits.length) input.value = `${head} ${hits[0]}`;
       } else {
-        const hit = ["help", "now", "journal", "writing", "projects", "stack", "home", "time", "quit"].find((c) => c.startsWith(head));
+        const hit = ["help", "now", "journal", "writing", "projects", "stack", "home", "quit"].find((c) => c.startsWith(head));
         if (hit) input.value = hit;
       }
     }
   });
   document.querySelectorAll("[data-open-cmd]").forEach((b) => b.addEventListener("click", openCmd));
 
+  // On a phone the rail opens from the corner; a link or Escape closes it.
+  const toggle = document.querySelector<HTMLButtonElement>("[data-rail-toggle]");
+  const rail = document.querySelector<HTMLElement>("#rail");
+  const setRail = (open: boolean) => {
+    document.documentElement.classList.toggle("rail-open", open);
+    toggle?.setAttribute("aria-expanded", String(open));
+    if (open) rail?.querySelector<HTMLElement>("a")?.focus();
+  };
+  toggle?.addEventListener("click", () => setRail(!document.documentElement.classList.contains("rail-open")));
+  rail?.addEventListener("click", (e) => { if ((e.target as HTMLElement).closest("a")) setRail(false); });
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && document.documentElement.classList.contains("rail-open")) { setRail(false); toggle?.focus(); } });
+
   let pending = "";
   addEventListener("keydown", (e) => {
-    if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.defaultPrevented) return;
+    // ⌘K or Ctrl+K opens the command line too, the way a search field opens on a Mac.
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k" && !dialog.open) { e.preventDefault(); return openCmd(); }
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
     const t = e.target as HTMLElement;
     if (dialog.open || t.closest("input, textarea, select, [contenteditable]")) return;
     const k = e.key;
