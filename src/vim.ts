@@ -104,6 +104,18 @@ export function startVim() {
   });
   document.querySelectorAll("[data-open-cmd]").forEach((b) => b.addEventListener("click", openCmd));
 
+  // On a phone the rail opens from the corner; a link or Escape closes it.
+  const toggle = document.querySelector<HTMLButtonElement>("[data-rail-toggle]");
+  const rail = document.querySelector<HTMLElement>("#rail");
+  const setRail = (open: boolean) => {
+    document.documentElement.classList.toggle("rail-open", open);
+    toggle?.setAttribute("aria-expanded", String(open));
+    if (open) rail?.querySelector<HTMLElement>("a")?.focus();
+  };
+  toggle?.addEventListener("click", () => setRail(!document.documentElement.classList.contains("rail-open")));
+  rail?.addEventListener("click", (e) => { if ((e.target as HTMLElement).closest("a")) setRail(false); });
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && document.documentElement.classList.contains("rail-open")) { setRail(false); toggle?.focus(); } });
+
   let pending = "";
   addEventListener("keydown", (e) => {
     if (e.defaultPrevented) return;

@@ -1,5 +1,6 @@
-/* Hallmark · v2.0.0 · theme: custom · idea: "a calm, bright page with a terminal living inside it: Apple's restraint, a Neovim user's keys" · vibe: "airy, warm paper tiles, one cyan, mono where the machine shows through" · taste: taste/apple-developer (extract-taste canvas) · paper: Flexoki, the theme in Owen's terminal: #fffcf0 with #f2f0e5 tiles, dark #100f0f with #1c1b1a tiles · field: the sky window follows the reader's clock (src/sky.js) · faces: Inter Variable with optical sizes (display, body), Commit Mono (terminal layer: eyebrows, keys, meta, statusline) · hero: a centred headline with a block cursor over a terminal window holding the live ASCII sky · posture: light/sans-led/one accent · signature: file-path eyebrows, a frosted statusline capsule, a Spotlight-style command line · copy: Owen's own angle, no invented figures */
-/* Hallmark · critique · P4 the argument is fewer hours at screens · O4 the page still drives like the editor · C4 one sans, one mono, one cyan, one sky · M4 one entrance, one cursor that stops after five blinks · I4 the keys work, ⌘K and : open the command line · S4 the sky window is the picture on the first screen */
+/* Hallmark · v2.0.0 · theme: custom · idea: "a calm, bright page with a terminal living inside it: Apple's restraint, a Neovim user's keys" · vibe: "airy, fog-grey tiles, one rust accent, mono where the machine shows through" · taste: taste/apple-developer (extract-taste canvas) · paper: Owen's Rex themes, Newsprint Fog #f2f2f0 by day and Charcoal Atelier #161616 by night · field: the sky window follows the reader's clock (src/sky.js) · faces: Inter Variable with optical sizes (display, body), Commit Mono (terminal layer: eyebrows, keys, meta, statusline) · hero: a centred headline with a block cursor over a terminal window holding the live ASCII sky · posture: light/sans-led/one accent · signature: file-path eyebrows, a frosted rail down the left, the scroll position and : in the corner, a Spotlight-style command line · copy: Owen's own angle, no invented figures */
+/* Hallmark · posture note · no top or bottom bars: a rail centred down the left holds the areas, and the scroll position and : sit in the bottom-left corner (Owen, 2026-12-06) */
+/* Hallmark · critique · P4 the argument is fewer hours at screens · O4 the page still drives like the editor · C4 one sans, one mono, one rust, one sky · M4 one entrance, one cursor that stops after five blinks · I4 the keys work, ⌘K and : open the command line · S4 the sky window is the picture on the first screen */
 /* Hallmark · dismissed 58 · the home page indexes five posts and six projects by title, each a link to its own page */
 /* Hallmark · waive 64 · --font-outlier is Commit Mono · eyebrows, keys, meta and the statusline are the terminal layer the redesign keeps on purpose */
 
@@ -9,58 +10,59 @@
   scrollbar-color: var(--color-ink-3) var(--color-paper);
   caret-color: var(--color-accent);
 
-  /* Layout and type from taste/apple-developer; colours are Flexoki (kepano/flexoki, MIT), the light and dark
-     theme Owen runs in his terminal (dotfiles: dev/.config/ghostty/themes/Flexoki Light and Flexoki Dark). */
-  --color-paper: light-dark(#fffcf0, #100f0f);
-  --color-paper-2: light-dark(#f2f0e5, #1c1b1a);
-  --color-tile: light-dark(#f2f0e5, #1c1b1a);
-  --color-tile-2: light-dark(#e6e4d9, #282726);
-  --color-ink: light-dark(#100f0f, #cecdc3);
-  --color-ink-2: light-dark(#403e3c, #b7b5ac);
-  --color-ink-3: light-dark(#6f6e69, #878580);
-  --color-rule: light-dark(#dad8ce, #343331);
-  --color-hair: light-dark(rgb(16 15 15 / 0.1), rgb(206 205 195 / 0.12));
-  --color-accent: light-dark(#1c6c66, #3aa99f); /* links: Flexoki cyan (700 by day for contrast), the accent in Owen's terminal */
-  --color-action: light-dark(#1c6c66, #24837b); /* filled capsule */
-  --color-action-hover: light-dark(#164f4a, #1c6c66);
-  --color-focus: light-dark(#205ea6, #4385be);
-  --color-glass: light-dark(rgb(255 252 240 / 0.8), rgb(16 15 15 / 0.8));
-  --color-sheet: light-dark(rgb(255 252 240 / 0.95), rgb(28 27 26 / 0.95));
-  --color-bar: rgb(16 15 15 / 0.85);
-  --color-bar-ink: #cecdc3;
-  --color-bar-ink-2: #b7b5ac;
-  --color-bar-ink-3: #878580;
-  --color-bar-fill: rgb(206 205 195 / 0.1);
-  --color-bar-fill-2: rgb(206 205 195 / 0.2);
-  --color-bar-edge: rgb(206 205 195 / 0.1);
-  /* The ground layer of projects sits dark in both schemes, like the base of a device. */
-  --color-deep: light-dark(#1c1b1a, #282726);
-  --color-deep-2: light-dark(#282726, #343331);
-  --color-deep-ink: #cecdc3;
-  --color-deep-ink-2: #b7b5ac;
-  --color-deep-ink-3: #878580;
-  --color-deep-accent: #3aa99f;
-  --shadow-float: rgb(16 15 15 / 0.2);
-  --shadow-lift: rgb(16 15 15 / 0.25);
-  --shadow-window: rgb(16 15 15 / 0.35);
-  --color-action-ink: #fffcf0;
+  /* Layout and type from taste/apple-developer; colours are the two Rex terminal themes Owen runs:
+     Newsprint Fog by day and Charcoal Atelier by night (Rex.app themes.json, sRGB values). */
+  --color-paper: light-dark(#f2f2f0, #161616); /* bg */
+  --color-paper-2: light-dark(#e8e8e6, #1d1d1d); /* sidebar */
+  --color-tile: light-dark(#e8e8e6, #262626); /* sidebar | raised */
+  --color-tile-band: light-dark(#f7f7f5, #262626); /* raised, for tiles on a grey band */
+  --color-tile-2: light-dark(#e3e3e1, #2a2a2a); /* border | control-on-overlay, for hover */
+  --color-ink: light-dark(#333331, #d6d2cc); /* text */
+  --color-ink-2: light-dark(#4f4f4d, #b5b1ab); /* between text and text-secondary | ANSI 7 */
+  --color-ink-3: light-dark(#696967, #8f8c88); /* text-secondary */
+  --color-rule: light-dark(#cdcdcb, #4b4a48); /* border-strong */
+  --color-hair: light-dark(rgb(51 51 49 / 0.087), rgb(214 210 204 / 0.072)); /* selected overlay */
+  --color-accent: light-dark(#b3402e, #e66543); /* links: the accent */
+  --color-action: light-dark(#b3402e, #e05d3a); /* filled capsule: accent-solid, the cursor colour */
+  --color-action-hover: light-dark(#9c3727, #e66543);
+  --color-action-ink: light-dark(#fdfdfb, #161616); /* on-solid */
+  --color-focus: light-dark(#b3402e, #e05d3a);
+  --color-glass: light-dark(rgb(242 242 240 / 0.8), rgb(22 22 22 / 0.8));
+  --color-sheet: light-dark(rgb(247 247 245 / 0.95), rgb(38 38 38 / 0.95));
+  --color-bar: rgb(22 22 22 / 0.85);
+  --color-bar-ink: #d6d2cc;
+  --color-bar-ink-2: #b5b1ab;
+  --color-bar-ink-3: #8f8c88;
+  --color-bar-fill: rgb(214 210 204 / 0.1);
+  --color-bar-fill-2: rgb(214 210 204 / 0.2);
+  --color-bar-edge: rgb(214 210 204 / 0.1);
+  /* The ground layer of projects sits in Charcoal Atelier in both schemes, like the base of a device. */
+  --color-deep: light-dark(#1d1d1d, #2a2a2a);
+  --color-deep-2: light-dark(#262626, #373635);
+  --color-deep-ink: #d6d2cc;
+  --color-deep-ink-2: #b5b1ab;
+  --color-deep-ink-3: #8f8c88;
+  --color-deep-accent: #e66543;
+  --shadow-float: rgb(22 22 22 / 0.2);
+  --shadow-lift: rgb(22 22 22 / 0.25);
+  --shadow-window: rgb(22 22 22 / 0.35);
   /* The sky window follows the reader's clock (src/sky.js sets these on <html>). Yellow is the fallback. */
   --color-field: oklch(87% 0.17 95);
   --color-field-ink: oklch(19% 0.012 95);
   --color-field-ink-2: oklch(34% 0.03 95);
-  --color-select: light-dark(#cecdc3, #403e3c); /* Flexoki's own selection colours */
+  --color-select: light-dark(#ddddd6, #3a3835); /* the themes' selection colours */
   --mask-solid: #000;
 
   /* Diagram skin (docs/diagram-style-guide.md) as site tokens, so drawn diagrams follow light and dark. */
   --d-paper: var(--color-paper);
   --d-paper-2: var(--color-tile);
   --d-ink: var(--color-ink);
-  --d-ink-strong: light-dark(#100f0f, #fffcf0);
+  --d-ink-strong: light-dark(#222222, #efece7);
   --d-muted: var(--color-ink-2);
   --d-soft: var(--color-ink-3);
   --d-rule: var(--color-rule);
   --d-accent: var(--color-action);
-  --d-accent-tint: light-dark(rgb(36 131 123 / 0.12), rgb(58 169 159 / 0.2));
+  --d-accent-tint: light-dark(rgb(179 64 46 / 0.121), rgb(230 101 67 / 0.136));
   --d-link: var(--color-accent);
 
   --font-sans: "Inter Variable", "Inter", system-ui, -apple-system, sans-serif;
@@ -90,8 +92,7 @@
 
   --wrap: 64rem;
   --gutter: clamp(1.25rem, 4vw, 2.5rem);
-  --nav-h: 3rem;
-  --bar-h: 3.5rem; /* room kept under the page for the floating statusline */
+  --rail-w: 10.5rem;
   --radius: 10px; /* fields, code, small boxes */
   --radius-lg: 18px; /* tiles */
   --radius-pill: 980px; /* buttons, the statusline */
@@ -106,12 +107,11 @@
 /* ---------- base ---------- */
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
 html, body { overflow-x: clip; }
-html { scroll-padding-block: calc(var(--nav-h) + var(--space-lg)) calc(var(--bar-h) + var(--space-lg)); }
+html { scroll-padding-block: var(--space-lg); }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
 body {
   margin: 0;
-  padding-block-end: var(--bar-h);
   background: var(--color-paper);
   color: var(--color-ink);
   font: 400 var(--text-body) / 1.47 var(--font-body);
@@ -203,50 +203,63 @@ kbd + kbd { margin-inline-start: 0.2em; }
 .more:hover::after { transform: translateX(3px); }
 .more:active { opacity: 0.7; }
 
-/* ---------- global nav: frosted, sticky, small ---------- */
-.globalnav {
-  position: sticky;
-  inset-block-start: 0;
+/* ---------- the rail: the site's areas down the left, centred top to bottom ---------- */
+.rail {
+  position: fixed;
+  inset-block-start: 50%;
+  inset-inline-start: var(--space-lg);
   z-index: 200;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  inline-size: var(--rail-w);
+  padding: var(--space-sm) var(--space-xs);
+  border-radius: var(--radius-lg);
   background: var(--color-glass);
   backdrop-filter: saturate(1.8) blur(20px);
   -webkit-backdrop-filter: saturate(1.8) blur(20px);
-  border-block-end: 1px solid var(--color-hair);
+  box-shadow: 0 0 0 1px var(--color-hair), 0 10px 30px -12px var(--shadow-float);
+  translate: 0 -50%;
 }
-.top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0 var(--space-xl);
-  min-block-size: var(--nav-h);
+.rail a { display: flex; align-items: center; gap: var(--space-sm); min-block-size: 2.25rem; padding-inline: var(--space-sm); border-radius: var(--radius); color: var(--color-ink-2); text-decoration: none; transition: background-color var(--dur-short) var(--ease), color var(--dur-short) var(--ease); }
+.rail a:hover { background: var(--color-hair); color: var(--color-ink); text-decoration: none; }
+.rail a:active { background: var(--color-tile-2); }
+.rail a[aria-current="page"] { background: var(--color-hair); color: var(--color-ink); font-weight: 600; }
+.rail a[aria-current="page"] .icon { color: var(--color-accent); }
+.rail-name { font: 600 var(--text-sm) / 1 var(--font-mono); letter-spacing: -0.01em; }
+.rail-name::after { content: "_"; color: var(--color-accent); }
+.rail-name { margin-block-end: var(--space-2xs); }
+.rail ul { display: grid; gap: 2px; list-style: none; }
+.rail-links a { font-size: var(--text-sm); letter-spacing: -0.006em; }
+/* Nav icons: drawn on a 32-unit grid, shown at 16px (ICONS.md). */
+.rail .icon svg { display: block; inline-size: 16px; block-size: 16px; }
+/* X and GitHub: marks only, after a hairline, so they read as ways to reach Owen rather than places on the site. */
+.rail .elsewhere { display: flex; gap: var(--space-2xs); margin-block-start: var(--space-2xs); padding-block-start: var(--space-xs); padding-inline: var(--space-2xs); border-block-start: 1px solid var(--color-hair); }
+.rail .elsewhere a { justify-content: center; min-inline-size: 2.25rem; padding: 0; }
+.rail .elsewhere .icon svg { inline-size: 15px; block-size: 15px; }
+/* Content keeps clear of the rail: both sides give up the rail's room, so the column stays centred. */
+@media (min-width: 60rem) {
+  .wrap { inline-size: min(100% - 2 * (var(--rail-w) + 2 * var(--space-lg)), var(--wrap)); }
+  main .reading { inline-size: min(100% - 2 * (var(--rail-w) + 2 * var(--space-lg)), 42rem); }
+  main .reading.writeup { inline-size: min(100% - 2 * (var(--rail-w) + 2 * var(--space-lg)), 46rem); }
 }
-.top .name { font: 600 0.9375rem / 1 var(--font-mono); letter-spacing: -0.01em; color: var(--color-ink); text-decoration: none; }
-.top .name::after { content: "_"; color: var(--color-ink-3); }
-.top nav ul { display: flex; flex-wrap: wrap; gap: 0 var(--space-lg); list-style: none; }
-.top nav a { display: inline-flex; align-items: center; gap: 0.45em; padding-block: var(--space-sm); color: var(--color-ink); opacity: 0.8; font-size: var(--text-xs); letter-spacing: 0; text-decoration: none; transition: opacity var(--dur-short) var(--ease); }
-.top nav a:hover { opacity: 1; text-decoration: none; }
-.top nav a[aria-current="page"] { opacity: 1; font-weight: 600; }
-/* Nav icons: drawn on a 32-unit grid, shown at 16px (ICONS.md); a touch smaller in the 12px nav. */
-.top nav .icon svg { display: block; inline-size: 14px; block-size: 14px; }
-.top .who { display: flex; align-items: center; gap: var(--space-md); }
-.top .elsewhere { display: flex; align-items: center; gap: var(--space-sm); list-style: none; }
-.top .elsewhere::before { content: ""; inline-size: 1px; block-size: 0.9em; margin-inline-end: var(--space-2xs); background: var(--color-rule); }
-.top .elsewhere a { display: block; padding: var(--space-xs) 2px; color: var(--color-ink); opacity: 0.7; transition: opacity var(--dur-short) var(--ease); }
-.top .elsewhere a:hover { opacity: 1; }
-.top .elsewhere .icon svg { display: block; inline-size: 14px; block-size: 14px; }
-@media (max-width: 40rem) {
-  .top { padding-block: var(--space-2xs); }
-  .top nav { inline-size: 100%; overflow-x: auto; scrollbar-width: none; }
-  .top nav ul { flex-wrap: nowrap; justify-content: space-between; gap: 0 var(--space-sm); }
+/* On a phone and a small tablet the rail waits behind the corner's menu button. */
+@media (max-width: 59.99rem) {
+  .rail { inset-block-start: auto; inset-block-end: calc(var(--space-sm) + 2.75rem + var(--space-sm)); inset-inline-start: var(--space-sm); translate: none; }
+  /* Hidden only once the script that opens it has run, so without it the rail stays in view. */
+  .js .rail { visibility: hidden; opacity: 0; transform: translateY(6px) scale(0.98); transform-origin: bottom left; transition: opacity var(--dur-short) var(--ease), transform var(--dur-short) var(--ease-out), visibility 0s var(--dur-short); background: var(--color-sheet); box-shadow: 0 0 0 1px var(--color-hair), 0 30px 80px var(--shadow-lift); }
+  .js.rail-open .rail { visibility: visible; opacity: 1; transform: none; transition: opacity var(--dur-short) var(--ease), transform var(--dur-short) var(--ease-out); }
+  .rail a { min-block-size: 2.75rem; }
 }
+@media (prefers-reduced-motion: reduce) { .rail { transition: none; } }
+
 /* A stack name with its brand's mark in front, sized to the text. */
 .named { display: inline-flex; align-items: center; gap: 0.45em; }
 .named .icon { display: block; flex: none; }
 .named .icon svg { display: block; inline-size: 0.95em; block-size: 0.95em; }
 
 /* ---------- hero: centred words over the sky window ---------- */
-.hero { padding-block: var(--space-2xl) var(--space-xl); text-align: center; }
+.hero { padding-block: var(--space-3xl) var(--space-xl); text-align: center; }
 .hero .eyebrow { margin-block-end: var(--space-md); }
 .hero h1 { margin-inline: auto; font-size: var(--text-display); line-height: 1.02; letter-spacing: -0.035em; font-weight: 650; max-inline-size: 16ch; }
 .cursor {
@@ -321,7 +334,7 @@ kbd + kbd { margin-inline-start: 0.2em; }
 }
 
 /* ---------- page heads ---------- */
-.pagetop { padding-block: var(--space-2xl) 0; text-align: center; }
+.pagetop { padding-block: var(--space-3xl) 0; text-align: center; }
 .pagehead { padding-block: var(--space-md) var(--space-2xl); }
 .pagehead h1 { font-size: clamp(2.75rem, 1.4rem + 4.4vw, 4.5rem); line-height: 1.04; letter-spacing: -0.035em; }
 .pagehead p { margin: var(--space-lg) auto 0; max-inline-size: 44ch; font-size: var(--text-lead); line-height: 1.38; color: var(--color-ink-2); }
@@ -331,9 +344,9 @@ kbd + kbd { margin-inline-start: 0.2em; }
 
 /* ---------- sections: bands of white and grey, a tile colour that answers each ---------- */
 .section { --tile: var(--color-tile); padding-block: var(--space-3xl); }
-main > .section:nth-of-type(odd) { --tile: var(--color-paper); background: var(--color-paper-2); }
+main > .section:nth-of-type(odd) { --tile: var(--color-tile-band); background: var(--color-paper-2); }
 /* One section per screen on the home page, so j and k move a screen at a time. */
-main[data-file="README.md"] > .section { display: flex; flex-direction: column; justify-content: center; min-block-size: calc(100svh - var(--nav-h)); }
+main[data-file="README.md"] > .section { display: flex; flex-direction: column; justify-content: center; min-block-size: 100svh; }
 main[data-file="README.md"] > .section > .wrap > :is(.eyebrow, h2, .say, .actions) { text-align: center; margin-inline: auto; }
 main[data-file="README.md"] > .section > .wrap > h2 { max-inline-size: 20ch; }
 .section > .wrap > .eyebrow + h2 { margin-block-start: var(--space-sm); }
@@ -599,38 +612,44 @@ main[data-file="README.md"] > .section > .wrap > h2 { max-inline-size: 20ch; }
 .writeup .links a { display: inline-block; padding-block: var(--space-xs); }
 .provenance { margin-block-start: var(--space-lg); font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-ink-3); }
 
-/* ---------- statusline: a frosted capsule that floats over the page ---------- */
+/* ---------- the corner: scroll position and the command line, bottom left ---------- */
+.corner { position: fixed; inset-inline-start: var(--space-lg); inset-block-end: var(--space-lg); z-index: 300; display: flex; align-items: center; gap: var(--space-xs); }
 .statusline {
-  position: fixed;
-  inset-inline: 0;
-  inset-block-end: var(--space-sm);
-  z-index: 300;
+  position: relative;
   display: flex;
   align-items: center;
   gap: var(--space-2xs);
-  inline-size: min(100% - 2 * var(--space-sm), 36rem);
-  block-size: 2.25rem;
-  margin-inline: auto;
-  padding: var(--space-2xs);
+  block-size: 2.75rem;
+  padding: var(--space-2xs) var(--space-2xs) var(--space-2xs) var(--space-md);
   border-radius: var(--radius-pill);
-  background: var(--color-bar);
+  background: var(--color-glass);
   backdrop-filter: saturate(1.8) blur(20px);
   -webkit-backdrop-filter: saturate(1.8) blur(20px);
-  box-shadow: 0 0 0 1px var(--color-bar-edge), 0 10px 30px var(--shadow-float);
-  color: var(--color-bar-ink);
+  box-shadow: 0 0 0 1px var(--color-hair), 0 10px 30px -12px var(--shadow-float);
+  color: var(--color-ink-3);
   font: 400 var(--text-xs) / 1 var(--font-mono);
   white-space: nowrap;
 }
-.statusline > * { padding-inline: var(--space-sm); overflow: hidden; text-overflow: ellipsis; }
-.statusline .mode { display: grid; place-items: center; block-size: 100%; border-radius: var(--radius-pill); background: var(--color-field); color: var(--color-field-ink); font-weight: 700; }
-.statusline .file { flex: 1; }
-.statusline .msg { color: var(--color-bar-ink-2); }
-.statusline .pct { color: var(--color-bar-ink-3); }
-.statusline button { block-size: 100%; border: 0; border-radius: var(--radius-pill); background: var(--color-bar-fill); color: inherit; font: inherit; cursor: pointer; transition: background-color var(--dur-short) var(--ease); }
-.statusline button:hover { background: var(--color-bar-fill-2); }
-.statusline button:active { background: var(--color-bar-edge); }
-.statusline button kbd { min-inline-size: 0; padding: 0; background: none; box-shadow: none; color: inherit; font-weight: 700; }
-@media (max-width: 40rem) { .statusline .pct, .statusline .msg:empty { display: none; } }
+.statusline .pct { min-inline-size: 3ch; font-variant-numeric: tabular-nums; }
+.statusline button, .corner .menu { display: grid; place-items: center; inline-size: 2.25rem; block-size: 2.25rem; padding: 0; border: 0; border-radius: 50%; background: var(--color-hair); color: var(--color-ink); font: inherit; cursor: pointer; transition: background-color var(--dur-short) var(--ease), color var(--dur-short) var(--ease); }
+.statusline button:hover { background: var(--color-action); color: var(--color-action-ink); }
+.statusline button:active { background: var(--color-action-hover); color: var(--color-action-ink); }
+.statusline button kbd { min-inline-size: 0; padding: 0; background: none; box-shadow: none; color: inherit; font-size: 1rem; font-weight: 700; line-height: 1; }
+/* A message from the command line rises above the corner while it has something to say. */
+.statusline .msg { position: absolute; inset-block-end: calc(100% + var(--space-xs)); inset-inline-start: 0; max-inline-size: min(28rem, calc(100vw - 2 * var(--space-lg))); padding: var(--space-xs) var(--space-md); border-radius: var(--radius); background: var(--color-sheet); color: var(--color-ink); box-shadow: 0 0 0 1px var(--color-hair), 0 10px 30px -12px var(--shadow-float); white-space: normal; line-height: 1.5; }
+.statusline .msg:empty { display: none; }
+/* The menu button: phones only, three short lines like a list. */
+.corner .menu { display: none; inline-size: 2.75rem; block-size: 2.75rem; background: var(--color-glass); backdrop-filter: saturate(1.8) blur(20px); -webkit-backdrop-filter: saturate(1.8) blur(20px); box-shadow: 0 0 0 1px var(--color-hair), 0 10px 30px -12px var(--shadow-float); }
+.corner .menu i, .corner .menu i::before, .corner .menu i::after { display: block; inline-size: 1rem; block-size: 2px; border-radius: 1px; background: currentColor; transition: transform var(--dur-short) var(--ease), opacity var(--dur-short) var(--ease); }
+.corner .menu i { position: relative; }
+.corner .menu i::before, .corner .menu i::after { content: ""; position: absolute; inset-inline-start: 0; }
+.corner .menu i::before { inset-block-start: -5px; }
+.corner .menu i::after { inset-block-start: 5px; }
+.rail-open .corner .menu i { background: transparent; }
+.rail-open .corner .menu i::before { transform: translateY(5px) rotate(45deg); }
+.rail-open .corner .menu i::after { transform: translateY(-5px) rotate(-45deg); }
+.corner .menu:active { background: var(--color-tile-2); }
+@media (max-width: 59.99rem) { .corner { inset-inline-start: var(--space-sm); inset-block-end: var(--space-sm); } .js .corner .menu { display: grid; } }
 
 /* ---------- command line: a Spotlight-style panel ---------- */
 .cmdline {

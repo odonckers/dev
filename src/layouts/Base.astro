@@ -56,8 +56,9 @@ const targets = Object.fromEntries([
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta name="theme-color" content="#fffcf0" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#100f0f" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f2f2f0" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#161616" media="(prefers-color-scheme: dark)" />
+    <script is:inline>document.documentElement.classList.add("js");</script>
     <script is:inline set:html={skyScript.replace("__ZONES__", zones.trim())} />
     <link rel="icon" href={url("/favicon.svg")} type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title="Writing" href={url("/rss.xml")} />
@@ -65,23 +66,18 @@ const targets = Object.fromEntries([
   </head>
   <body>
     <a class="skip" href="#main">Skip to main content</a>
-    <header class="globalnav">
-      <div class="top wrap">
-        <div class="who">
-          <a class="name" href={url("/")}>owen donckers</a>
-          <ul class="elsewhere" aria-label="Elsewhere">
-            {elsewhere.map((n) => <li><a href={n.href} aria-label={n.label} title={n.label}><Icon logo={n.logo} /></a></li>)}
-          </ul>
-        </div>
-        <nav aria-label="Main">
-          <ul>
-            {nav.map((n) => (
-              <li><a href={n.href} aria-current={path.startsWith(n.href) ? "page" : undefined}><Icon name={n.icon} />{n.label}</a></li>
-            ))}
-          </ul>
-        </nav>
-      </div>
-    </header>
+    <!-- The site's areas on a rail down the left, centred top to bottom. On a phone it opens from the corner. -->
+    <nav class="rail" id="rail" aria-label="Main">
+      <a class="rail-name" href={url("/")} aria-current={path === url("/") ? "page" : undefined}>owen donckers</a>
+      <ul class="rail-links">
+        {nav.map((n) => (
+          <li><a href={n.href} aria-current={path.startsWith(n.href) ? "page" : undefined}><Icon name={n.icon} /><span>{n.label}</span></a></li>
+        ))}
+      </ul>
+      <ul class="elsewhere" aria-label="Elsewhere">
+        {elsewhere.map((n) => <li><a href={n.href} aria-label={n.label} title={n.label}><Icon logo={n.logo} /></a></li>)}
+      </ul>
+    </nav>
     {field && <div class="pagetop"><p class="eyebrow wrap" aria-hidden="true">~/{file}</p><slot name="field" /></div>}
     <main id="main" tabindex="-1" data-file={file}>
       <slot />
@@ -103,12 +99,16 @@ const targets = Object.fromEntries([
       </div>
     </footer>
 
-    <div class="statusline" role="status" aria-live="polite">
-      <span class="mode" data-mode>NORMAL</span>
-      <span class="file" data-file-name>{file}</span>
-      <span class="msg" data-msg></span>
-      <span class="pct" data-pct>Top</span>
-      <button type="button" data-open-cmd aria-label="Open the command line"><kbd>:</kbd> commands</button>
+    <!-- The corner: how far down the page you are, and the command line. -->
+    <div class="corner">
+      <button class="menu" type="button" aria-controls="rail" aria-expanded="false" data-rail-toggle><span class="visually-hidden">Open the menu</span><i aria-hidden="true"></i></button>
+      <div class="statusline" role="status" aria-live="polite">
+        <span class="mode visually-hidden" data-mode>NORMAL</span>
+        <span class="file visually-hidden" data-file-name>{file}</span>
+        <span class="msg" data-msg></span>
+        <span class="pct" data-pct title="How far down the page you are">Top</span>
+        <button type="button" data-open-cmd aria-label="Open the command line" title="Command line ( : or ⌘K )"><kbd>:</kbd></button>
+      </div>
     </div>
 
     <dialog class="cmdline" aria-label="Command line">
