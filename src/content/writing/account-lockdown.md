@@ -3,7 +3,7 @@ title: Nobody thinks about their account in a crisis
 summary: We were asked for a lock button. We built a workflow for the people who are there when an account is compromised.
 published: 2026-12-04
 topics: [Identity, Workflow design]
-lesson: The technical part is rarely the hard part. The hard part is designing for the moment people are actually in.
+lesson: The technical part is rarely the hard part. The hard part is designing for the moment people are in.
 order: 2
 ---
 
@@ -11,7 +11,7 @@ The request sounded simple: give people a fast way to lock down their account if
 
 ## Mapping the moment
 
-When I mapped what actually happens when an account is compromised, two things stood out.
+When I mapped what happens when an account is compromised, two things stood out.
 
 The person it happened to, who did nothing wrong, is not thinking about accounts or sessions right then. They're worried. And the first person to act often isn't them at all. It's someone else in the organization who has just heard that something happened, sometimes over a phone call.
 

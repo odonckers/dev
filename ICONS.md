@@ -8,8 +8,8 @@ Owen asked for sharp icons that match the monospace type and the Vim feel, on th
 
 ## Rules
 
-- **Canvas:** `viewBox="0 0 32 32"`, shown at 16px. Live area 3–29 on both axes; outer edges of strokes and blocks stay inside it. Coordinates snap to 0.5 units, one device pixel on a 2× screen.
-- **Construction:** stroked paths, plus exactly one solid block per icon: the cursor. It sits on the part that names the object (the notebook's label, the clock's centre, the set tile).
+- **Canvas:** `viewBox="0 0 32 32"`, shown at 16px. Live area 3 to 29 on both axes; outer edges of strokes and blocks stay inside it. Coordinates snap to 0.5 units, one device pixel on a 2× screen.
+- **Construction:** stroked paths, plus one solid block per icon: the cursor. It sits on the part that names the object (the notebook's label, the clock's centre, the set tile).
 - **Weight:** stroke 3 units, 1.5px on screen, close to the stems of the 15px nav labels.
 - **Ends and corners:** square caps, miter joins, every corner square. Circles stay round. Diagonals at 45° or the layers' 2:1 slope.
 - **Tones:** one, `currentColor`, so an icon follows its link's colour in every sky.
