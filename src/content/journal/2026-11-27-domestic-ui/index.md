@@ -10,7 +10,7 @@ links:
     href: "https://github.com/odonckers/domestic-ui"
 ---
 
-domestic-ui bets that the browser already does most of what a design system needs. Write semantic HTML, link one stylesheet, and you're done. A bet like that has to hold up in the frameworks people actually use, so this day went to proving it.
+domestic-ui bets that the browser already does most of what a design system needs. Write semantic HTML, link one stylesheet, and you're done. A bet like that has to hold up in the frameworks people use, so this day went to proving it.
 
 ## Same markup everywhere
 

@@ -208,7 +208,7 @@ Every section of the home page is one Markdown file in `src/content/home/`. The 
 title: What I’m building toward   # the heading. For the hero, each line of a |- block is its own line
 order: 1
 shows: points                     # what fills the section, below
-file: build.md                    # optional. The name the statusline shows; defaults to <anchor>.md
+file: build.md                    # optional. The file path shown over the section; defaults to <anchor>.md
 items:                            # for points, steps and keys
   - title: Agents that do the busywork.
     text: Long-running automation that does a team’s repeatable work.

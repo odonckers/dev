@@ -8,7 +8,7 @@ Set 2026-12-05 by Claude, at Owen's request, in the alignment pass on PR 7.
 
 | Container | Text line | Box line | Trailing line |
 | --- | --- | --- | --- |
-| `.wrap` (home sections, page heads, header, footer) | 0, the wrap's edge | 0 | the wrap's far edge |
+| `.wrap` (home sections, page heads, footer) | 0, the wrap's edge | 0 | the wrap's far edge |
 | `.reading` and `.writeup` (essays, write-ups, project pages) | 0, the column's edge | 0 | the column's far edge |
 | `.card`, `.sheet`, `.pager a`, `.bets li`, `.values li`, grouped lists | `--space-lg` in from the tile's edge | — | `--space-lg` in from the border |
 
@@ -18,7 +18,7 @@ Set 2026-12-05 by Claude, at Owen's request, in the alignment pass on PR 7.
 - Buttons stand on the box line. A button's label is centred in it, with `--space-xs` above and below so a label that wraps never touches the border.
 - Rows of buttons start on the box line and wrap. Below 40rem they stack and share one width.
 - Back and forward sit in a two-column pager: back in the left half, forward always in the right half, aligned to the trailing line. Below 40rem they stack and both start on the text line.
-- Tiles (cards, sheets, grouped lists, the pager) use `--radius-lg` (18px), small boxes (code, fields) `--radius` (10px), and buttons and the statusline are capsules (`--radius-pill`). Changed 2026-12-06 in the Apple-meets-terminal redesign, at Owen's request; was `--radius` everywhere and no pills.
+- Tiles (cards, sheets, grouped lists, the pager) use `--radius-lg` (18px), small boxes (code, fields) `--radius` (10px), and buttons and the corner capsule are fully round (`--radius-pill`). Changed 2026-12-06 in the Apple-meets-terminal redesign, at Owen's request; was `--radius` everywhere and no pills.
 
 ## Vertical rhythm
 

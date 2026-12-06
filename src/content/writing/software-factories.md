@@ -13,7 +13,7 @@ The need is clear and the space is still open. That is the work I want to do.
 
 ## Why the hard part isn't the model
 
-Most of my career has been the work around the code: finding the real problem, picking the smallest step that pays for itself, and bringing people along. That is exactly what enterprise AI automation needs.
+Most of my career has been the work around the code: finding the real problem, picking the smallest step that pays for itself, and bringing people along. Enterprise AI automation needs the same work.
 
 The models are the easy part. The hard part is a process people trust enough to hand over, run every day, and check. Trust doesn't come from a demo. It comes from being able to see what ran, why it ran, what it was checked against, and who said yes.
 

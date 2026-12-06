@@ -15,11 +15,11 @@ So before asking anyone else to change, we went first. We dogfooded it on a smal
 
 ## Paced for people
 
-Then we rolled it out in stages, each paced for the people, not just the platform. Once teams were trained and onboarded, we added more, and eventually real-user monitoring.
+Then we rolled it out in stages, each paced so the people could keep up. Once teams were trained and onboarded, we added more, and eventually real-user monitoring.
 
-## What actually changed
+## What changed
 
-When teams could see how their product was actually being used, they started to care about it differently. They wanted to know whether clients were using what they built. We were teaching product ownership along with observability.
+When teams could see how people used their product, they started to care about it differently. They wanted to know whether clients were using what they built. We were teaching product ownership along with observability.
 
 As teams took that ownership, work came off our plate, which freed us to focus on architecture elsewhere.
 
