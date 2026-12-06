@@ -4,6 +4,11 @@ Generated from Conventional Commits.
 
 ## Unreleased
 
+### Features
+
+- **term:** the site in a terminal, for `ssh odonckers.dev`: the same pages and sections from the same Markdown, the header's areas, the statusline, and Neovim keys (`j`/`k`, `Ctrl-d`/`Ctrl-u`, `{`/`}`, `gg`/`G`, `:e <page>` with Tab completion, `Ctrl-o` back, `?`, `:q`); built on Vercel Labs' tui and compiled to a native binary; an SSH server gives each visitor their own copy and refuses shells, commands and forwarding
+- **deploy:** an `aws` job bundles the web site, the terminal site, Node and Caddy for the AWS server and switches it over through Systems Manager, once `AWS_ACCOUNT_ID` is set; GitHub Pages keeps serving until the move
+
 ### Fixes
 
 - **layout:** headings sit close to what they label: a project's Journal heading no longer touches its card, month headings on `/journal/` sit 24px over their cards, and a diagram under a write-up heading starts at the same 16px as text; project pages start their Journal 64px after the body, not 96px

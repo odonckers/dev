@@ -31,6 +31,8 @@ A file with `draft: true` shows in `npm run dev` and stays off the live site.
 
 My [GitHub profile](https://github.com/odonckers) is built from the same files: the hero, the latest five write-ups, the projects and the values. [`scripts/profile.mjs`](scripts/profile.mjs) prints it, and [odonckers/odonckers](https://github.com/odonckers/odonckers) runs that every few hours and commits the result. Change the profile here, never there.
 
+The terminal site is built from the same files too. See [In a terminal](#in-a-terminal).
+
 ## The end-of-day routine
 
 A scheduled Claude Code task runs every evening. It follows [`.claude/skills/daily-journal/SKILL.md`](.claude/skills/daily-journal/SKILL.md): it checks the repos listed in each project's `repos:` field, works out what changed and why from commits, pull requests and issues, writes one draft write-up per project in my voice, adds diagrams and screenshots, and opens a pull request. I read it, edit it and merge it. Write-ups it drafted carry `by: routine` and say so on the page.
@@ -50,9 +52,30 @@ npm run profile   # prints the GitHub profile README
 
 `SITE` and `BASE` set the deploy origin and path. They default to the root of `https://odonckers.dev/`. To serve from a subpath, set `BASE`, such as `BASE=/dev`.
 
+## In a terminal
+
+`term/` is the same site for SSH: the same pages, sections and order, a header with the same areas, the statusline, and the same keys (`j`/`k`, `gg`/`G`, `:e journal`, Tab completion, `:q`). It's built on Vercel Labs' [tui](https://github.com/vercel-labs/tui) and compiled to a native binary with [scriptc](https://www.npmjs.com/package/scriptc).
+
+- [`scripts/term.mjs`](scripts/term.mjs) turns `src/content` into one Markdown page per web page, in `term/build/content.ts`. It reads the files the same way as the profile script ([`scripts/content.mjs`](scripts/content.mjs)).
+- [`term/app.ts`](term/app.ts) is the app: one visitor, one terminal.
+- [`term/server.mjs`](term/server.mjs) is the SSH door. Anyone may log in, with any name and no password or key. Each visitor gets their own copy of the app on its own terminal, so one crash ends one visit. It runs no shell and refuses commands, file transfer and forwarding.
+
+```sh
+cd term
+npm ci && sh vendor.sh   # Node 24 and clang; vendor.sh fetches tui at a pinned commit
+npm run content          # src/content -> term/build/content.ts
+npm start                # the app in this terminal, on Node
+npm run build            # the native app, term/build/app
+npm test                 # drives the server and the native app over SSH
+```
+
+To try the server, put a private key at `term/build/host-key` and run `npm run serve`, then `ssh -p 2222 localhost`.
+
 ## Deploy
 
-`.github/workflows/deploy.yml` builds every push and pull request, and publishes `main` to GitHub Pages at odonckers.dev. It also rebuilds daily so projects go quiet on time.
+`.github/workflows/deploy.yml` builds every push and pull request, and publishes `main` to GitHub Pages at odonckers.dev. It also rebuilds daily so projects go quiet on time. The `term` job builds and tests the terminal site on every pull request.
+
+The site is moving to one AWS server that serves both the web site and `ssh odonckers.dev` ([odonckers/infra](https://github.com/odonckers/infra), `services/aws/site/`). Once the repo variable `AWS_ACCOUNT_ID` is set, the `aws` job builds both for ARM, adds Node and a pinned Caddy ([`deploy/bundle.sh`](deploy/bundle.sh)), uploads the bundle to S3 and tells the server to switch to it. The server runs `bin/web` (Caddy on ports 80 and 443, [`deploy/Caddyfile`](deploy/Caddyfile)) and `bin/ssh` (port 22).
 
 ## Design skills
 

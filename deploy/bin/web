@@ -1,0 +1,6 @@
+#!/bin/sh
+# Ports 80 and 443: the web site. The server's site-web unit runs this from the current build.
+set -eu
+here=$(cd "$(dirname "$0")/.." && pwd -P)
+export SITE_ROOT="$here/web"
+exec "$here/runtime/caddy" run --config "$here/Caddyfile" --adapter caddyfile

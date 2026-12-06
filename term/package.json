@@ -1,0 +1,32 @@
+{
+  "name": "odonckers-term",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "odonckers.dev over SSH: the site's pages in a terminal, driven with Neovim keys.",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "vendor": "sh vendor.sh",
+    "content": "node ../scripts/term.mjs",
+    "start": "node app.ts",
+    "build": "scriptc build app.ts -o build/app",
+    "serve": "node server.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "node-pty": "1.1.0",
+    "ssh2": "1.17.0"
+  },
+  "devDependencies": {
+    "@scriptc/types": "0.5.0",
+    "@types/node": "24.10.1",
+    "@xterm/headless": "6.0.0",
+    "scriptc": "0.5.0"
+  },
+  "allowScripts": {
+    "node-pty@1.1.0": true,
+    "scriptc@0.5.0": true
+  }
+}

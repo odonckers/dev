@@ -45,3 +45,85 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # The terminal site (term/): build it natively and drive it over SSH, on every pull request.
+  term:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: term
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: term/package-lock.json
+      - run: sudo apt-get install -y --no-install-recommends lld
+      - run: npm ci
+      - run: sh vendor.sh
+      - run: npm ci --prefix ..
+      - run: npm run content
+      - run: npm run build
+      - run: npm test
+
+  # The AWS server (github.com/odonckers/infra, services/aws/site/): web and SSH from one build.
+  # Runs once the repo variable AWS_ACCOUNT_ID is set, after the infra pull request is applied.
+  aws:
+    if: github.ref == 'refs/heads/main' && vars.AWS_ACCOUNT_ID != ''
+    needs: [build, term]
+    runs-on: ubuntu-24.04-arm # the server is ARM (t4g)
+    permissions:
+      contents: read
+      id-token: write
+    concurrency:
+      group: aws-deploy
+      cancel-in-progress: false
+    env:
+      BUCKET: odonckers-site-builds-${{ vars.AWS_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: sudo apt-get install -y --no-install-recommends lld
+      - run: npm ci
+      - run: npm run build
+      - name: build the terminal site
+        working-directory: term
+        run: |
+          npm ci
+          sh vendor.sh
+          npm run content
+          npm run build
+          npm prune --omit=dev
+      - run: deploy/bundle.sh "$RUNNER_TEMP/site.tar.gz"
+      - uses: aws-actions/configure-aws-credentials@v5
+        with:
+          role-to-assume: arn:aws:iam::${{ vars.AWS_ACCOUNT_ID }}:role/site-deploy
+          aws-region: us-east-1
+      - name: upload
+        run: |
+          aws s3 cp "$RUNNER_TEMP/site.tar.gz" "s3://$BUCKET/releases/$GITHUB_SHA.tar.gz"
+          aws s3 cp "s3://$BUCKET/releases/$GITHUB_SHA.tar.gz" "s3://$BUCKET/current.tar.gz"
+      - name: switch the server to it
+        run: |
+          id=$(aws ssm send-command \
+            --document-name AWS-RunShellScript \
+            --targets Key=tag:Name,Values=site \
+            --comment "deploy odonckers/dev $GITHUB_SHA" \
+            --parameters "commands=[\"/usr/local/bin/site-deploy $GITHUB_SHA\"]" \
+            --query Command.CommandId --output text)
+          for _ in $(seq 1 60); do
+            status=$(aws ssm list-command-invocations --command-id "$id" --details \
+              --query 'CommandInvocations[0].Status' --output text)
+            case "$status" in
+              Success) break ;;
+              Pending|InProgress|Delayed|None) sleep 5 ;;
+              *) echo "::error::deploy $status"; break ;;
+            esac
+          done
+          aws ssm list-command-invocations --command-id "$id" --details \
+            --query 'CommandInvocations[0].CommandPlugins[0].Output' --output text
+          [ "$status" = Success ]
