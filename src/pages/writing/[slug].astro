@@ -4,6 +4,7 @@ import Base from "../../layouts/Base.astro";
 import Pager from "../../components/Pager.astro";
 import { posts } from "../../lib";
 import { url } from "../../site";
+import TechLinks from "../../components/TechLinks.astro";
 
 export async function getStaticPaths() {
   const all = await posts();
@@ -21,6 +22,7 @@ const date = post.data.published.toLocaleDateString("en-US", { year: "numeric", 
       <h1 id="t">{post.data.title}</h1>
       <p class="summary">{post.data.summary}</p>
       <p class="meta"><time datetime={post.data.published.toISOString().slice(0, 10)}>{date}</time>, {post.data.topics.join(", ").toLowerCase()}</p>
+      <TechLinks stack={post.data.stack} class="meta" />
     </header>
     <div class="prose"><Content /></div>
     {post.data.lesson && (

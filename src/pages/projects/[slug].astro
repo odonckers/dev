@@ -1,5 +1,5 @@
 ---
-import { getEntry, render } from "astro:content";
+import { getEntry, getEntries, render } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import { Image } from "astro:assets";
 import JournalCard from "../../components/JournalCard.astro";
@@ -13,6 +13,7 @@ const { project } = Astro.props;
 const d = project.data;
 const { Content } = await render(project);
 const layer = await getEntry("layers", layerOf(project));
+const stack = await getEntries(d.stack);
 const updates = (await threads()).find((t) => t.project.id === project.id)?.updates ?? [];
 ---
 <Base title={d.name} description={d.tagline} file={`projects/${project.id}.md`}>
@@ -25,7 +26,7 @@ const updates = (await threads()).find((t) => t.project.id === project.id)?.upda
         {layer && <li>layer {layer.data.level}: {layer.data.title.toLowerCase()}</li>}
         <li>{d.status.toLowerCase()}</li>
         {d.source === "closed" && <li>closed source</li>}
-        {d.stack.map((s) => <li>{s}</li>)}
+        {stack.map((t) => <li><a href={url(`/stack/${t.id}/`)}>{t.data.name}</a></li>)}
       </ul>
     </header>
     {d.cover && (

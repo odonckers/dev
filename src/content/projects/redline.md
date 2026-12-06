@@ -2,7 +2,7 @@
 name: Redline
 tagline: A fast, keyboard-first desktop client for Redmine, in the style of Linear. Works with any Redmine server and your own API key.
 status: Pre-release
-stack: [Tauri 2, Rust]
+stack: [tauri, rust]
 links:
   - label: Releases
     href: https://github.com/odonckers/redline/releases

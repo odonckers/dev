@@ -2,7 +2,7 @@
 name: Remembrancer
 tagline: An open source memory platform for AI agents. Any agent can pick up where another left off, and it recalls only what every person who will see its answer may already see.
 status: In progress
-stack: [TypeScript, Postgres, MCP, Docker]
+stack: [typescript, postgres, mcp, docker]
 links:
   - label: Docs
     href: https://odonckers.github.io/remembrancer/

@@ -11,6 +11,10 @@ Generated from Conventional Commits.
 
 ### Features
 
+- **projects:** projects stack in layers: OwenOS and infrastructure as the foundation, this site on them, and projects beside spikes on top; each layer is a Markdown file in `src/content/layers/` and a project names its `layer`
+- **stack:** a `/stack/` section and home page section for the services, tools and languages I work with, one Markdown file each in `src/content/tech/`, with a page per item listing what uses it; a project's `stack` now lists slugs that link there, and write-ups and stories can list them too; `:e stack` and `:e <slug>` open them
+- **profile:** the GitHub profile groups projects by layer and lists the stack
+
 - **profile:** `npm run profile` prints the GitHub profile README from the site's Markdown (hero, latest five write-ups, projects, values, drafts left out); odonckers/odonckers rebuilds it on a schedule
 - **sky:** the field follows the sun where the reader is: sunrise and sunset come from their time zone (no location prompt), with a colour stop at every 0.1 of the day and of the night, blended in between: lilac at sunrise, yellow by day, coral at sunset, plum, navy through the night and purple before dawn; preview any hour with `?at=21:30` or `:time 21`; `node scripts/zones.mjs` refreshes the zone map
 - **header:** a steady sun by day or crescent moon by night sits in the ASCII field, and the pulse ripples out from it; the pointer no longer moves the ripple

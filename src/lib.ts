@@ -12,11 +12,30 @@ export async function projects(): Promise<CollectionEntry<"projects">[]> {
   return (await getCollection("projects", visible)).sort((a, b) => a.data.order - b.data.order);
 }
 
+export const KINDS = { service: "Services", tool: "Tools", language: "Languages", framework: "Frameworks", platform: "Platforms", protocol: "Protocols" } as const;
+
+/** Every tech entry, in order, with the projects, write-ups and stories that list it. */
+export async function techs() {
+  const [all, ps, js, ws] = await Promise.all([getCollection("tech"), projects(), journal(), posts()]);
+  const uses = <T extends { data: { stack: { id: string }[] } }>(items: T[], id: string) => items.filter((e) => e.data.stack.some((s) => s.id === id));
+  return all
+    .sort((a, b) => a.data.order - b.data.order || a.data.name.localeCompare(b.data.name))
+    .map((t) => ({ tech: t, projects: uses(ps, t.id), journal: uses(js, t.id), writing: uses(ws, t.id) }));
+}
+
+/** Tech entries grouped by kind, services first. */
+export async function techByKind() {
+  const all = await techs();
+  return (Object.keys(KINDS) as (keyof typeof KINDS)[])
+    .map((kind) => ({ kind, label: KINDS[kind], items: all.filter((t) => t.tech.data.kind === kind) }))
+    .filter((g) => g.items.length > 0);
+}
+
 /** The layer a project sits in. Left out, it is one of the projects. */
 export const layerOf = (p: CollectionEntry<"projects">) => p.data.layer?.id ?? "projects";
 
 /** Projects grouped by layer, level by level from the ground up. Layers that share a level come together. */
-export async function stack() {
+export async function layered() {
   const all = await projects();
   const layers = (await getCollection("layers")).sort((a, b) => a.data.level - b.data.level || a.data.order - b.data.order);
   const groups = layers

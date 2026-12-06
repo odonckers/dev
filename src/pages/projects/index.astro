@@ -1,6 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
-import Stack from "../../components/Stack.astro";
+import Layers from "../../components/Layers.astro";
 ---
 <Base title="Projects" file="projects/" field description="What Owen Donckers builds, in three layers: the systems his agents run on, the site that shows the work, and the projects on top.">
   <section class="pagehead wrap" slot="field" aria-labelledby="t">
@@ -8,6 +8,6 @@ import Stack from "../../components/Stack.astro";
     <p>Three layers. The ground runs my agents and my infrastructure, the site shows the work, and the projects and spikes on top are what I build.</p>
   </section>
   <section class="section" aria-label="Projects" data-file="projects/">
-    <div class="wrap"><Stack /></div>
+    <div class="wrap"><Layers /></div>
   </section>
 </Base>

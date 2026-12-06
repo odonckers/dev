@@ -1,11 +1,11 @@
 ---
 import { render } from "astro:content";
 import ProjectSheet from "./ProjectSheet.astro";
-import { stack } from "../lib";
+import { layered } from "../lib";
 interface Props { brief?: boolean }
 const { brief = false } = Astro.props;
 const levels = await Promise.all(
-  (await stack()).map(async (l) => ({
+  (await layered()).map(async (l) => ({
     ...l,
     groups: await Promise.all(l.groups.map(async (g) => ({ ...g, Content: (await render(g.layer)).Content }))),
   })),

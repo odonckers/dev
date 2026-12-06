@@ -62,6 +62,8 @@ Before writing, read two pieces from `src/content/writing/` and the newest write
 
 `kind` is the kind of day: `spike` (a quick experiment), `build` (new capability), `fix`, `ship` (something went out to users), `research`, or `design`. `status` is where the project stands after the day.
 
+List the main tools the day's work used under `stack:`, as slugs from `src/content/tech/` (for example `stack: [terraform, github-actions]`). Each links to its page on `/stack/`. If a tool has no file yet, add one in the same pull request, following CONTRIBUTING.md.
+
 ### Pictures
 
 Add a picture whenever it explains faster than words. Most write-ups should have at least one.

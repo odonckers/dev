@@ -42,6 +42,12 @@ const home = Object.fromEntries(collection("home").map((s) => [s.id, s]));
 const projects = collection("projects").sort(byOrder);
 const live = new Map(projects.map((p) => [p.id, p]));
 const values = collection("values").sort(byOrder);
+// Projects by layer, the ground first. A project that names no layer is one of the projects.
+const layers = collection("layers").sort((a, b) => a.data.level - b.data.level || byOrder(a, b));
+const layered = layers
+  .map((l) => ({ layer: l, items: projects.filter((p) => (p.data.layer ?? "projects") === l.id) }))
+  .filter((g) => g.items.length > 0);
+const tech = collection("tech").sort((a, b) => a.data.name.localeCompare(b.data.name));
 const journal = collection("journal")
   .filter((e) => live.has(e.data.project))
   .sort((a, b) => date(b.data.date).localeCompare(date(a.data.date)) || a.id.localeCompare(b.id))
@@ -70,7 +76,10 @@ const out = [
   "",
   `## ${home.projects.data.title}`,
   "",
-  ...projects.map(project),
+  ...layered.flatMap(({ layer, items }) => [`**${layer.data.title}** · ${oneLine(layer.body)}`, "", ...items.map(project), ""]),
+  `## ${home.stack.data.title}`,
+  "",
+  tech.map((t) => `[${t.data.name}](${SITE}/stack/${t.id}/)`).join(" · "),
   "",
   `## ${home.values.data.title}`,
   "",

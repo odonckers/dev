@@ -2,7 +2,7 @@
 name: domestic-ui
 tagline: A standards-first design system. Write semantic HTML, link one stylesheet, and the page is finished in light and dark.
 status: Pre-release
-stack: [HTML, CSS cascade layers, Web components]
+stack: [html, css, web-components]
 links:
   - label: Docs
     href: https://odonckers.github.io/domestic-ui/
