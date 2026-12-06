@@ -1,4 +1,4 @@
-// The SSH door to odonckers.dev: `ssh odonckers.dev` opens the site in your terminal.
+// The SSH door to odonckers.dev: `ssh term.odonckers.dev` opens the site in your terminal.
 //
 // Anyone may come in, with any name and no password or key. The server does one thing: it starts the
 // native app (term/app.ts, built to build/app) on a fresh terminal for each visitor and joins the two.
@@ -101,10 +101,10 @@ const server = new ssh2.Server({ hostKeys: [HOST_KEY], ident: "odonckers.dev" },
         const channel = ok();
         running = visit(channel, size, env);
       });
-      // `ssh odonckers.dev some-command` gets a note instead of a shell.
+      // `ssh term.odonckers.dev some-command` gets a note instead of a shell.
       session.on("exec", (ok) => {
         const channel = ok();
-        channel.write("This server only shows odonckers.dev. Run `ssh odonckers.dev` on its own.\r\n");
+        channel.write("This server only shows odonckers.dev. Run `ssh term.odonckers.dev` on its own.\r\n");
         channel.exit(0);
         channel.end();
       });

@@ -6,8 +6,8 @@ Generated from Conventional Commits.
 
 ### Features
 
-- **term:** the site in a terminal, for `ssh odonckers.dev`: the same pages and sections from the same Markdown, the header's areas, the statusline, and Neovim keys (`j`/`k`, `Ctrl-d`/`Ctrl-u`, `{`/`}`, `gg`/`G`, `:e <page>` with Tab completion, `Ctrl-o` back, `?`, `:q`); built on Vercel Labs' tui and compiled to a native binary; an SSH server gives each visitor their own copy and refuses shells, commands and forwarding
-- **deploy:** an `aws` job bundles the web site, the terminal site, Node and Caddy for the AWS server and switches it over through Systems Manager, once `AWS_ACCOUNT_ID` is set; GitHub Pages keeps serving until the move
+- **term:** the site in a terminal, for `ssh term.odonckers.dev`: the same pages and sections from the same Markdown, the header's areas, the statusline, and Neovim keys (`j`/`k`, `Ctrl-d`/`Ctrl-u`, `{`/`}`, `gg`/`G`, `:e <page>` with Tab completion, `Ctrl-o` back, `?`, `:q`); built on Vercel Labs' tui and compiled to a native binary; an SSH server gives each visitor their own copy and refuses shells, commands and forwarding
+- **deploy:** an `aws` job syncs the web site to S3 and clears CloudFront's cache, and bundles the terminal site with Node for the `term.odonckers.dev` server and switches it over through Systems Manager, once `AWS_ACCOUNT_ID` is set; GitHub Pages keeps serving until the DNS moves
 
 ### Fixes
 

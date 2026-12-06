@@ -1,5 +1,5 @@
 #!/bin/sh
-# Port 22: the site in a terminal. The server's site-ssh unit runs this from the current build,
+# Port 22: the site in a terminal. The server's term unit runs this from the current build,
 # with PORT and HOST_KEY set.
 set -eu
 here=$(cd "$(dirname "$0")/.." && pwd -P)

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Build the terminal site's pages (`ssh odonckers.dev`) from the site's own Markdown.
+// Build the terminal site's pages (`ssh term.odonckers.dev`) from the site's own Markdown.
 //
 //   node scripts/term.mjs        writes term/build/content.ts
 //

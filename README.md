@@ -54,7 +54,7 @@ npm run profile   # prints the GitHub profile README
 
 ## In a terminal
 
-`term/` is the same site for SSH: the same pages, sections and order, a header with the same areas, the statusline, and the same keys (`j`/`k`, `gg`/`G`, `:e journal`, Tab completion, `:q`). It's built on Vercel Labs' [tui](https://github.com/vercel-labs/tui) and compiled to a native binary with [scriptc](https://www.npmjs.com/package/scriptc).
+`term/` is the same site for SSH (`ssh term.odonckers.dev`): the same pages, sections and order, a header with the same areas, the statusline, and the same keys (`j`/`k`, `gg`/`G`, `:e journal`, Tab completion, `:q`). It's built on Vercel Labs' [tui](https://github.com/vercel-labs/tui) and compiled to a native binary with [scriptc](https://www.npmjs.com/package/scriptc).
 
 - [`scripts/term.mjs`](scripts/term.mjs) turns `src/content` into one Markdown page per web page, in `term/build/content.ts`. It reads the files the same way as the profile script ([`scripts/content.mjs`](scripts/content.mjs)).
 - [`term/app.ts`](term/app.ts) is the app: one visitor, one terminal.
@@ -75,7 +75,7 @@ To try the server, put a private key at `term/build/host-key` and run `npm run s
 
 `.github/workflows/deploy.yml` builds every push and pull request, and publishes `main` to GitHub Pages at odonckers.dev. It also rebuilds daily so projects go quiet on time. The `term` job builds and tests the terminal site on every pull request.
 
-The site is moving to one AWS server that serves both the web site and `ssh odonckers.dev` ([odonckers/infra](https://github.com/odonckers/infra), `services/aws/site/`). Once the repo variable `AWS_ACCOUNT_ID` is set, the `aws` job builds both for ARM, adds Node and a pinned Caddy ([`deploy/bundle.sh`](deploy/bundle.sh)), uploads the bundle to S3 and tells the server to switch to it. The server runs `bin/web` (Caddy on ports 80 and 443, [`deploy/Caddyfile`](deploy/Caddyfile)) and `bin/ssh` (port 22).
+The site is moving to AWS ([odonckers/infra](https://github.com/odonckers/infra)): the web site to S3 and CloudFront (`services/aws/web/`), and the terminal site to a small server at `term.odonckers.dev` (`services/aws/term/`). Once the repo variable `AWS_ACCOUNT_ID` is set, the `aws` job syncs `dist/` to S3 and clears CloudFront's cache, then builds the terminal site for ARM with the Node it runs on ([`deploy/bundle.sh`](deploy/bundle.sh)), uploads it and tells the server to switch to it. The server runs `bin/ssh` on port 22.
 
 ## Design skills
 
