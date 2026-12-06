@@ -18,11 +18,11 @@ Owen asked for sharp icons that match the monospace type and the Vim feel, on th
 
 ## Where they show
 
-The main nav in the header, beside the label: journal `notebook`, now `clock`, writing `page`, projects `tiles`, stack `layers`, résumé `resume`. GitHub uses its own mark.
+The main nav in the header, beside the label: journal `notebook`, now `clock`, writing `page`, projects `tiles`, stack `layers`. After a thin rule, X and GitHub show their own marks with no label, as ways to reach Owen rather than places on the site.
 
 ## Brand marks
 
-Stack items and the GitHub link show the brand's official mark from Simple Icons (CC0), copied into `src/logos/` by `scripts/logos.mjs`, in `currentColor`. They sit before the name at 0.95em (15px in the nav, since a mark fills its box more than these icons do). They are never redrawn in this style. When a product has no mark of its own, the maker's is used: GPUI shows Zed's, UniFFI shows Mozilla's.
+Stack items and the X and GitHub links show the brand's official mark from Simple Icons (CC0), copied into `src/logos/` by `scripts/logos.mjs`, in `currentColor`. They sit before the name at 0.95em (15px in the nav, since a mark fills its box more than these icons do). They are never redrawn in this style. When a product has no mark of its own, the maker's is used: GPUI shows Zed's, UniFFI shows Mozilla's.
 
 ## Decisions
 

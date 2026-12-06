@@ -8,8 +8,8 @@ import { join } from "node:path";
 
 const VERSION = "16.39.0";
 const root = new URL("..", import.meta.url).pathname;
-// Marks the site shows outside the stack, such as the GitHub link in the header.
-const extra = ["github"];
+// Marks the site shows outside the stack: the GitHub and X links in the header.
+const extra = ["github", "x"];
 
 const techDir = join(root, "src/content/tech");
 const fromTech = readdirSync(techDir)

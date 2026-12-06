@@ -35,12 +35,6 @@ const icons = {
     line(`${box(4.5, 4.5, 12.5, 12.5)}${box(19.5, 4.5, 27.5, 12.5)}${box(4.5, 19.5, 12.5, 27.5)}`),
     block(rect(18, 18, 29, 29)),
   ],
-  // résumé: a page with a photo and two lines.
-  resume: [
-    line(box(6.5, 4.5, 25.5, 27.5)),
-    line("M10 17H22M10 22.5H18"),
-    block(rect(9.5, 8.5, 14, 13)),
-  ],
   // stack: layers, the top one solid.
   layers: [
     line("M4.5 16.5L16 22.25L27.5 16.5M4.5 22.25L16 28L27.5 22.25"),

@@ -203,6 +203,11 @@ kbd {
 /* Nav icons: drawn on a 32-unit grid, shown at 16px (ICONS.md). Brand marks sit a little smaller, as they fill their box. */
 .top nav .icon svg { display: block; inline-size: 16px; block-size: 16px; }
 .top nav .logo svg { inline-size: 15px; block-size: 15px; }
+/* X and GitHub: icon-only, after a thin rule, so they read as ways to reach Owen rather than places on the site. */
+.top nav .elsewhere { display: flex; align-items: center; gap: var(--space-lg); }
+.top nav .elsewhere::before { content: ""; inline-size: 1px; block-size: 1em; background: currentColor; opacity: 0.5; }
+.top nav .elsewhere ul { gap: var(--space-md); }
+.top nav .elsewhere a { padding: var(--space-xs) 2px; }
 /* A stack name with its brand's mark in front, sized to the text. */
 .named { display: inline-flex; align-items: center; gap: 0.45em; }
 .named .icon { display: block; flex: none; }

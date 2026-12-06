@@ -26,8 +26,11 @@ const nav = [
   { href: url("/writing/"), label: "writing", icon: "page" },
   { href: url("/projects/"), label: "projects", icon: "tiles" },
   { href: url("/stack/"), label: "stack", icon: "layers" },
-  { href: site.resume, label: "résumé", icon: "resume" },
-  { href: site.github, label: "github", logo: "github" },
+];
+// Where to find Owen off the site: icons only, set apart from the areas above.
+const elsewhere = [
+  { href: site.x, label: "Owen on X", logo: "x" },
+  { href: site.github, label: "Owen on GitHub", logo: "github" },
 ];
 // Words that surface in the header's moving background: project names and the latest write-up titles.
 const asciiWords = [...(await projects()).map((p) => p.data.name), ...(await journal()).slice(0, 6).map((e) => e.data.title)].join(" · ");
@@ -70,8 +73,13 @@ const targets = Object.fromEntries([
         <nav aria-label="Main">
           <ul>
             {nav.map((n) => (
-              <li><a href={n.href} aria-current={path.startsWith(n.href) ? "page" : undefined}>{n.logo ? <Icon logo={n.logo} /> : <Icon name={n.icon} />}{n.label}</a></li>
+              <li><a href={n.href} aria-current={path.startsWith(n.href) ? "page" : undefined}><Icon name={n.icon} />{n.label}</a></li>
             ))}
+            <li class="elsewhere">
+              <ul aria-label="Elsewhere">
+                {elsewhere.map((n) => <li><a href={n.href} aria-label={n.label} title={n.label}><Icon logo={n.logo} /></a></li>)}
+              </ul>
+            </li>
           </ul>
         </nav>
       </header>
@@ -88,7 +96,7 @@ const targets = Object.fromEntries([
         <nav aria-label="Elsewhere">
           <ul>
             <li><a href={site.github}>github.com/odonckers</a></li>
-            <li><a href={site.resume}>résumé</a></li>
+            <li><a href={site.x}>x.com/thedonckerino</a></li>
             <li><a href={url("/journal.xml")}>journal rss</a></li>
             <li><a href={url("/rss.xml")}>writing rss</a></li>
           </ul>
