@@ -1,7 +1,6 @@
 ---
 name: domestic-ui
 tagline: A standards-first design system. Write semantic HTML, link one stylesheet, and the page is finished in light and dark.
-icon: house
 status: Pre-release
 stack: [html, css, web-components]
 links:

@@ -48,7 +48,6 @@ summary: "TODO: one or two sentences that make someone want to read on."
 kind: ${kind}            # ${KINDS.join(" | ")}
 status: ${status}        # ${STATUS.join(" | ")}, where the project stands after today
 by: ${by}               # hand | routine
-# icon: terminal         # optional: a file in src/icons/; left out, the card shows the project's icon
 # cover: ./cover.png     # a picture in this folder, shown on cards and at the top
 # coverAlt: "What the picture shows"
 links: []

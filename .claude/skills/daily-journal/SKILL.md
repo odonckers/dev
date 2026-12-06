@@ -74,14 +74,6 @@ Add a picture whenever it explains faster than words. Most write-ups should have
 - Every image needs alt text that says what it shows. An italic line straight after an image becomes its caption.
 - The best picture also goes in `cover:` with `coverAlt:`, so the card on the home page has it.
 
-### Icons
-
-Every card carries an icon, drawn with the `draw-icons` skill (`.claude/skills/draw-icons/SKILL.md`) to the rules in `ICONS.md`.
-
-- A write-up shows its project's icon. Leave `icon` out unless the day is about one object that deserves its own mark, such as a lock for a security fix. Then reuse an icon in `src/icons/` or draw a new one.
-- A new project file needs `icon:`, and the build fails without it. Draw one for it: add its parts to `scripts/icons.mjs`, run `node scripts/icons.mjs`, render a sheet beside the neighbors `ICONS.md` names, and fix it until it reads at 32px.
-- A new story in `src/content/writing/` needs its own icon the same way.
-
 ## 5. What never goes in
 
 The repo and the site are public.

@@ -1,7 +1,6 @@
 ---
 title: We set out to teach observability and ended up teaching ownership
 summary: Rolling out Datadog was the easy part. Getting teams who had only known logs to care how their product was used took a course, a staged rollout, and going first.
-icon: key
 published: 2026-12-04
 topics: [Platform adoption, Observability, Training]
 lesson: The technology was never the obstacle. The people were the project, and treating them that way made it stick.

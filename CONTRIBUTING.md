@@ -41,7 +41,6 @@ by: hand                     # optional. hand (default) or routine, if the daily
 stack: [terraform, github-actions]    # optional. Slugs from src/content/tech/ the day's work used
 cover: ./docs-site.png       # optional. A picture in this folder, shown on cards and at the top
 coverAlt: "What the picture shows"    # required with cover
-icon: key                   # optional. A file in src/icons/. Left out, the card shows the project's icon
 links:                       # optional. PRs, docs, releases. Never for closed-source repos
   - label: "PR 1"
     href: "https://github.com/odonckers/remembrancer/pull/1"
@@ -124,7 +123,6 @@ Path: `src/content/projects/<name>.md`. The file name is the id write-ups use.
 | Field | Notes |
 | --- | --- |
 | `name`, `tagline` | Required. |
-| `icon` | Required. A file name in `src/icons/`, without `.svg`, shown on its card, its page and its write-ups' cards. A new project gets its own icon: see [ICONS.md](ICONS.md). |
 | `status` | `Shipping`, `Pre-release`, `In progress`, `Concept` or `Running`. |
 | `layer` | A file name in `src/content/layers/`: `foundation`, `site`, `projects` (the default) or `spikes`. |
 | `stack` | Slugs from `src/content/tech/`, such as `[rust, tauri]`. Each links to its page under `/stack/`. A slug with no file fails the build, so add the file first. |
@@ -250,7 +248,7 @@ The numbers live in `src/lib.ts`.
 | Content | Folder | Fields |
 | --- | --- | --- |
 | Values | `src/content/values/` | `title`, `story` (a file name in `writing/`), `order`, `draft` |
-| Writing | `src/content/writing/` | `title`, `summary`, `icon` (required, a file in `src/icons/`; a new story gets its own, see [ICONS.md](ICONS.md)), `published`, `topics`, `stack`, `lesson`, `order`, `draft` |
+| Writing | `src/content/writing/` | `title`, `summary`, `published`, `topics`, `stack`, `lesson`, `order`, `draft` |
 
 The schema for all of it is `src/content.config.ts`.
 

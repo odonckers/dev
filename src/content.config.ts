@@ -1,11 +1,6 @@
 import { defineCollection, reference } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
-import { readdirSync } from "node:fs";
-
-// A file name in src/icons/, without .svg. ICONS.md says how to draw a new one.
-const iconNames = readdirSync("src/icons").filter((f) => f.endsWith(".svg")).map((f) => f.slice(0, -4));
-const icon = z.enum(iconNames as [string, ...string[]]);
 
 // Stories and essays. One Markdown file per post in src/content/writing/.
 const writing = defineCollection({
@@ -13,8 +8,6 @@ const writing = defineCollection({
   schema: z.object({
     title: z.string(),
     summary: z.string(),
-    // Its mark on the writing list and at the top of the story.
-    icon,
     published: z.coerce.date(),
     topics: z.array(z.string()).default([]),
     // Slugs from src/content/tech/ the story involved.
@@ -57,8 +50,6 @@ const projects = defineCollection({
     z.object({
       name: z.string(),
       tagline: z.string(),
-      // Its mark on its card, its page and its journal write-ups.
-      icon,
       status: z.enum(["Shipping", "Pre-release", "In progress", "Concept", "Running"]),
       // Slugs from src/content/tech/.
       stack: z.array(reference("tech")).default([]),
@@ -97,8 +88,6 @@ const journal = defineCollection({
       status: z.enum(["building", "shipped", "paused", "done"]),
       // hand: Owen wrote it. routine: the daily routine drafted it from the day's work and Owen merged it.
       by: z.enum(["hand", "routine"]).default("hand"),
-      // Left out, the card shows the project's icon. Set it when the day deserves its own.
-      icon: icon.optional(),
       // Slugs from src/content/tech/ the day's work used.
       stack: z.array(reference("tech")).default([]),
       cover: image().optional(),

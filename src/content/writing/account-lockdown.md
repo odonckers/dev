@@ -1,7 +1,6 @@
 ---
 title: Nobody thinks about their account in a crisis
 summary: We were asked for a lock button. We built a workflow for the people who are there when an account is compromised.
-icon: lock
 published: 2026-12-04
 topics: [Identity, Workflow design]
 lesson: The technical part is rarely the hard part. The hard part is designing for the moment people are actually in.

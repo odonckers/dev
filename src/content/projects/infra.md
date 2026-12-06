@@ -1,7 +1,6 @@
 ---
 name: Infrastructure
 tagline: All of my personal infrastructure as Terraform, so agents can change it through pull requests and I can audit every change.
-icon: rack
 status: Running
 stack: [terraform, cloudflare, github, github-actions]
 layer: foundation

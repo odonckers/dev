@@ -1,7 +1,6 @@
 ---
 name: Berean
 tagline: An open source Bible study app with Markdown notes and a study canvas, on one shared Rust core.
-icon: book
 status: In progress
 stack: [rust, uniffi, expo, apple-platforms]
 links:

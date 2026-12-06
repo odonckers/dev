@@ -21,7 +21,7 @@ node .claude/skills/gridlines/audit.mjs http://localhost:4321/ .gridlines 1440
 node .claude/skills/gridlines/audit.mjs http://localhost:4321/ .gridlines 390
 ```
 
-`draw-icons` draws the site's icons. Its spec for this site is `ICONS.md` at the repo root, and the icons' source is `scripts/icons.mjs`. Render a sheet with `npm install --prefix .claude/skills/draw-icons/scripts` once, then `node .claude/skills/draw-icons/scripts/sheet.mjs /tmp/sheet.png 32 src/icons/*.svg`.
+`draw-icons` draws the icons in the header nav. Its spec for this site is `ICONS.md` at the repo root, and the icons' source is `scripts/icons.mjs`. Render a sheet with `npm install --prefix .claude/skills/draw-icons/scripts` once, then `node .claude/skills/draw-icons/scripts/sheet.mjs /tmp/sheet.png 16 src/icons/*.svg`.
 
 The site's recorded edge lines are in `docs/design-policy.md`. Gridlines reads them as the target.
 

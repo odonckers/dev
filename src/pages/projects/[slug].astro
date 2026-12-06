@@ -1,7 +1,6 @@
 ---
 import { getEntry, getEntries, render } from "astro:content";
 import Base from "../../layouts/Base.astro";
-import Icon from "../../components/Icon.astro";
 import { Image } from "astro:assets";
 import JournalCard from "../../components/JournalCard.astro";
 import { projects, threads, layerOf } from "../../lib";
@@ -21,7 +20,6 @@ const updates = (await threads()).find((t) => t.project.id === project.id)?.upda
   <article class="reading" aria-labelledby="t">
     <header>
       <p class="back"><a href={url("/projects/")}>projects/</a></p>
-      <Icon name={d.icon} large class="mark" />
       <h1 id="t">{d.name}</h1>
       <p class="summary">{d.tagline}</p>
       <ul class="chips" aria-label="Status and stack">
