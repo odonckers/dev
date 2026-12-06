@@ -1,5 +1,5 @@
-/* Hallmark · v2.0.0 · theme: custom · idea: "a calm, bright page with a terminal living inside it: Apple's restraint, a Neovim user's keys" · vibe: "airy, grey tiles on white, one blue, mono where the machine shows through" · taste: taste/apple-developer (extract-taste canvas) · paper: white with #f5f5f7 tiles; dark is black with #1d1d1f tiles · field: the sky window follows the reader's clock (src/sky.js) · faces: Inter Variable with optical sizes (display, body), Commit Mono (terminal layer: eyebrows, keys, meta, statusline) · hero: a centred headline with a block cursor over a terminal window holding the live ASCII sky · posture: light/sans-led/one accent · signature: file-path eyebrows, a frosted statusline capsule, a Spotlight-style command line · copy: Owen's own angle, no invented figures */
-/* Hallmark · critique · P4 the argument is fewer hours at screens · O4 the page still drives like the editor · C4 one sans, one mono, one blue, one sky · M4 one entrance, one cursor that stops after five blinks · I4 the keys work, ⌘K and : open the command line · S4 the sky window is the picture on the first screen */
+/* Hallmark · v2.0.0 · theme: custom · idea: "a calm, bright page with a terminal living inside it: Apple's restraint, a Neovim user's keys" · vibe: "airy, warm paper tiles, one cyan, mono where the machine shows through" · taste: taste/apple-developer (extract-taste canvas) · paper: Flexoki, the theme in Owen's terminal: #fffcf0 with #f2f0e5 tiles, dark #100f0f with #1c1b1a tiles · field: the sky window follows the reader's clock (src/sky.js) · faces: Inter Variable with optical sizes (display, body), Commit Mono (terminal layer: eyebrows, keys, meta, statusline) · hero: a centred headline with a block cursor over a terminal window holding the live ASCII sky · posture: light/sans-led/one accent · signature: file-path eyebrows, a frosted statusline capsule, a Spotlight-style command line · copy: Owen's own angle, no invented figures */
+/* Hallmark · critique · P4 the argument is fewer hours at screens · O4 the page still drives like the editor · C4 one sans, one mono, one cyan, one sky · M4 one entrance, one cursor that stops after five blinks · I4 the keys work, ⌘K and : open the command line · S4 the sky window is the picture on the first screen */
 /* Hallmark · dismissed 58 · the home page indexes five posts and six projects by title, each a link to its own page */
 /* Hallmark · waive 64 · --font-outlier is Commit Mono · eyebrows, keys, meta and the statusline are the terminal layer the redesign keeps on purpose */
 
@@ -9,57 +9,58 @@
   scrollbar-color: var(--color-ink-3) var(--color-paper);
   caret-color: var(--color-accent);
 
-  /* Values from taste/apple-developer: ink #1d1d1f / #424245 / #86868b on white, tiles #f5f5f7, one blue. */
-  --color-paper: light-dark(#ffffff, #000000);
-  --color-paper-2: light-dark(#f5f5f7, #161617);
-  --color-tile: light-dark(#f5f5f7, #1d1d1f);
-  --color-tile-2: light-dark(#e8e8ed, #2c2c2e);
-  --color-ink: light-dark(#1d1d1f, #f5f5f7);
-  --color-ink-2: light-dark(#424245, #a1a1a6);
-  --color-ink-3: light-dark(#6e6e73, #86868b);
-  --color-rule: light-dark(#d2d2d7, #424245);
-  --color-hair: light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.12));
-  --color-accent: light-dark(#0066cc, #2997ff); /* links */
-  --color-action: light-dark(#0071e3, #0071e3); /* filled capsule */
-  --color-action-hover: light-dark(#0077ed, #147ce5);
-  --color-focus: light-dark(#0071e3, #2997ff);
-  --color-glass: light-dark(rgb(255 255 255 / 0.8), rgb(22 22 23 / 0.8));
-  --color-sheet: light-dark(rgb(250 250 252 / 0.94), rgb(36 36 38 / 0.94));
-  --color-bar: rgb(29 29 31 / 0.82);
-  --color-bar-ink: #f5f5f7;
-  --color-bar-ink-2: #a1a1a6;
-  --color-bar-ink-3: #86868b;
-  --color-bar-fill: rgb(255 255 255 / 0.1);
-  --color-bar-fill-2: rgb(255 255 255 / 0.2);
-  --color-bar-edge: rgb(255 255 255 / 0.08);
+  /* Layout and type from taste/apple-developer; colours are Flexoki (kepano/flexoki, MIT), the light and dark
+     theme Owen runs in his terminal (dotfiles: dev/.config/ghostty/themes/Flexoki Light and Flexoki Dark). */
+  --color-paper: light-dark(#fffcf0, #100f0f);
+  --color-paper-2: light-dark(#f2f0e5, #1c1b1a);
+  --color-tile: light-dark(#f2f0e5, #1c1b1a);
+  --color-tile-2: light-dark(#e6e4d9, #282726);
+  --color-ink: light-dark(#100f0f, #cecdc3);
+  --color-ink-2: light-dark(#403e3c, #b7b5ac);
+  --color-ink-3: light-dark(#6f6e69, #878580);
+  --color-rule: light-dark(#dad8ce, #343331);
+  --color-hair: light-dark(rgb(16 15 15 / 0.1), rgb(206 205 195 / 0.12));
+  --color-accent: light-dark(#1c6c66, #3aa99f); /* links: Flexoki cyan (700 by day for contrast), the accent in Owen's terminal */
+  --color-action: light-dark(#1c6c66, #24837b); /* filled capsule */
+  --color-action-hover: light-dark(#164f4a, #1c6c66);
+  --color-focus: light-dark(#205ea6, #4385be);
+  --color-glass: light-dark(rgb(255 252 240 / 0.8), rgb(16 15 15 / 0.8));
+  --color-sheet: light-dark(rgb(255 252 240 / 0.95), rgb(28 27 26 / 0.95));
+  --color-bar: rgb(16 15 15 / 0.85);
+  --color-bar-ink: #cecdc3;
+  --color-bar-ink-2: #b7b5ac;
+  --color-bar-ink-3: #878580;
+  --color-bar-fill: rgb(206 205 195 / 0.1);
+  --color-bar-fill-2: rgb(206 205 195 / 0.2);
+  --color-bar-edge: rgb(206 205 195 / 0.1);
   /* The ground layer of projects sits dark in both schemes, like the base of a device. */
-  --color-deep: light-dark(#1d1d1f, #2c2c2e);
-  --color-deep-2: light-dark(#2c2c2e, #3a3a3c);
-  --color-deep-ink: #f5f5f7;
-  --color-deep-ink-2: #a1a1a6;
-  --color-deep-ink-3: #86868b;
-  --color-deep-accent: #2997ff;
-  --shadow-float: rgb(0 0 0 / 0.2);
-  --shadow-lift: rgb(0 0 0 / 0.25);
-  --shadow-window: rgb(0 0 0 / 0.35);
-  --color-action-ink: #fbfdff;
+  --color-deep: light-dark(#1c1b1a, #282726);
+  --color-deep-2: light-dark(#282726, #343331);
+  --color-deep-ink: #cecdc3;
+  --color-deep-ink-2: #b7b5ac;
+  --color-deep-ink-3: #878580;
+  --color-deep-accent: #3aa99f;
+  --shadow-float: rgb(16 15 15 / 0.2);
+  --shadow-lift: rgb(16 15 15 / 0.25);
+  --shadow-window: rgb(16 15 15 / 0.35);
+  --color-action-ink: #fffcf0;
   /* The sky window follows the reader's clock (src/sky.js sets these on <html>). Yellow is the fallback. */
   --color-field: oklch(87% 0.17 95);
   --color-field-ink: oklch(19% 0.012 95);
   --color-field-ink-2: oklch(34% 0.03 95);
-  --color-select: light-dark(rgb(0 113 227 / 0.18), rgb(41 151 255 / 0.32));
+  --color-select: light-dark(#cecdc3, #403e3c); /* Flexoki's own selection colours */
   --mask-solid: #000;
 
   /* Diagram skin (docs/diagram-style-guide.md) as site tokens, so drawn diagrams follow light and dark. */
   --d-paper: var(--color-paper);
   --d-paper-2: var(--color-tile);
   --d-ink: var(--color-ink);
-  --d-ink-strong: light-dark(#000, #fff);
+  --d-ink-strong: light-dark(#100f0f, #fffcf0);
   --d-muted: var(--color-ink-2);
   --d-soft: var(--color-ink-3);
   --d-rule: var(--color-rule);
   --d-accent: var(--color-action);
-  --d-accent-tint: light-dark(rgb(0 113 227 / 0.12), rgb(41 151 255 / 0.2));
+  --d-accent-tint: light-dark(rgb(36 131 123 / 0.12), rgb(58 169 159 / 0.2));
   --d-link: var(--color-accent);
 
   --font-sans: "Inter Variable", "Inter", system-ui, -apple-system, sans-serif;
