@@ -1,6 +1,6 @@
 /* Hallmark · v2.0.0 · theme: custom (Calmshell, docs/calmshell.md) · idea: "a calm, bright page with a terminal living inside it: Apple's restraint, a Neovim user's keys" · vibe: "airy, fog-grey tiles, one rust accent, mono where the machine shows through" · taste: taste/apple-developer (extract-taste canvas) · paper: Owen's Rex themes, Newsprint Fog #f2f2f0 by day and Charcoal Atelier #161616 by night · faces: Inter Variable with optical sizes (display, body), Commit Mono (terminal layer: eyebrows, keys, meta, statusline) · hero: a centred headline with a block cursor, centred in the room beside the rail · posture: light/sans-led/one accent · signature: file-path eyebrows, a frosted rail down the left, the scroll position and : in the corner, a Spotlight-style command line · copy: Owen's own angle, no invented figures */
 /* Hallmark · posture note · no top or bottom bars: a rail centred down the left holds the areas, and the scroll position and : sit in the bottom-left corner. The column centres between the rail and the right edge, with no right-hand margin to balance the rail (Owen, 2026-12-06) */
-/* Hallmark · critique · P4 the argument is fewer hours at screens · O4 the page still drives like the editor · C4 one sans, one mono, one rust · M4 one entrance, one cursor that stops after five blinks · I4 the keys work, ⌘K and : open the command line · S4 Owen's photo, in a circle, is always in view */
+/* Hallmark · critique · P4 the argument is fewer hours at screens · O4 the page still drives like the editor · C4 one sans, one mono, one rust · M4 one entrance, one cursor that stops after five blinks · I4 the keys work, ⌘K and : open the command line · S4 Owen's photo, whole and square, is always in view */
 /* Hallmark · dismissed 58 · the home page indexes five posts and six projects by title, each a link to its own page */
 /* Hallmark · waive 64 · --font-outlier is Commit Mono · eyebrows, keys, meta and the statusline are the terminal layer the redesign keeps on purpose */
 
@@ -228,9 +228,9 @@ kbd + kbd { margin-inline-start: 0.2em; }
 .rail a[aria-current="page"] .icon { color: var(--color-accent); }
 /* Owen's photo, then his name: who the site is, before where it goes. */
 .rail a.rail-name { margin-block-end: var(--space-2xs); font: 600 var(--text-sm) / 1 var(--font-mono); letter-spacing: -0.01em; }
-/* Owen's photo in a circle: the whole picture scaled down, never zoomed, so only the corners fall away. */
-.me { position: fixed; z-index: 200; display: block; border-radius: 50%; }
-.me img { display: block; inline-size: 100%; block-size: 100%; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1px var(--color-hair), 0 10px 30px -12px var(--shadow-float); }
+/* Owen's photo, whole and square. Its edges sit on the rail's box lines (docs/design-policy.md). */
+.me { position: fixed; z-index: 200; display: block; border-radius: var(--radius-lg); }
+.me img { display: block; inline-size: 100%; block-size: 100%; border-radius: inherit; box-shadow: 0 0 0 1px var(--color-hair), 0 10px 30px -12px var(--shadow-float); }
 .rail-name span::after { content: "_"; color: var(--color-accent); }
 .rail ul { display: grid; gap: 2px; list-style: none; }
 .rail-links a { font-size: var(--text-sm); letter-spacing: -0.006em; }
@@ -243,9 +243,9 @@ kbd + kbd { margin-inline-start: 0.2em; }
 /* The column centres in the room between the rail's trailing edge and the page's right edge, with no right-hand margin to mirror the rail. */
 /* On a wide screen the photo and the rail stack as one column, centred top to bottom. */
 @media (min-width: 60rem) {
-  .side { position: fixed; inset-block-start: 50%; inset-inline-start: var(--space-lg); z-index: 200; display: flex; flex-direction: column; align-items: center; gap: var(--space-md); inline-size: var(--rail-w); translate: 0 -50%; }
+  .side { position: fixed; inset-block-start: 50%; inset-inline-start: var(--space-lg); z-index: 200; display: flex; flex-direction: column; align-items: stretch; gap: var(--space-sm); inline-size: var(--rail-w); translate: 0 -50%; }
   .side .rail, .side .me { position: static; translate: none; }
-  .me { inline-size: 5.5rem; block-size: 5.5rem; }
+  .me { inline-size: var(--rail-w); block-size: var(--rail-w); }
 }
 @media (min-width: 60rem) {
   :root { --rail-room: calc(var(--rail-w) + var(--space-lg)); } /* up to the rail's trailing edge, so the gaps either side match */
@@ -255,8 +255,8 @@ kbd + kbd { margin-inline-start: 0.2em; }
 }
 /* On a phone and a small tablet the rail waits behind the corner's menu button. */
 @media (max-width: 59.99rem) {
-  .me { inset-block-start: var(--space-sm); inset-inline-start: 50%; inline-size: 3rem; block-size: 3rem; translate: -50% 0; }
-  body { padding-block-start: calc(3rem + var(--space-sm)); }
+  .me { inset-block-start: var(--space-sm); inset-inline-start: 50%; inline-size: 2.75rem; block-size: 2.75rem; border-radius: var(--radius); translate: -50% 0; }
+  body { padding-block-start: calc(2.75rem + var(--space-sm)); }
   .rail { inset-block-start: auto; inset-block-end: calc(var(--space-sm) + 2.75rem + var(--space-sm)); inset-inline-start: var(--space-sm); translate: none; }
   /* Hidden only once the script that opens it has run, so without it the rail stays in view. */
   .js .rail { visibility: hidden; opacity: 0; transform: translateY(6px) scale(0.98); transform-origin: bottom left; transition: opacity var(--dur-short) var(--ease), transform var(--dur-short) var(--ease-out), visibility 0s var(--dur-short); background: var(--color-sheet); box-shadow: 0 0 0 1px var(--color-hair), 0 30px 80px var(--shadow-lift); }
