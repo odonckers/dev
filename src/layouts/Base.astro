@@ -27,7 +27,7 @@ const nav = [
   { href: url("/projects/"), label: "projects", icon: "tiles" },
   { href: url("/stack/"), label: "stack", icon: "layers" },
 ];
-// Where to find Owen off the site: icons only, set apart from the areas above.
+// Where to find Owen off the site: icons only, beside his name and apart from the areas above.
 const elsewhere = [
   { href: site.x, label: "Owen on X", logo: "x" },
   { href: site.github, label: "Owen on GitHub", logo: "github" },
@@ -69,17 +69,17 @@ const targets = Object.fromEntries([
     <div class:list={[field && "field", field && "alive"]}>
       {field && <pre class="ascii" aria-hidden="true" data-ascii data-words={asciiWords}></pre>}
       <header class="top wrap">
-        <a class="name" href={url("/")}>owen donckers</a>
+        <div class="who">
+          <a class="name" href={url("/")}>owen donckers</a>
+          <ul class="elsewhere" aria-label="Elsewhere">
+            {elsewhere.map((n) => <li><a href={n.href} aria-label={n.label} title={n.label}><Icon logo={n.logo} /></a></li>)}
+          </ul>
+        </div>
         <nav aria-label="Main">
           <ul>
             {nav.map((n) => (
               <li><a href={n.href} aria-current={path.startsWith(n.href) ? "page" : undefined}><Icon name={n.icon} />{n.label}</a></li>
             ))}
-            <li class="elsewhere">
-              <ul aria-label="Elsewhere">
-                {elsewhere.map((n) => <li><a href={n.href} aria-label={n.label} title={n.label}><Icon logo={n.logo} /></a></li>)}
-              </ul>
-            </li>
           </ul>
         </nav>
       </header>

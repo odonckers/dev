@@ -18,7 +18,7 @@ Owen asked for sharp icons that match the monospace type and the Vim feel, on th
 
 ## Where they show
 
-The main nav in the header, beside the label: journal `notebook`, now `clock`, writing `page`, projects `tiles`, stack `layers`. After a thin rule, X and GitHub show their own marks with no label, as ways to reach Owen rather than places on the site.
+The main nav in the header, beside the label: journal `notebook`, now `clock`, writing `page`, projects `tiles`, stack `layers`. Beside Owen's name, after a short rule, X and GitHub show their own marks with no label, as ways to reach Owen rather than places on the site.
 
 ## Brand marks
 
