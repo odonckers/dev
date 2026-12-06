@@ -1,8 +1,8 @@
 ---
-title: What’s on my bench
+title: What I build, and what it stands on
 order: 7
 file: projects/
 shows: projects
 ---
 
-Apps, a design system and agent tools I build on my own time.
+My work stacks in three layers. The bottom two do most of the busywork on their own, with my yes at each gate, which leaves me free to build on top.

@@ -1,0 +1,29 @@
+---
+import { render } from "astro:content";
+import ProjectSheet from "./ProjectSheet.astro";
+import { layered } from "../lib";
+interface Props { brief?: boolean }
+const { brief = false } = Astro.props;
+const levels = await Promise.all(
+  (await layered()).map(async (l) => ({
+    ...l,
+    groups: await Promise.all(l.groups.map(async (g) => ({ ...g, Content: (await render(g.layer)).Content }))),
+  })),
+);
+---
+<ol class="stack-of" aria-label="Projects by layer, from the ground up">
+  {levels.map(({ level, groups }) => (
+    <li class:list={["level", level === 0 && "ground"]} data-level={level}>
+      {groups.map(({ layer, projects, Content }) => (
+        <section class="layer" aria-labelledby={`l-${layer.id}`} style={`--n:${projects.length}`}>
+          <header>
+            <p class="n" aria-hidden="true">layer {level}</p>
+            <h3 id={`l-${layer.id}`}>{layer.data.title}</h3>
+            <div class="about"><Content /></div>
+          </header>
+          <div class="bench">{projects.map((p) => <ProjectSheet project={p} brief={brief && level > 0} level={4} />)}</div>
+        </section>
+      ))}
+    </li>
+  ))}
+</ol>

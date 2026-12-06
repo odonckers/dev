@@ -2,12 +2,13 @@
 name: odonckers.dev
 tagline: This site. A portfolio you drive like Neovim, whose colour follows the sun where you are, and whose every word is a Markdown file an agent can write.
 status: Running
-stack: [Astro, TypeScript, CSS, Markdown]
+stack: [astro, typescript, css, markdown, github-actions]
 links:
   - label: Site
     href: https://odonckers.dev
   - label: Source
     href: https://github.com/odonckers/dev
+layer: site
 order: 8
 repos: [odonckers/dev]
 cover: ./odonckers-dev.png

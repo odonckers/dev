@@ -38,6 +38,7 @@ summary: "One or two sentences that make someone want to read on."   # required.
 kind: build                  # required. spike | build | fix | ship | research | design
 status: building             # required. building | shipped | paused | done
 by: hand                     # optional. hand (default) or routine, if the daily routine drafted it
+stack: [terraform, github-actions]    # optional. Slugs from src/content/tech/ the day's work used
 cover: ./docs-site.png       # optional. A picture in this folder, shown on cards and at the top
 coverAlt: "What the picture shows"    # required with cover
 links:                       # optional. PRs, docs, releases. Never for closed-source repos
@@ -123,7 +124,8 @@ Path: `src/content/projects/<name>.md`. The file name is the id write-ups use.
 | --- | --- |
 | `name`, `tagline` | Required. |
 | `status` | `Shipping`, `Pre-release`, `In progress`, `Concept` or `Running`. |
-| `stack` | List of short names. |
+| `layer` | A file name in `src/content/layers/`: `foundation`, `site`, `projects` (the default) or `spikes`. |
+| `stack` | Slugs from `src/content/tech/`, such as `[rust, tauri]`. Each links to its page under `/stack/`. A slug with no file fails the build, so add the file first. |
 | `links` | `label` and `href`. Leave empty for closed source. |
 | `source` | `open` (default) or `closed`. |
 | `repos` | GitHub repos as `owner/name`. The daily routine only writes up work in these. |
@@ -133,6 +135,41 @@ Path: `src/content/projects/<name>.md`. The file name is the id write-ups use.
 The body is a few paragraphs: what it is, the problem, how it works.
 
 To add a new project, add its file with `draft: true` in the same pull request as its first write-up. Owen removes the line when it can be public.
+
+## Layers
+
+Projects stack in layers, one file each in `src/content/layers/`. The ground comes first on the page.
+
+| Layer | Level | Holds |
+| --- | --- | --- |
+| `foundation` | 0 | What everything else runs on: OwenOS and the infrastructure. |
+| `site` | 1 | This site, where the work shows. |
+| `projects` | 2 | What I build on top. The default for a project with no `layer`. |
+| `spikes` | 2 | Short bets that prove an idea or end it. Layers on the same level sit side by side. |
+
+```yaml
+---
+title: Foundation   # the heading
+level: 0            # 0 is the ground. Layers that share a level sit side by side
+order: 1            # left to right within a level
+---
+
+The words under the heading: what this layer does for the ones above it.
+```
+
+## Stack: services, tools and languages
+
+One file per thing I work with in `src/content/tech/`. The file name is the slug that projects, write-ups and stories list under `stack`. Each gets a page at `/stack/<slug>/` that lists everything using it.
+
+```yaml
+---
+name: Terraform     # required. As its makers write it
+kind: tool          # required. service | tool | language | framework | platform | protocol
+href: https://developer.hashicorp.com/terraform   # required. Its own site
+---
+
+One or two sentences on how I use it, naming the projects. No version numbers, accounts or secrets.
+```
 
 ## Now: reading, studying, curious about
 
@@ -190,7 +227,8 @@ Computers took too much of our day. I want them to give it back.
 | `now` | what I'm reading and studying, from `src/content/now/` |
 | `values` | everything in `src/content/values/` |
 | `writing` | the posts in `src/content/writing/` |
-| `projects` | the projects in `src/content/projects/` |
+| `projects` | the projects in `src/content/projects/`, stacked by layer |
+| `tech` | the stack in `src/content/tech/`, grouped by kind |
 | `keys` | `items` as a table of keys (`title`) and what they do (`text`), beside the body |
 
 To add a section, copy a file, give it a new name and `order`, and pick `shows`. A new kind of section needs a line in `src/pages/index.astro`.
@@ -210,7 +248,7 @@ The numbers live in `src/lib.ts`.
 | Content | Folder | Fields |
 | --- | --- | --- |
 | Values | `src/content/values/` | `title`, `story` (a file name in `writing/`), `order`, `draft` |
-| Writing | `src/content/writing/` | `title`, `summary`, `published`, `topics`, `lesson`, `order`, `draft` |
+| Writing | `src/content/writing/` | `title`, `summary`, `published`, `topics`, `stack`, `lesson`, `order`, `draft` |
 
 The schema for all of it is `src/content.config.ts`.
 

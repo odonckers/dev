@@ -4,6 +4,7 @@ import "@fontsource/commit-mono/700.css";
 import "@fontsource-variable/atkinson-hyperlegible-next";
 import "../styles/site.css";
 import { site, url } from "../site";
+import { getCollection } from "astro:content";
 import { posts, projects, journal } from "../lib";
 import skyScript from "../sky.js?raw";
 import zones from "../zones.txt?raw";
@@ -23,6 +24,7 @@ const nav = [
   { href: url("/now/"), label: "now" },
   { href: url("/writing/"), label: "writing" },
   { href: url("/projects/"), label: "projects" },
+  { href: url("/stack/"), label: "stack" },
   { href: site.resume, label: "résumé" },
   { href: site.github, label: "github" },
 ];
@@ -33,11 +35,13 @@ const targets = Object.fromEntries([
   ["home", url("/")],
   ["writing", url("/writing/")],
   ["projects", url("/projects/")],
+  ["stack", url("/stack/")],
   ["now", url("/now/")],
   ["journal", url("/journal/")],
   ["values", `${url("/")}#values`],
   ...(await posts()).map((p) => [p.id, url(`/writing/${p.id}/`)]),
   ...(await projects()).map((p) => [p.id, url(`/projects/${p.id}/`)]),
+  ...(await getCollection("tech")).map((t) => [t.id, url(`/stack/${t.id}/`)]),
 ]);
 ---
 <!doctype html>
@@ -105,7 +109,7 @@ const targets = Object.fromEntries([
         <label for="cmd">:</label>
         <input id="cmd" name="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" list="cmd-list" />
         <datalist id="cmd-list">
-          {["help", "now", "journal", "writing", "projects", "home", "time", "q", ...Object.keys(targets).map((t) => `e ${t}`)].map((c) => <option value={c} />)}
+          {["help", "now", "journal", "writing", "projects", "stack", "home", "time", "q", ...Object.keys(targets).map((t) => `e ${t}`)].map((c) => <option value={c} />)}
         </datalist>
       </form>
       <p class="complete">Try <code>help</code>, <code>e journal</code>, <code>e redline</code> or <code>q</code>. Tab completes.</p>

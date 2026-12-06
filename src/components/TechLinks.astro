@@ -1,0 +1,13 @@
+---
+import { getEntries } from "astro:content";
+import { url } from "../site";
+// A comma-separated line of tech names, each linking to its page under /stack/.
+interface Props { stack: { collection: "tech"; id: string }[]; class?: string }
+const { stack, class: cls } = Astro.props;
+const items = await getEntries(stack);
+---
+{items.length > 0 && (
+  <p class:list={["tech-links", cls]}>
+    {items.map((t, i) => <>{i > 0 && ", "}<a href={url(`/stack/${t.id}/`)}>{t.data.name}</a></>)}
+  </p>
+)}

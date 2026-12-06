@@ -1,0 +1,45 @@
+---
+import { render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import JournalCard from "../../components/JournalCard.astro";
+import PostList from "../../components/PostList.astro";
+import { techs, KINDS } from "../../lib";
+import { url } from "../../site";
+
+export async function getStaticPaths() {
+  return (await techs()).map((t) => ({ params: { slug: t.tech.id }, props: t }));
+}
+const { tech, projects, journal, writing } = Astro.props;
+const d = tech.data;
+const { Content } = await render(tech);
+const kind = KINDS[d.kind].toLowerCase().replace(/s$/, "");
+---
+<Base title={d.name} description={`How Owen Donckers works with ${d.name}.`} file={`stack/${tech.id}.md`}>
+  <article class="reading" aria-labelledby="t">
+    <header>
+      <p class="back"><a href={url("/stack/")}>stack/</a></p>
+      <h1 id="t">{d.name}</h1>
+      <ul class="chips" aria-label="Kind"><li>{kind}</li></ul>
+    </header>
+    <div class="prose"><Content /></div>
+    <p class="next"><a class="btn ghost" href={d.href}>{d.name}’s site</a></p>
+    {projects.length > 0 && (
+      <section class="project-log" aria-labelledby="p-t" data-file={`stack/${tech.id}/projects`}>
+        <h2 id="p-t">Projects</h2>
+        <ul class="uses">{projects.map((p) => <li><a href={url(`/projects/${p.id}/`)}>{p.data.name}</a> <span>{p.data.tagline}</span></li>)}</ul>
+      </section>
+    )}
+    {writing.length > 0 && (
+      <section class="project-log" aria-labelledby="w-t" data-file={`stack/${tech.id}/writing`}>
+        <h2 id="w-t">Writing</h2>
+        <PostList items={writing} brief />
+      </section>
+    )}
+    {journal.length > 0 && (
+      <section class="project-log" aria-labelledby="j-t" data-file={`stack/${tech.id}/journal`}>
+        <h2 id="j-t">Journal</h2>
+        <div class="cards stack">{journal.slice(0, 6).map((e) => <JournalCard entry={e} />)}</div>
+      </section>
+    )}
+  </article>
+</Base>

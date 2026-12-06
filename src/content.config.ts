@@ -10,10 +10,36 @@ const writing = defineCollection({
     summary: z.string(),
     published: z.coerce.date(),
     topics: z.array(z.string()).default([]),
+    // Slugs from src/content/tech/ the story involved.
+    stack: z.array(reference("tech")).default([]),
     // The one-line takeaway, set apart at the end of the post and on the index.
     lesson: z.string().optional(),
     order: z.number().default(100),
     draft: z.boolean().default(false),
+  }),
+});
+
+// The layers Owen's work stacks in, one file each in src/content/layers/. Level 0 is the ground; layers that
+// share a level sit side by side. The body is the words under the layer's heading.
+const layers = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/layers" }),
+  schema: z.object({
+    title: z.string(),
+    level: z.number().int().min(0),
+    order: z.number().default(100),
+  }),
+});
+
+// The services, tools and languages Owen works with, one file each in src/content/tech/. The file name is the
+// slug projects, write-ups and stories list under `stack`. The body says how Owen uses it.
+const tech = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/tech" }),
+  schema: z.object({
+    name: z.string(),
+    kind: z.enum(["service", "tool", "language", "framework", "platform", "protocol"]),
+    // Its own home on the web.
+    href: z.string().url(),
+    order: z.number().default(100),
   }),
 });
 
@@ -25,7 +51,8 @@ const projects = defineCollection({
       name: z.string(),
       tagline: z.string(),
       status: z.enum(["Shipping", "Pre-release", "In progress", "Concept", "Running"]),
-      stack: z.array(z.string()).default([]),
+      // Slugs from src/content/tech/.
+      stack: z.array(reference("tech")).default([]),
       links: z.array(z.object({ label: z.string(), href: z.string().url() })).default([]),
       // open: the source is public. closed: a private repo, written about in the open but never linked or quoted.
       source: z.enum(["open", "closed"]).default("open"),
@@ -34,6 +61,8 @@ const projects = defineCollection({
       // A picture of the thing itself: a screenshot, a diagram, a photo. Kept beside the file.
       cover: image().optional(),
       coverAlt: z.string().optional(),
+      // Which layer it sits in: a file name in src/content/layers/, without .md. Left out, it is one of the projects.
+      layer: reference("layers").optional(),
       featured: z.boolean().default(false),
       order: z.number().default(100),
       // Drafts build locally but stay off the live site until Owen says they can be public.
@@ -59,6 +88,8 @@ const journal = defineCollection({
       status: z.enum(["building", "shipped", "paused", "done"]),
       // hand: Owen wrote it. routine: the daily routine drafted it from the day's work and Owen merged it.
       by: z.enum(["hand", "routine"]).default("hand"),
+      // Slugs from src/content/tech/ the day's work used.
+      stack: z.array(reference("tech")).default([]),
       cover: image().optional(),
       coverAlt: z.string().optional(),
       links: z.array(z.object({ label: z.string(), href: z.string().url() })).default([]),
@@ -100,7 +131,7 @@ const home = defineCollection({
   schema: z.object({
     title: z.string(),
     order: z.number(),
-    shows: z.enum(["hero", "text", "points", "steps", "journal", "now", "values", "writing", "projects", "keys"]).default("text"),
+    shows: z.enum(["hero", "text", "points", "steps", "journal", "now", "values", "writing", "projects", "tech", "keys"]).default("text"),
     // For points, steps and keys: the rows themselves. `gate` marks the step a person must approve.
     items: z.array(z.object({ title: z.string(), text: z.string().default(""), gate: z.boolean().default(false) })).default([]),
     // Buttons under the section. A path like /journal/ or an anchor like #build.
@@ -111,4 +142,4 @@ const home = defineCollection({
   }),
 });
 
-export const collections = { writing, projects, journal, now, values, home };
+export const collections = { layers, tech, writing, projects, journal, now, values, home };

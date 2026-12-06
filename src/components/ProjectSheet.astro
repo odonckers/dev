@@ -2,16 +2,18 @@
 import type { CollectionEntry } from "astro:content";
 import { Image } from "astro:assets";
 import { url } from "../site";
-interface Props { project: CollectionEntry<"projects">; brief?: boolean }
-const { project, brief = false } = Astro.props;
+import TechLinks from "./TechLinks.astro";
+interface Props { project: CollectionEntry<"projects">; brief?: boolean; level?: 3 | 4 }
+const { project, brief = false, level = 3 } = Astro.props;
+const H = `h${level}` as const;
 const d = project.data;
 ---
 <article class:list={["sheet", d.cover && "has-cover"]} aria-labelledby={`p-${project.id}`}>
   {d.cover && <Image src={d.cover} alt="" widths={[480, 800]} sizes="(max-width: 40rem) 100vw, 33vw" class="thumb" />}
-  <h3 id={`p-${project.id}`}><a href={url(`/projects/${project.id}/`)}>{d.name}</a></h3>
+  <H id={`p-${project.id}`}><a href={url(`/projects/${project.id}/`)}>{d.name}</a></H>
   <p class="status"><span class="visually-hidden">Status: </span>{d.status.toLowerCase()}{d.source === "closed" && ", closed source"}</p>
   <p class="about">{d.tagline}</p>
-  {!brief && d.stack.length > 0 && <p class="stack">{d.stack.join(", ")}</p>}
+  {!brief && <TechLinks stack={d.stack} class="stack" />}
   {d.links.length > 0 && (
     <p class="links">
       {d.links.map((l) => <a href={l.href}>{l.label.toLowerCase()}<span class="visually-hidden"> for {d.name}</span></a>)}
