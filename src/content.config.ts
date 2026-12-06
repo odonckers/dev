@@ -39,6 +39,9 @@ const tech = defineCollection({
     kind: z.enum(["service", "tool", "language", "framework", "platform", "protocol"]),
     // Its own home on the web.
     href: z.string().url(),
+    // Its brand's mark: a Simple Icons slug, copied into src/logos/ by scripts/logos.mjs. The company's mark is fine
+    // when the product has none of its own.
+    logo: z.string().regex(/^[a-z0-9]+$/, "a Simple Icons slug, such as postgresql").optional(),
     order: z.number().default(100),
   }),
 });

@@ -1,7 +1,8 @@
 ---
-// One of the site's icons, inline so it takes the text colour. ICONS.md holds the rules.
-import { icon } from "../icons";
-interface Props { name: string }
-const { name } = Astro.props;
+// One of the site's icons, or a brand's mark with `logo`, inline so it takes the text colour.
+import { icon, logo } from "../icons";
+type Props = { name: string; logo?: never } | { logo: string; name?: never };
+const props = Astro.props;
+const svg = props.logo ? logo(props.logo) : icon(props.name!);
 ---
-<span class="icon" aria-hidden="true" set:html={icon(name)} />
+<span class:list={["icon", props.logo && "logo"]} aria-hidden="true" set:html={svg} />

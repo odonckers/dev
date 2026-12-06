@@ -2,6 +2,7 @@
 import { render } from "astro:content";
 import { techByKind } from "../lib";
 import { url } from "../site";
+import Icon from "./Icon.astro";
 // Services, tools and languages, grouped by kind. Brief shows names only; full adds how Owen uses each.
 interface Props { brief?: boolean }
 const { brief = false } = Astro.props;
@@ -17,12 +18,12 @@ const groups = await Promise.all(
     <section class="tech-kind" aria-labelledby={`k-${kind}`}>
       <h3 id={`k-${kind}`}>{label}</h3>
       {brief ? (
-        <p class="names">{items.map((t, i) => <>{i > 0 && <span aria-hidden="true"> · </span>}<a href={url(`/stack/${t.tech.id}/`)}>{t.tech.data.name}</a></>)}</p>
+        <p class="names">{items.map((t, i) => <>{i > 0 && <span aria-hidden="true"> · </span>}<a class="named" href={url(`/stack/${t.tech.id}/`)}>{t.tech.data.logo && <Icon logo={t.tech.data.logo} />}{t.tech.data.name}</a></>)}</p>
       ) : (
         <ul>
           {items.map((t) => (
             <li>
-              <h4><a href={url(`/stack/${t.tech.id}/`)}>{t.tech.data.name}</a></h4>
+              <h4><a class="named" href={url(`/stack/${t.tech.id}/`)}>{t.tech.data.logo && <Icon logo={t.tech.data.logo} />}{t.tech.data.name}</a></h4>
               <div class="how"><t.Content /></div>
               {t.projects.length > 0 && <p class="used">in {t.projects.map((p, i) => <>{i > 0 && ", "}<a href={url(`/projects/${p.id}/`)}>{p.data.name}</a></>)}</p>}
             </li>

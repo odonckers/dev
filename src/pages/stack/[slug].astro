@@ -2,6 +2,7 @@
 import { render } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import JournalCard from "../../components/JournalCard.astro";
+import Icon from "../../components/Icon.astro";
 import PostList from "../../components/PostList.astro";
 import { techs, KINDS } from "../../lib";
 import { url } from "../../site";
@@ -18,7 +19,7 @@ const kind = KINDS[d.kind].toLowerCase().replace(/s$/, "");
   <article class="reading" aria-labelledby="t">
     <header>
       <p class="back"><a href={url("/stack/")}>stack/</a></p>
-      <h1 id="t">{d.name}</h1>
+      <h1 id="t" class="named">{d.logo && <Icon logo={d.logo} />}{d.name}</h1>
       <ul class="chips" aria-label="Kind"><li>{kind}</li></ul>
     </header>
     <div class="prose"><Content /></div>

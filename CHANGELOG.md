@@ -11,7 +11,8 @@ Generated from Conventional Commits.
 
 ### Features
 
-- **nav:** the header links to each area of the site (journal, now, writing, projects, stack) carry a small square-cornered icon in the favicon's style; résumé and github stay text because they leave the site; the `draw-icons` skill and `ICONS.md` keep new icons in step
+- **nav:** every header link carries a small square-cornered icon in the favicon's style, and github its own mark; the `draw-icons` skill and `ICONS.md` keep new icons in step
+- **stack:** each service, tool and language shows its brand's mark before its name, on `/stack/`, the home page and its own page; marks come from Simple Icons via `node scripts/logos.mjs` and a tech file names one with `logo:`
 - **projects:** projects stack in layers: OwenOS and infrastructure as the foundation, this site on them, and projects beside spikes on top; each layer is a Markdown file in `src/content/layers/` and a project names its `layer`
 - **stack:** a `/stack/` section and home page section for the services, tools and languages I work with, one Markdown file each in `src/content/tech/`, with a page per item listing what uses it; a project's `stack` now lists slugs that link there, and write-ups and stories can list them too; `:e stack` and `:e <slug>` open them
 - **profile:** the GitHub profile groups projects by layer and lists the stack

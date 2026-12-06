@@ -18,14 +18,17 @@ Owen asked for sharp icons that match the monospace type and the Vim feel, on th
 
 ## Where they show
 
-The main nav in the header, beside the label: journal `notebook`, now `clock`, writing `page`, projects `tiles`, stack `layers`. Links that leave the site (résumé, github) stay text.
+The main nav in the header, beside the label: journal `notebook`, now `clock`, writing `page`, projects `tiles`, stack `layers`, résumé `resume`. GitHub uses its own mark.
+
+## Brand marks
+
+Stack items and the GitHub link show the brand's official mark from Simple Icons (CC0), copied into `src/logos/` by `scripts/logos.mjs`, in `currentColor`. They sit before the name at 0.95em (15px in the nav, since a mark fills its box more than these icons do). They are never redrawn in this style. When a product has no mark of its own, the maker's is used: GPUI shows Zed's, UniFFI shows Mozilla's.
 
 ## Decisions
 
 - The viewBox is twice the display size, against the skill's default, so the set keeps the favicon's 32 grid and stroke of 3. At 1× the half-unit edges soften; at 2× they are exact.
 - Icons on project cards, the writing list, journal cards and page heads were tried in PR 14 and dropped: Owen didn't like the look.
 - No fillable body: the nav never fills an icon.
-- Brand marks (GitHub and the `/stack/` tools) are never redrawn here.
 
 ## Neighbors
 

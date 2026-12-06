@@ -166,10 +166,13 @@ One file per thing I work with in `src/content/tech/`. The file name is the slug
 name: Terraform     # required. As its makers write it
 kind: tool          # required. service | tool | language | framework | platform | protocol
 href: https://developer.hashicorp.com/terraform   # required. Its own site
+logo: terraform     # its brand's mark, as a Simple Icons slug (simpleicons.org). The maker's mark is fine when the product has none
 ---
 
 One or two sentences on how I use it, naming the projects. No version numbers, accounts or secrets.
 ```
+
+After adding a `logo`, run `node scripts/logos.mjs` and commit `src/logos/`. It copies the official mark from Simple Icons (CC0); never redraw a brand's mark.
 
 ## Now: reading, studying, curious about
 
