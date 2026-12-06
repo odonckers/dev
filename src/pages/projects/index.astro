@@ -1,15 +1,13 @@
 ---
 import Base from "../../layouts/Base.astro";
-import ProjectSheet from "../../components/ProjectSheet.astro";
-import { projects } from "../../lib";
-const items = await projects();
+import Stack from "../../components/Stack.astro";
 ---
-<Base title="Projects" file="projects/" field description="Apps, a design system and agent tools Owen Donckers builds on his own time.">
+<Base title="Projects" file="projects/" field description="What Owen Donckers builds, in three layers: the systems his agents run on, the site that shows the work, and the projects on top.">
   <section class="pagehead wrap" slot="field" aria-labelledby="t">
     <h1 id="t">What’s on my bench</h1>
-    <p>Agent tools, apps I ship, and a design system written toward the web platform.</p>
+    <p>Three layers. The ground runs my agents and my infrastructure, the site shows the work, and the projects and spikes on top are what I build.</p>
   </section>
   <section class="section" aria-label="Projects" data-file="projects/">
-    <div class="wrap"><div class="bench">{items.map((p) => <ProjectSheet project={p} />)}</div></div>
+    <div class="wrap"><Stack /></div>
   </section>
 </Base>

@@ -1,9 +1,9 @@
 ---
-import { render } from "astro:content";
+import { getEntry, render } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import { Image } from "astro:assets";
 import JournalCard from "../../components/JournalCard.astro";
-import { projects, threads } from "../../lib";
+import { projects, threads, layerOf } from "../../lib";
 import { url } from "../../site";
 
 export async function getStaticPaths() {
@@ -12,6 +12,7 @@ export async function getStaticPaths() {
 const { project } = Astro.props;
 const d = project.data;
 const { Content } = await render(project);
+const layer = await getEntry("layers", layerOf(project));
 const updates = (await threads()).find((t) => t.project.id === project.id)?.updates ?? [];
 ---
 <Base title={d.name} description={d.tagline} file={`projects/${project.id}.md`}>
@@ -21,6 +22,7 @@ const updates = (await threads()).find((t) => t.project.id === project.id)?.upda
       <h1 id="t">{d.name}</h1>
       <p class="summary">{d.tagline}</p>
       <ul class="chips" aria-label="Status and stack">
+        {layer && <li>layer {layer.data.level}: {layer.data.title.toLowerCase()}</li>}
         <li>{d.status.toLowerCase()}</li>
         {d.source === "closed" && <li>closed source</li>}
         {d.stack.map((s) => <li>{s}</li>)}

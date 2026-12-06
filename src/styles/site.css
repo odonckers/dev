@@ -320,14 +320,37 @@ main[data-file="README.md"] > .section { display: flex; flex-direction: column; 
   transition: transform var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
 }
 .sheet:hover { transform: translateY(-2px); border-color: var(--color-ink); }
-.sheet h3 a { color: inherit; text-decoration: none; }
-.sheet h3 a::after { content: ""; position: absolute; inset: 0; }
+.sheet :is(h3, h4) a { color: inherit; text-decoration: none; }
+.sheet :is(h3, h4) a::after { content: ""; position: absolute; inset: 0; }
 .sheet .status, .sheet .stack { font-family: var(--font-display); font-size: var(--text-sm); color: var(--color-ink-2); }
 .sheet .about { color: var(--color-ink-2); }
 .sheet .links { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: var(--space-md); margin-block-start: auto; font-family: var(--font-display); font-size: var(--text-sm); }
 .sheet .links a { display: inline-block; padding-block: var(--space-xs); }
 @media (max-width: 60rem) { .sheet { grid-column: span 3; } }
 @media (max-width: 40rem) { .sheet { grid-column: span 6; } }
+
+/* The stack: projects in layers, the ground first. Layers on one level sit side by side. */
+.section > .wrap > .stack-of { margin-block-start: var(--space-2xl); }
+.stack-of { list-style: none; display: grid; gap: var(--space-2xl); }
+.level { display: grid; gap: var(--space-2xl); padding-block-start: var(--space-lg); border-block-start: 1px solid var(--color-rule); }
+.level:has(> .layer + .layer) { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.layer { display: grid; align-content: start; gap: var(--space-lg); }
+.layer header { display: grid; gap: var(--space-xs); max-inline-size: 62ch; }
+.layer .n { font-family: var(--font-display); font-size: var(--text-sm); color: var(--color-ink-2); }
+.layer .about { color: var(--color-ink-2); }
+.level:has(> .layer + .layer) .sheet { grid-column: span 3; }
+.level:has(> .layer + .layer) .layer + .layer .sheet { grid-column: span 6; }
+/* A layer of one: the sheet runs the full width, its picture beside the words. */
+.layer .bench > .sheet:only-child { grid-column: span 6; }
+.layer .bench > .sheet.has-cover:only-child { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--space-xl); align-content: start; }
+.layer .bench > .sheet.has-cover:only-child .thumb { grid-row: 1 / span 6; inline-size: calc(100% + var(--space-lg)); margin: calc(-1 * var(--space-lg)) 0 calc(-1 * var(--space-lg)) calc(-1 * var(--space-lg)); block-size: calc(100% + 2 * var(--space-lg)); border-block-end: 0; border-inline-end: 1px solid var(--color-rule); border-radius: var(--radius) 0 0 var(--radius); }
+.layer .bench > .sheet.has-cover:only-child > :not(.thumb) { grid-column: 2; }
+@media (max-width: 48rem) { .layer .bench > .sheet.has-cover:only-child { display: flex; } .layer .bench > .sheet.has-cover:only-child .thumb { inline-size: calc(100% + 2 * var(--space-lg)); block-size: auto; margin: calc(-1 * var(--space-lg)) calc(-1 * var(--space-lg)) var(--space-xs); border-inline-end: 0; border-block-end: 1px solid var(--color-rule); border-radius: var(--radius) var(--radius) 0 0; } }
+.ground { border-block-start: 2px solid var(--color-ink); }
+.ground .sheet { grid-column: span 3; background: var(--color-paper-2); border-color: var(--color-ink); }
+.ground .layer .n { color: var(--color-ink); }
+@media (max-width: 60rem) { .level:has(> .layer + .layer) { grid-template-columns: minmax(0, 1fr); } .level:has(> .layer + .layer) .layer + .layer .sheet { grid-column: span 3; } }
+@media (max-width: 40rem) { .stack-of .sheet, .level:has(> .layer + .layer) .layer + .layer .sheet { grid-column: span 6; } }
 
 /* Values: numbered like lines in a file, rule on the left, reason on the right. */
 .values { list-style: none; counter-reset: value; }

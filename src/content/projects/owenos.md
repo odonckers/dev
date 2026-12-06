@@ -3,6 +3,7 @@ name: OwenOS
 tagline: The operating system I run my own agents on. One shared context every agent reads and writes, so any of them can pick up where another left off.
 status: Running
 stack: [Notion, Claude Code, Scheduled agents]
+layer: foundation
 order: 3
 source: closed
 ---

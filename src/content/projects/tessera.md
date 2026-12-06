@@ -3,6 +3,7 @@ name: Tessera
 tagline: A concept for an operating system built around shared information instead of separate apps, where AI composes the interface for each question.
 status: Concept
 stack: [WebAssembly, Browser prototype]
+layer: spikes
 order: 7
 source: closed
 repos: [odonckers/tessera]

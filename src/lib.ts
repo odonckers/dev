@@ -12,6 +12,20 @@ export async function projects(): Promise<CollectionEntry<"projects">[]> {
   return (await getCollection("projects", visible)).sort((a, b) => a.data.order - b.data.order);
 }
 
+/** The layer a project sits in. Left out, it is one of the projects. */
+export const layerOf = (p: CollectionEntry<"projects">) => p.data.layer?.id ?? "projects";
+
+/** Projects grouped by layer, level by level from the ground up. Layers that share a level come together. */
+export async function stack() {
+  const all = await projects();
+  const layers = (await getCollection("layers")).sort((a, b) => a.data.level - b.data.level || a.data.order - b.data.order);
+  const groups = layers
+    .map((layer) => ({ layer, projects: all.filter((p) => layerOf(p) === layer.id) }))
+    .filter((g) => g.projects.length > 0);
+  const levels = [...new Set(groups.map((g) => g.layer.data.level))];
+  return levels.map((level) => ({ level, groups: groups.filter((g) => g.layer.data.level === level) }));
+}
+
 export async function values(): Promise<CollectionEntry<"values">[]> {
   return (await getCollection("values", visible)).sort((a, b) => a.data.order - b.data.order);
 }

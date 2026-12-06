@@ -17,6 +17,17 @@ const writing = defineCollection({
   }),
 });
 
+// The layers Owen's work stacks in, one file each in src/content/layers/. Level 0 is the ground; layers that
+// share a level sit side by side. The body is the words under the layer's heading.
+const layers = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/layers" }),
+  schema: z.object({
+    title: z.string(),
+    level: z.number().int().min(0),
+    order: z.number().default(100),
+  }),
+});
+
 // Things Owen builds. One Markdown file per project in src/content/projects/.
 const projects = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/projects" }),
@@ -34,6 +45,8 @@ const projects = defineCollection({
       // A picture of the thing itself: a screenshot, a diagram, a photo. Kept beside the file.
       cover: image().optional(),
       coverAlt: z.string().optional(),
+      // Which layer it sits in: a file name in src/content/layers/, without .md. Left out, it is one of the projects.
+      layer: reference("layers").optional(),
       featured: z.boolean().default(false),
       order: z.number().default(100),
       // Drafts build locally but stay off the live site until Owen says they can be public.
@@ -111,4 +124,4 @@ const home = defineCollection({
   }),
 });
 
-export const collections = { writing, projects, journal, now, values, home };
+export const collections = { layers, writing, projects, journal, now, values, home };

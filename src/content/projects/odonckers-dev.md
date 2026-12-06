@@ -8,6 +8,7 @@ links:
     href: https://odonckers.dev
   - label: Source
     href: https://github.com/odonckers/dev
+layer: site
 order: 8
 repos: [odonckers/dev]
 cover: ./odonckers-dev.png
