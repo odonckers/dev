@@ -1,5 +1,6 @@
 ---
 import Icon from "../components/Icon.astro";
+import Backdrop from "../components/Backdrop.astro";
 import "@fontsource/commit-mono/400.css";
 import "@fontsource/commit-mono/700.css";
 import "@fontsource-variable/inter/opsz.css";
@@ -7,8 +8,6 @@ import "../styles/site.css";
 import { site, url } from "../site";
 import { getCollection } from "astro:content";
 import { posts, projects } from "../lib";
-import skyScript from "../sky.js?raw";
-import zones from "../zones.txt?raw";
 
 interface Props {
   title?: string;
@@ -59,16 +58,19 @@ const targets = Object.fromEntries([
     <meta name="theme-color" content="#f2f2f0" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#161616" media="(prefers-color-scheme: dark)" />
     <script is:inline>document.documentElement.classList.add("js");</script>
-    <script is:inline set:html={skyScript.replace("__ZONES__", zones.trim())} />
     <link rel="icon" href={url("/favicon.svg")} type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title="Writing" href={url("/rss.xml")} />
     <link rel="alternate" type="application/rss+xml" title="Journal" href={url("/journal.xml")} />
   </head>
   <body>
     <a class="skip" href="#main">Skip to main content</a>
+    <Backdrop />
     <!-- The site's areas on a rail down the left, centred top to bottom. On a phone it opens from the corner. -->
     <nav class="rail" id="rail" aria-label="Main">
-      <a class="rail-name" href={url("/")} aria-current={path === url("/") ? "page" : undefined}>owen donckers</a>
+      <a class="rail-name" href={url("/")} aria-current={path === url("/") ? "page" : undefined}>
+        <img src={url("/owen.jpg")} alt="" width="96" height="96" decoding="async" />
+        <span>owen donckers</span>
+      </a>
       <ul class="rail-links">
         {nav.map((n) => (
           <li><a href={n.href} aria-current={path.startsWith(n.href) ? "page" : undefined}><Icon name={n.icon} /><span>{n.label}</span></a></li>
@@ -116,7 +118,7 @@ const targets = Object.fromEntries([
         <label for="cmd">:</label>
         <input id="cmd" name="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" list="cmd-list" />
         <datalist id="cmd-list">
-          {["help", "now", "journal", "writing", "projects", "stack", "home", "time", "q", ...Object.keys(targets).map((t) => `e ${t}`)].map((c) => <option value={c} />)}
+          {["help", "now", "journal", "writing", "projects", "stack", "home", "q", ...Object.keys(targets).map((t) => `e ${t}`)].map((c) => <option value={c} />)}
         </datalist>
       </form>
       <p class="complete">Try <code>help</code>, <code>e journal</code>, <code>e redline</code> or <code>q</code>. Tab completes.</p>
@@ -126,11 +128,9 @@ const targets = Object.fromEntries([
     <script>
       import { startVim } from "../vim";
       import { renderDiagrams } from "../mermaid";
-      import { startAscii } from "../ascii";
       import { inlineFigures } from "../figures";
       startVim();
       inlineFigures();
-      startAscii();
       renderDiagrams();
     </script>
   </body>

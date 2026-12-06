@@ -16,8 +16,6 @@ items:
     text: what I’m building and reading right now
   - title: ":e redline"
     text: open a project or post by name, Tab completes
-  - title: ":time 21"
-    text: see the sky at another hour, ":time" goes back
   - title: "?"
     text: this table
   - title: ":q"
