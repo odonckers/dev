@@ -1,6 +1,7 @@
 ---
 name: OwenOS
 tagline: The operating system I run my own agents on. One shared context every agent reads and writes, so any of them can pick up where another left off.
+icon: chip
 status: Running
 stack: [notion, claude-code]
 layer: foundation

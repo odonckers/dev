@@ -1,6 +1,7 @@
 ---
 name: odonckers.dev
 tagline: This site. A portfolio you drive like Neovim, whose colour follows the sun where you are, and whose every word is a Markdown file an agent can write.
+icon: terminal
 status: Running
 stack: [astro, typescript, css, markdown, github-actions]
 links:

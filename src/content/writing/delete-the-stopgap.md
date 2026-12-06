@@ -1,6 +1,7 @@
 ---
 title: The best stopgap is one you can delete
 summary: A legacy product had to go before its real replacement was ready. The most useful thing we built was as little as possible.
+icon: bin
 published: 2026-12-04
 topics: [Product judgment, Building less]
 lesson: Building less was the most useful thing we could do. The skill was weighing what users gained against everything it would cost to build, keep and remove.

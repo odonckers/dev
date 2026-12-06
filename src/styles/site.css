@@ -286,6 +286,14 @@ main[data-file="README.md"] > .section { display: flex; flex-direction: column; 
   .run .gate { padding-inline-start: var(--space-md); }
 }
 
+/* ---------- icons ---------- */
+/* Drawn on a 32px grid (ICONS.md). Shown at 32, or 64 at the top of a page. */
+.icon { display: block; flex: none; color: var(--color-ink); }
+.icon svg { display: block; inline-size: 32px; block-size: 32px; }
+.icon.large svg { inline-size: 64px; block-size: 64px; }
+.reading header .mark { margin-block: var(--space-lg) var(--space-sm); }
+.project-log .card .icon { display: none; } /* the page head already shows it */
+
 /* Writing: a file list, titles large. */
 .posts { list-style: none; }
 .posts li { border-block-end: 1px solid var(--color-rule); }
@@ -300,6 +308,7 @@ main[data-file="README.md"] > .section { display: flex; flex-direction: column; 
 .posts h3 { justify-self: start; transition: background-color var(--dur-short) var(--ease-out); }
 .posts a:hover h3, .posts a:focus-visible h3 { background: var(--color-select); color: var(--color-field-ink); }
 .posts p { color: var(--color-ink-2); }
+.posts .head { display: flex; align-items: flex-start; gap: var(--space-md); }
 .posts .lesson { grid-column: 2; font-family: var(--font-display); font-size: var(--text-sm); color: var(--color-ink); }
 @media (max-width: 48rem) {
   .posts a { grid-template-columns: minmax(0, 1fr); }

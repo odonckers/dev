@@ -1,6 +1,7 @@
 ---
 title: What I mean by a software factory
 summary: Long-running AI automation that does a company's repeatable work every day, the way a production line does, with a person at every step that matters.
+icon: factory
 published: 2026-12-04
 topics: [AI automation, Software factories]
 lesson: The models are the easy part. The hard part is a process people trust enough to hand over, run every day, and check.

@@ -1,6 +1,7 @@
 ---
 import { render } from "astro:content";
 import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
 import Pager from "../../components/Pager.astro";
 import { posts } from "../../lib";
 import { url } from "../../site";
@@ -19,6 +20,7 @@ const date = post.data.published.toLocaleDateString("en-US", { year: "numeric", 
   <article class="reading" aria-labelledby="t">
     <header>
       <p class="back"><a href={url("/writing/")}>writing/</a></p>
+      <Icon name={post.data.icon} large class="mark" />
       <h1 id="t">{post.data.title}</h1>
       <p class="summary">{post.data.summary}</p>
       <p class="meta"><time datetime={post.data.published.toISOString().slice(0, 10)}>{date}</time>, {post.data.topics.join(", ").toLowerCase()}</p>

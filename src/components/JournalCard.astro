@@ -1,18 +1,22 @@
 ---
 // One write-up as a card: picture if it has one, then the day, the project and the hook.
 import { Image } from "astro:assets";
+import { getEntry } from "astro:content";
+import Icon from "./Icon.astro";
 import type { WriteUp } from "../lib";
 import { day, iso, minutes } from "../lib";
 import { url } from "../site";
 interface Props { entry: WriteUp; projectName?: string; eager?: boolean }
 const { entry, projectName, eager = false } = Astro.props;
 const d = entry.data;
+const mark = d.icon ?? (await getEntry(d.project))?.data.icon;
 ---
 <article class:list={["card", d.cover && "has-cover"]} aria-labelledby={`j-${entry.id}`}>
   {d.cover && (
     <Image src={d.cover} alt="" widths={[480, 800]} sizes="(max-width: 48rem) 100vw, 40vw" loading={eager ? "eager" : "lazy"} class="cover" />
   )}
   <div class="card-body">
+    {mark && <Icon name={mark} />}
     <p class="meta">
       <time datetime={iso(d.date)}>{day(d.date)}</time>
       {projectName && <span class="proj">{projectName}</span>}

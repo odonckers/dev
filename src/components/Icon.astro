@@ -1,0 +1,7 @@
+---
+// One of the site's icons, inline so it takes the text colour. Drawn at 32px; `large` shows it at 64.
+import { icon } from "../icons";
+interface Props { name: string; large?: boolean; class?: string }
+const { name, large = false, class: cls } = Astro.props;
+---
+<span class:list={["icon", large && "large", cls]} aria-hidden="true" set:html={icon(name)} />
