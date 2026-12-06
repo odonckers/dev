@@ -240,7 +240,7 @@ kbd + kbd { margin-inline-start: 0.2em; }
 .rail .elsewhere .icon svg { inline-size: 15px; block-size: 15px; }
 /* The column centres in the room between the rail's trailing edge and the page's right edge, with no right-hand margin to mirror the rail. */
 @media (min-width: 60rem) {
-  :root { --rail-room: calc(var(--rail-w) + 2 * var(--space-lg)); }
+  :root { --rail-room: calc(var(--rail-w) + var(--space-lg)); } /* up to the rail's trailing edge, so the gaps either side match */
   .wrap, main .reading { --col: min(100% - var(--rail-room) - 2 * var(--gutter), var(--max, var(--wrap))); inline-size: var(--col); margin-inline: calc(var(--rail-room) + (100% - var(--rail-room) - var(--col)) / 2) 0; }
   main .reading { --max: 42rem; }
   main .reading.writeup { --max: 46rem; }
