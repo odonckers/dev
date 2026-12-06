@@ -47,7 +47,7 @@ Every request then waits its turn at a pacer, one per tracker. It works like a t
 
 The rebuild deleted far more than it added: about 50,000 lines out, about 8,000 in. It has 53 tests, and I ran it against a real Redmine 6.1 in a local container. CI also tests it against Redmine 7. A review pass at the end hardened the cache, refresh and release paths, and folded a few duplicated pieces into one place each.
 
-It ships three ways: an npm package, native binaries for macOS and Linux, and a Homebrew formula. It also has a website, at [redline.odonckers.dev](https://redline.odonckers.dev/).
+It is set up to ship three ways: an npm package, native binaries for macOS and Linux, and a Homebrew formula. It also has a website, at [redline.odonckers.dev](https://redline.odonckers.dev/).
 
 ## What's next
 
