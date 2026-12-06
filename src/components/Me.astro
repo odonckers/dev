@@ -1,7 +1,9 @@
 ---
-// Owen's photo at the top of the page, shown on a phone only. On a wide screen it sits in the rail instead.
+// On a phone, the way home sits at the top of the page instead of in the menu: Owen's photo and name, one link.
+// On a wide screen the same link sits at the top of the rail.
 import { url } from "../site";
 interface Props { class?: string }
 const { class: cls } = Astro.props;
+const path = Astro.url.pathname;
 ---
-<p class:list={["me", cls]} aria-hidden="true"><img src={url("/owen.jpg")} alt="" width="128" height="128" decoding="async" /></p>
+<p class:list={["me", cls]}><a href={url("/")} aria-current={path === url("/") ? "page" : undefined}><img src={url("/owen.jpg")} alt="" width="128" height="128" decoding="async" /><span>owen donckers</span></a></p>
