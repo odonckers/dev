@@ -6,6 +6,16 @@ Generated from Conventional Commits.
 
 ### Features
 
+- **sky:** the field follows the sun where the reader is: sunrise and sunset come from their time zone (no location prompt), with a colour stop at every 0.1 of the day and of the night, blended in between: lilac at sunrise, yellow by day, coral at sunset, plum, navy through the night and purple before dawn; preview any hour with `?at=21:30` or `:time 21`; `node scripts/zones.mjs` refreshes the zone map
+- **header:** a steady sun by day or crescent moon by night sits in the ASCII field, and the pulse ripples out from it; the pointer no longer moves the ripple
+
+- **journal:** daily write-ups replace the one-line log: one folder per project per day, with Markdown, Mermaid diagrams and pictures, on the home page, `/journal/`, each project page and `/journal.xml`; `/log/` redirects there
+- **routine:** a `daily-journal` skill that drafts each day's write-ups from the repos listed on each project and opens a pull request
+- **header:** a living ASCII background on the yellow field, faded in from the right, where journal titles surface and the pointer stirs it
+- **projects:** `source: closed` for private projects, `repos:` to tie a project to its GitHub repos, and cover pictures
+- **home:** every home page section is a Markdown file in `src/content/home/`: heading, intro, items, buttons and order, with `shows` picking what fills it
+- **new:** `npm run new` starts a write-up or a now item; it replaces `npm run entry` and the `entry` workflow
+
 - **log:** a Markdown log of project updates, shown as `wip/` on the home page, on `/log/`, on each project page and as `/log.xml`
 - **now:** reading, studying and curious-about entries on the home page and `/now/`
 - **values:** a `values.md` section of design principles, each linked to the story it came from
@@ -13,6 +23,10 @@ Generated from Conventional Commits.
 - **entry:** `npm run entry` and an `entry` workflow that file one entry as a pull request, from the Actions tab or another repo
 
 - **projects:** add Remembrancer and OwenOS; first real log and now entries
+
+### Documentation
+
+- **journal:** add odonckers.dev as a project, with write-ups for 2026-12-04 (the Neovim keys and command line) and 2026-12-05 (the sky, the ASCII sun and moon, the journal)
 
 ### Chores
 

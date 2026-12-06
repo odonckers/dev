@@ -66,6 +66,11 @@ export function startVim() {
       const keys = document.getElementById("keys");
       return keys ? keys.scrollIntoView({ behavior: smooth }) : go(`${targets.home}#keys`);
     }
+    if (head === "time") {
+      if (arg && !/^\d{1,2}(:\d{2})?$/.test(arg)) return say(`E474: Try :time 21 or :time 6:30`);
+      document.dispatchEvent(new CustomEvent("sky", { detail: arg || null }));
+      return say(arg ? `The sky at ${arg}. :time on its own goes back to your clock.` : "Back to your clock.");
+    }
     if (head === "$") return scrollTo({ top: document.documentElement.scrollHeight, behavior: smooth });
     if (/^\d+$/.test(head)) return scrollTo({ top: 0, behavior: smooth });
     if ((head === "e" || head === "edit") && arg) {
@@ -92,7 +97,7 @@ export function startVim() {
         const hits = Object.keys(targets).filter((k) => k.startsWith(arg));
         if (hits.length) input.value = `${head} ${hits[0]}`;
       } else {
-        const hit = ["help", "now", "log", "writing", "projects", "home", "quit"].find((c) => c.startsWith(head));
+        const hit = ["help", "now", "journal", "writing", "projects", "home", "time", "quit"].find((c) => c.startsWith(head));
         if (hit) input.value = hit;
       }
     }

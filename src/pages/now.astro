@@ -22,11 +22,11 @@ const updated = await lastUpdated();
       <h2 id="wip-t">Building</h2>
       {open.length > 0
         ? <ThreadList threads={open} />
-        : <p class="intro">Nothing logged in the last {ARCHIVE_AFTER_DAYS} days.</p>}
+        : <p class="intro">Nothing written up in the last {ARCHIVE_AFTER_DAYS} days.</p>}
       {closed.length > 0 && (
         <p class="aside">Older or finished: {closed.map((t, i) => <>{i > 0 && ", "}<a href={url(`/projects/${t.project.id}/`)}>{t.project.data.name}</a></>)}.</p>
       )}
-      <p><a class="btn ghost" href={url("/log/")}>Read the full log</a></p>
+      <p><a class="btn ghost" href={url("/journal/")}>Read the journal</a></p>
     </div>
   </section>
 

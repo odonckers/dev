@@ -1,0 +1,26 @@
+---
+import Base from "../../layouts/Base.astro";
+import JournalCard from "../../components/JournalCard.astro";
+import { journal, projects, month } from "../../lib";
+import { url } from "../../site";
+
+const entries = await journal();
+const names = new Map((await projects()).map((p) => [p.id, p.data.name]));
+const months = [...Map.groupBy(entries, (e) => month(e.data.date))];
+const slug = (m: string) => m.toLowerCase().replace(" ", "-");
+---
+<Base title="Journal" file="journal/" field description="What Owen Donckers worked on each day, why, and what was involved. Written in the open.">
+  <section class="pagehead wrap" slot="field" aria-labelledby="t">
+    <h1 id="t">Journal</h1>
+    <p>What I worked on, why, and what it took. One write-up per project on any day something changed, small spikes included. Also as <a href={url("/journal.xml")}>RSS</a>.</p>
+  </section>
+  {entries.length === 0 && <section class="section"><div class="wrap"><p class="intro">Nothing written up yet.</p></div></section>}
+  {months.map(([m, list]) => (
+    <section class="section log" aria-labelledby={`m-${slug(m)}`} data-file={`journal/${slug(m)}`}>
+      <div class="wrap">
+        <h2 id={`m-${slug(m)}`}>{m}</h2>
+        <div class="cards">{list.map((e, i) => <JournalCard entry={e} projectName={names.get(e.data.project.id)} eager={i < 2} />)}</div>
+      </div>
+    </section>
+  ))}
+</Base>

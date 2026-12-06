@@ -1,0 +1,20 @@
+---
+// Back and forward at the end of a page: two equal boxes, the way back on the left, the way on at the right.
+interface Link { href: string; label: string; title: string }
+interface Props { back?: Link; on?: Link; label: string }
+const { back, on, label } = Astro.props;
+---
+<nav class="pager" aria-label={label}>
+  {back && (
+    <a class="back-link" href={back.href} rel="prev">
+      <span class="dir"><span aria-hidden="true">← </span>{back.label}</span>
+      <span class="t">{back.title}</span>
+    </a>
+  )}
+  {on && (
+    <a class="on-link" href={on.href} rel="next">
+      <span class="dir">{on.label}<span aria-hidden="true"> →</span></span>
+      <span class="t">{on.title}</span>
+    </a>
+  )}
+</nav>

@@ -16,3 +16,7 @@ pull() { # repo, path in repo, skill name
 pull Nutlope/hallmark skills/hallmark hallmark
 pull Leonxlnx/taste-skill skills/taste-skill taste-skill
 pull nextlevelbuilder/ui-ux-pro-max-skill .claude/skills/ui-ux-pro-max ui-ux-pro-max
+pull pritamux/gridlines skills/gridlines gridlines
+pull cathrynlavery/diagram-design skills/diagram-design diagram-design
+# Our skin: the site's colours and faces. Keep it after every update.
+cp "$root/docs/diagram-style-guide.md" "$root/.claude/skills/diagram-design/references/style-guide.md"

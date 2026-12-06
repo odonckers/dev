@@ -4,6 +4,7 @@ tagline: The operating system I run my own agents on. One shared context every a
 status: Running
 stack: [Notion, Claude Code, Scheduled agents]
 order: 3
+source: closed
 ---
 
 I work with several AI agents a day. OwenOS gives them one place to read what they need and write back what they did.
