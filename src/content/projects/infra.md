@@ -1,5 +1,5 @@
 ---
-name: Infra
+name: Infrastructure
 tagline: All of my personal infrastructure as Terraform, so agents can change it through pull requests and I can audit every change.
 status: Running
 stack: [Terraform, Cloudflare, GitHub Actions]
