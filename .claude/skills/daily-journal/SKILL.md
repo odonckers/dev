@@ -29,6 +29,8 @@ For each repo, collect everything from that day, local time:
 
 Some projects have no repo you can read (`repos: []`), such as work tracked in Owen's own notes. For those, use the sources the scheduled task names. If it names none, skip them. The same rules apply: a closed-source project is written about openly, with no secrets.
 
+Leave out work from pull requests that were closed without merging, and commits that only ever lived on their branches. If that leaves nothing, skip the project.
+
 Skip a project when the day holds only noise: dependency bumps, formatting, bot commits, merge commits with nothing behind them. A small spike counts. A one-line fix that took real thought counts.
 
 If a write-up for that project and day already exists (`src/content/journal/DATE-PROJECT/`) and has `by: hand`, leave it alone. If it has `by: routine`, update it in place.
