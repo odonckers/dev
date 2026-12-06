@@ -199,7 +199,19 @@ kbd {
 }
 .top .name { font-weight: 700; font-size: 1.0625rem; color: inherit; text-decoration: none; }
 .top nav ul { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-lg); list-style: none; }
-.top nav a { display: inline-block; padding-block: var(--space-xs); color: inherit; text-decoration: none; font-size: var(--text-sm); }
+.top nav a { display: inline-flex; align-items: center; gap: 0.5ch; padding-block: var(--space-xs); color: inherit; text-decoration: none; font-size: var(--text-sm); }
+/* Nav icons: drawn on a 32-unit grid, shown at 16px (ICONS.md). Brand marks sit a little smaller, as they fill their box. */
+.top nav .icon svg { display: block; inline-size: 16px; block-size: 16px; }
+/* X and GitHub: marks only, after a short rule beside the name, so they read as ways to reach Owen rather than places on the site. */
+.top .who { display: flex; align-items: center; gap: var(--space-lg); }
+.top .elsewhere { display: flex; align-items: center; gap: var(--space-md); list-style: none; }
+.top .elsewhere::before { content: ""; inline-size: 1px; block-size: 1em; margin-inline-end: calc(var(--space-lg) - var(--space-md)); background: currentColor; opacity: 0.5; }
+.top .elsewhere a { display: block; padding: var(--space-xs) 2px; color: inherit; }
+.top .elsewhere .icon svg { display: block; inline-size: 15px; block-size: 15px; }
+/* A stack name with its brand's mark in front, sized to the text. */
+.named { display: inline-flex; align-items: center; gap: 0.45em; }
+.named .icon { display: block; flex: none; }
+.named .icon svg { display: block; inline-size: 0.95em; block-size: 0.95em; }
 .top nav a:hover, .top nav a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; }
 
 /* ---------- hero ---------- */
@@ -360,7 +372,7 @@ main[data-file="README.md"] > .section { display: flex; flex-direction: column; 
 .techs .tech-kind:first-child { border-block-start: 1px solid var(--color-rule); }
 .techs h3 { font-size: var(--text-sm); font-weight: 400; color: var(--color-ink-2); }
 .techs .names { font-family: var(--font-display); }
-.techs .names span { color: var(--color-ink-2); }
+.techs .names > span { color: var(--color-ink-2); }
 .techs ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: var(--space-lg) var(--space-xl); }
 .techs li { display: grid; align-content: start; gap: var(--space-xs); }
 .techs h4 { font-family: var(--font-display); font-size: 1rem; }

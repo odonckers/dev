@@ -1,4 +1,5 @@
 ---
+import Icon from "../components/Icon.astro";
 import "@fontsource/commit-mono/400.css";
 import "@fontsource/commit-mono/700.css";
 import "@fontsource-variable/atkinson-hyperlegible-next";
@@ -20,13 +21,16 @@ const { title, description = site.description, file, field = false } = Astro.pro
 const fullTitle = title ? `${title} | ${site.name}` : site.title;
 const path = Astro.url.pathname;
 const nav = [
-  { href: url("/journal/"), label: "journal" },
-  { href: url("/now/"), label: "now" },
-  { href: url("/writing/"), label: "writing" },
-  { href: url("/projects/"), label: "projects" },
-  { href: url("/stack/"), label: "stack" },
-  { href: site.resume, label: "résumé" },
-  { href: site.github, label: "github" },
+  { href: url("/journal/"), label: "journal", icon: "notebook" },
+  { href: url("/now/"), label: "now", icon: "clock" },
+  { href: url("/writing/"), label: "writing", icon: "page" },
+  { href: url("/projects/"), label: "projects", icon: "tiles" },
+  { href: url("/stack/"), label: "stack", icon: "layers" },
+];
+// Where to find Owen off the site: icons only, beside his name and apart from the areas above.
+const elsewhere = [
+  { href: site.x, label: "Owen on X", logo: "x" },
+  { href: site.github, label: "Owen on GitHub", logo: "github" },
 ];
 // Words that surface in the header's moving background: project names and the latest write-up titles.
 const asciiWords = [...(await projects()).map((p) => p.data.name), ...(await journal()).slice(0, 6).map((e) => e.data.title)].join(" · ");
@@ -65,11 +69,16 @@ const targets = Object.fromEntries([
     <div class:list={[field && "field", field && "alive"]}>
       {field && <pre class="ascii" aria-hidden="true" data-ascii data-words={asciiWords}></pre>}
       <header class="top wrap">
-        <a class="name" href={url("/")}>owen donckers</a>
+        <div class="who">
+          <a class="name" href={url("/")}>owen donckers</a>
+          <ul class="elsewhere" aria-label="Elsewhere">
+            {elsewhere.map((n) => <li><a href={n.href} aria-label={n.label} title={n.label}><Icon logo={n.logo} /></a></li>)}
+          </ul>
+        </div>
         <nav aria-label="Main">
           <ul>
             {nav.map((n) => (
-              <li><a href={n.href} aria-current={path.startsWith(n.href) ? "page" : undefined}>{n.label}</a></li>
+              <li><a href={n.href} aria-current={path.startsWith(n.href) ? "page" : undefined}><Icon name={n.icon} />{n.label}</a></li>
             ))}
           </ul>
         </nav>
@@ -87,7 +96,7 @@ const targets = Object.fromEntries([
         <nav aria-label="Elsewhere">
           <ul>
             <li><a href={site.github}>github.com/odonckers</a></li>
-            <li><a href={site.resume}>résumé</a></li>
+            <li><a href={site.x}>x.com/thedonckerino</a></li>
             <li><a href={url("/journal.xml")}>journal rss</a></li>
             <li><a href={url("/rss.xml")}>writing rss</a></li>
           </ul>

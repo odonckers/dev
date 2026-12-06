@@ -5,8 +5,7 @@ export const site = {
   description:
     "I build agentic automation and software that's a joy to use, so people spend less time at screens and more time with each other.",
   github: "https://github.com/odonckers",
-  // The resumes repo publishes compiled PDFs; point this at the built file once it is live.
-  resume: "https://github.com/odonckers/resumes",
+  x: "https://x.com/thedonckerino",
 };
 
 /** Prefix an internal path with the deploy base, so links work at "/" or under a subpath. */

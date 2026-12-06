@@ -1,0 +1,8 @@
+---
+// One of the site's icons, or a brand's mark with `logo`, inline so it takes the text colour.
+import { icon, logo } from "../icons";
+type Props = { name: string; logo?: never } | { logo: string; name?: never };
+const props = Astro.props;
+const svg = props.logo ? logo(props.logo) : icon(props.name!);
+---
+<span class:list={["icon", props.logo && "logo"]} aria-hidden="true" set:html={svg} />
