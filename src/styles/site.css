@@ -385,10 +385,13 @@ main[data-file="README.md"] > .section { display: flex; flex-direction: column; 
 .now .note { margin-block-start: var(--space-2xs); color: var(--color-ink-2); }
 
 /* journal/ and project pages: write-ups grouped by month. */
+/* A month or a project's journal: the heading sits close to its cards, farther from what came before. */
 .log { padding-block: var(--space-xl); }
 .log h2 { font-size: 1.625rem; }
-.project-log { margin-block-start: var(--space-3xl); }
+.section.log > .wrap > .cards { margin-block-start: var(--space-lg); }
+.project-log { margin-block-start: var(--space-2xl); }
 .project-log h2 { font-size: 1.625rem; }
+.project-log > h2 + * { margin-block-start: var(--space-lg); }
 
 /* Keys: the nod to Neovim, and a working table of what the page answers to. */
 .keys { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-2xl); align-items: start; }
@@ -413,8 +416,9 @@ main[data-file="README.md"] > .section { display: flex; flex-direction: column; 
 .reading h1 { font-size: clamp(2.25rem, 1.2rem + 3.6vw, 3.75rem); line-height: 1.04; letter-spacing: -0.03em; }
 .back { font-family: var(--font-display); font-size: var(--text-sm); }
 .back a { display: inline-block; padding-block: var(--space-xs); }
-.reading .summary { font-size: var(--text-lead); line-height: 1.45; color: var(--color-ink-2); }
-.reading .meta { font-family: var(--font-display); font-size: var(--text-sm); color: var(--color-ink-2); }
+/* Scoped to the page head, so a card's summary and meta inside the column keep their own size. */
+.reading > header .summary { font-size: var(--text-lead); line-height: 1.45; color: var(--color-ink-2); }
+.reading > header .meta { font-family: var(--font-display); font-size: var(--text-sm); color: var(--color-ink-2); }
 .prose { margin-block-start: var(--space-2xl); }
 .prose > * + * { margin-block-start: var(--space-md); }
 .prose h2 { margin-block-start: var(--space-2xl); font-size: 1.625rem; max-inline-size: none; }
@@ -511,6 +515,8 @@ main[data-file="README.md"] > .section { display: flex; flex-direction: column; 
 .prose :not(pre) > code { padding: 0.05em 0.3em; border-radius: var(--radius); background: var(--color-paper-2); }
 .prose blockquote { margin-inline: 0; padding: var(--space-md) var(--space-lg); border-radius: var(--radius); background: var(--color-select); color: var(--color-field-ink); font-size: var(--text-lead); line-height: 1.45; }
 .prose h3 { margin-block-start: var(--space-xl); font-size: 1.25rem; }
+/* Whatever a heading labels sits one step under it, a diagram or a picture included. */
+.prose :is(h2, h3) + * { margin-block-start: var(--space-md); }
 .prose ol { padding-inline-start: 1.5em; }
 .diagram { margin: var(--space-xl) 0; padding: var(--space-lg); overflow-x: auto; border: 1px solid var(--color-rule); border-radius: var(--radius); background: var(--color-paper-2); text-align: center; }
 .diagram svg { max-inline-size: 100%; block-size: auto; }
