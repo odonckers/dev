@@ -11,6 +11,8 @@ Generated from Conventional Commits.
 
 ### Features
 
+- **share:** links to the site get a preview card of their own in Messages, X and other chats: Owen's photo beside the page's title and summary on Newsprint Fog, with the file path on top and the rust cursor; `src/og/` draws one per page after each build from the page's own tags, so nothing else needs updating
+
 - **sky:** ⚠ the time-of-day sky and its ASCII field, `:time`, `?at=` and `scripts/zones.mjs` are gone
 - **design:** a redesign that pairs Apple's calm with a terminal: Inter on fog-grey tiles with one rust accent, mono file paths over each section, a centred headline, Owen's photo at the top of the rail (and of the phone menu), a column centred between the rail and the right edge, with no right-hand margin, grouped lists with chevrons, no top or bottom bar: the areas sit on a frosted rail centred down the left (behind a corner menu on phones), the scroll position and the `:` button sit in the bottom-left corner, and a Spotlight-style command line that ⌘K or Ctrl+K also opens; the look comes from an `extract-taste` canvas of Apple's developer design pages in `taste/apple-developer/`, and the colours are Owen's Rex terminal themes, Newsprint Fog by day and Charcoal Atelier by night
 - **nav:** each header link to an area of the site carries a small square-cornered icon in the favicon's style; X and GitHub sit beside the name, after a short rule, as their marks alone; the résumé link is gone for now; the `draw-icons` skill and `ICONS.md` keep new icons in step
