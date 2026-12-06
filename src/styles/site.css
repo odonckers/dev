@@ -1,5 +1,5 @@
-/* Hallmark · v2.0.0 · theme: custom · idea: "a calm, bright page with a terminal living inside it: Apple's restraint, a Neovim user's keys" · vibe: "airy, fog-grey tiles, one rust accent, mono where the machine shows through" · taste: taste/apple-developer (extract-taste canvas) · paper: Owen's Rex themes, Newsprint Fog #f2f2f0 by day and Charcoal Atelier #161616 by night · faces: Inter Variable with optical sizes (display, body), Commit Mono (terminal layer: eyebrows, keys, meta, statusline) · hero: a headline with a block cursor, set flush left beside the rail · posture: light/sans-led/one accent · signature: file-path eyebrows, a frosted rail down the left, the scroll position and : in the corner, a Spotlight-style command line · copy: Owen's own angle, no invented figures */
-/* Hallmark · posture note · no top or bottom bars: a rail centred down the left holds the areas, and the scroll position and : sit in the bottom-left corner. Everything hangs off the left: no right-hand margin to balance the rail (Owen, 2026-12-06) */
+/* Hallmark · v2.0.0 · theme: custom · idea: "a calm, bright page with a terminal living inside it: Apple's restraint, a Neovim user's keys" · vibe: "airy, fog-grey tiles, one rust accent, mono where the machine shows through" · taste: taste/apple-developer (extract-taste canvas) · paper: Owen's Rex themes, Newsprint Fog #f2f2f0 by day and Charcoal Atelier #161616 by night · faces: Inter Variable with optical sizes (display, body), Commit Mono (terminal layer: eyebrows, keys, meta, statusline) · hero: a centred headline with a block cursor, centred in the room beside the rail · posture: light/sans-led/one accent · signature: file-path eyebrows, a frosted rail down the left, the scroll position and : in the corner, a Spotlight-style command line · copy: Owen's own angle, no invented figures */
+/* Hallmark · posture note · no top or bottom bars: a rail centred down the left holds the areas, and the scroll position and : sit in the bottom-left corner. the column centres between the rail and the right edge, with no right-hand margin to balance the rail (Owen, 2026-12-06) */
 /* Hallmark · critique · P4 the argument is fewer hours at screens · O4 the page still drives like the editor · C4 one sans, one mono, one rust · M4 one entrance, one cursor that stops after five blinks · I4 the keys work, ⌘K and : open the command line · S4 Owen's photo tops the rail */
 /* Hallmark · dismissed 58 · the home page indexes five posts and six projects by title, each a link to its own page */
 /* Hallmark · waive 64 · --font-outlier is Commit Mono · eyebrows, keys, meta and the statusline are the terminal layer the redesign keeps on purpose */
@@ -238,12 +238,12 @@ kbd + kbd { margin-inline-start: 0.2em; }
 .rail .elsewhere { display: flex; gap: var(--space-2xs); margin-block-start: var(--space-2xs); padding-block-start: var(--space-xs); padding-inline: var(--space-2xs); border-block-start: 1px solid var(--color-hair); }
 .rail .elsewhere a { justify-content: center; min-inline-size: 2.25rem; padding: 0; }
 .rail .elsewhere .icon svg { inline-size: 15px; block-size: 15px; }
-/* Content starts where the rail ends and runs to the page's right edge: no right-hand margin to mirror the rail. */
+/* The column centres in the room between the rail's trailing edge and the page's right edge, with no right-hand margin to mirror the rail. */
 @media (min-width: 60rem) {
   :root { --rail-room: calc(var(--rail-w) + 2 * var(--space-lg)); }
-  .wrap { inline-size: auto; margin-inline: var(--rail-room) var(--gutter); }
-  main .reading { inline-size: min(100% - var(--rail-room) - var(--gutter), 42rem); margin-inline: var(--rail-room) 0; }
-  main .reading.writeup { inline-size: min(100% - var(--rail-room) - var(--gutter), 46rem); }
+  .wrap, main .reading { --col: min(100% - var(--rail-room) - 2 * var(--gutter), var(--max, var(--wrap))); inline-size: var(--col); margin-inline: calc(var(--rail-room) + (100% - var(--rail-room) - var(--col)) / 2) 0; }
+  main .reading { --max: 42rem; }
+  main .reading.writeup { --max: 46rem; }
 }
 /* On a phone and a small tablet the rail waits behind the corner's menu button. */
 @media (max-width: 59.99rem) {
@@ -260,10 +260,10 @@ kbd + kbd { margin-inline-start: 0.2em; }
 .named .icon { display: block; flex: none; }
 .named .icon svg { display: block; inline-size: 0.95em; block-size: 0.95em; }
 
-/* ---------- hero: flush left, beside the rail ---------- */
-.hero { display: flex; flex-direction: column; justify-content: center; min-block-size: 100svh; padding-block: var(--space-3xl); }
+/* ---------- hero: centred in the room beside the rail ---------- */
+.hero { display: flex; flex-direction: column; justify-content: center; min-block-size: 100svh; padding-block: var(--space-3xl); text-align: center; }
 .hero .eyebrow { margin-block-end: var(--space-md); }
-.hero h1 { font-size: var(--text-display); line-height: 1.02; letter-spacing: -0.035em; font-weight: 650; max-inline-size: 16ch; }
+.hero h1 { margin-inline: auto; font-size: var(--text-display); line-height: 1.02; letter-spacing: -0.035em; font-weight: 650; max-inline-size: 16ch; }
 .cursor {
   display: inline-block;
   inline-size: 0.5em;
@@ -275,9 +275,9 @@ kbd + kbd { margin-inline-start: 0.2em; }
   animation: blink 1.1s steps(1) 0.9s 5;
 }
 @keyframes blink { 50% { opacity: 0; } }
-.hero .lead { margin: var(--space-lg) 0 0; max-inline-size: 36ch; font-size: var(--text-lead); line-height: 1.38; color: var(--color-ink-2); }
+.hero .lead { margin: var(--space-lg) auto 0; max-inline-size: 36ch; font-size: var(--text-lead); line-height: 1.38; color: var(--color-ink-2); }
 .hero .lead > * + * { margin-block-start: var(--space-md); }
-.hero .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-xl); margin-block-start: var(--space-xl); }
+.hero .actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-sm) var(--space-xl); margin-block-start: var(--space-xl); }
 .hint { margin-block-start: var(--space-lg); font: 400 var(--text-xs) / 1.6 var(--font-mono); color: var(--color-ink-3); }
 @media (hover: none) { .hint { display: none; } }
 
@@ -289,10 +289,10 @@ kbd + kbd { margin-inline-start: 0.2em; }
 @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
 
 /* ---------- page heads ---------- */
-.pagetop { padding-block: var(--space-3xl) 0; }
+.pagetop { padding-block: var(--space-3xl) 0; text-align: center; }
 .pagehead { padding-block: var(--space-md) var(--space-2xl); }
 .pagehead h1 { font-size: clamp(2.75rem, 1.4rem + 4.4vw, 4.5rem); line-height: 1.04; letter-spacing: -0.035em; }
-.pagehead p { margin: var(--space-lg) 0 0; max-inline-size: 44ch; font-size: var(--text-lead); line-height: 1.38; color: var(--color-ink-2); }
+.pagehead p { margin: var(--space-lg) auto 0; max-inline-size: 44ch; font-size: var(--text-lead); line-height: 1.38; color: var(--color-ink-2); }
 .pagehead .btn, .pagehead .chips { margin-block-start: var(--space-lg); }
 .chips { display: flex; flex-wrap: wrap; gap: var(--space-xs); list-style: none; font-size: var(--text-sm); }
 .chips li { padding: var(--space-2xs) var(--space-sm); border-radius: var(--radius-pill); background: var(--color-tile); }
@@ -302,13 +302,14 @@ kbd + kbd { margin-inline-start: 0.2em; }
 main > .section:nth-of-type(odd) { --tile: var(--color-tile-band); background: var(--color-paper-2); }
 /* One section per screen on the home page, so j and k move a screen at a time. */
 main[data-file="README.md"] > .section { display: flex; flex-direction: column; justify-content: center; min-block-size: 100svh; }
+main[data-file="README.md"] > .section > .wrap > :is(.eyebrow, h2, .say, .actions) { text-align: center; margin-inline: auto; }
 main[data-file="README.md"] > .section > .wrap > h2 { max-inline-size: 20ch; }
 .section > .wrap > .eyebrow + h2 { margin-block-start: var(--space-sm); }
 .section > .wrap > * + * { margin-block-start: var(--space-lg); }
 .section > .wrap > :is(.bets, .run, .posts, .bench, .keys, .values, .threads, .now, .stack-of, .techs, .cards) { margin-block-start: var(--space-2xl); }
-.section > .wrap > .actions { display: flex; flex-wrap: wrap; gap: var(--space-sm) var(--space-xl); margin-block-start: var(--space-xl); }
+.section > .wrap > .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-sm) var(--space-xl); margin-block-start: var(--space-xl); }
 .intro { max-inline-size: 52ch; font-size: var(--text-lead); line-height: 1.38; color: var(--color-ink-2); }
-.say > * { max-inline-size: 48ch; }
+.say > * { max-inline-size: 48ch; margin-inline: auto; }
 .say > * + * { margin-block-start: var(--space-md); }
 .say > :first-child { font-size: var(--text-lead); line-height: 1.38; color: var(--color-ink-2); }
 .aside { font-family: var(--font-mono); font-size: var(--text-sm); color: var(--color-ink-3); }
@@ -474,11 +475,11 @@ main[data-file="README.md"] > .section > .wrap > h2 { max-inline-size: 20ch; }
 @media (max-width: 48rem) { .keys { grid-template-columns: minmax(0, 1fr); } }
 
 /* The close: the last command, then the small print. */
-.quit { padding-block: var(--space-3xl) var(--space-xl); background: var(--color-paper-2); }
+.quit { padding-block: var(--space-3xl) var(--space-xl); background: var(--color-paper-2); text-align: center; }
 .quit .cmd { font: 700 clamp(3.5rem, 2rem + 6vw, 7rem) / 1 var(--font-mono); letter-spacing: -0.04em; }
 .quit .cmd::after { content: ""; display: inline-block; inline-size: 0.5em; block-size: 0.8em; margin-inline-start: 0.06em; vertical-align: -0.04em; border-radius: 3px; background: var(--color-action); }
-.quit .wrap > p:not(.cmd, .colophon) { margin: var(--space-lg) 0 0; max-inline-size: 32ch; font-size: var(--text-lead); line-height: 1.38; color: var(--color-ink-2); }
-.quit nav ul { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-xl); list-style: none; margin-block-start: var(--space-xl); font-size: var(--text-sm); }
+.quit .wrap > p:not(.cmd, .colophon) { margin: var(--space-lg) auto 0; max-inline-size: 32ch; font-size: var(--text-lead); line-height: 1.38; color: var(--color-ink-2); }
+.quit nav ul { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-xs) var(--space-xl); list-style: none; margin-block-start: var(--space-xl); font-size: var(--text-sm); }
 .quit nav a { display: inline-block; padding-block: var(--space-xs); }
 .quit .colophon { margin-block-start: var(--space-2xl); padding-block-start: var(--space-md); border-block-start: 1px solid var(--color-hair); font-size: var(--text-xs); color: var(--color-ink-3); }
 .quit .colophon a { color: inherit; text-decoration: underline; }
@@ -641,3 +642,4 @@ main[data-file="README.md"] > .section > .wrap > h2 { max-inline-size: 20ch; }
   white-space: nowrap;
 }
 
+.pagetop .chips { justify-content: center; }
