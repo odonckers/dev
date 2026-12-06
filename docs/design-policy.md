@@ -20,13 +20,6 @@ Set 2026-12-05 by Claude, at Owen's request, in the alignment pass on PR 7.
 - Back and forward sit in a two-column pager: back in the left half, forward always in the right half, aligned to the trailing line. Below 40rem they stack and both start on the text line.
 - Tiles (cards, sheets, grouped lists, the pager) use `--radius-lg` (18px), small boxes (code, fields) `--radius` (10px), and buttons and the corner capsule are fully round (`--radius-pill`). Changed 2026-12-06 in the Apple-meets-terminal redesign, at Owen's request; was `--radius` everywhere and no pills.
 
-## The photo
-
-Set 2026-12-06 by Claude, at Owen's request, with the gridlines skill.
-
-- On a wide screen the photo is a square on the rail's box lines: the same left and right edges as the rail (10.5rem wide), the rail's 18px corners, and `--space-sm` between it and the rail, the rail's own inner top padding.
-- On a phone the photo mirrors the corner's menu button: 2.75rem square, `--space-sm` from the top edge as the button is from the bottom, with the small-box radius.
-
 ## Vertical rhythm
 
 Set 2026-12-06 by Claude, at Owen's request, in the spacing audit.
