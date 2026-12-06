@@ -1,5 +1,6 @@
 ---
 import { render } from "astro:content";
+import Me from "../components/Me.astro";
 import Base from "../layouts/Base.astro";
 import PostList from "../components/PostList.astro";
 import Layers from "../components/Layers.astro";
@@ -38,6 +39,7 @@ const href = (h: string) => (h.startsWith("/") ? url(h) : h);
 <Base file="README.md">
   {hero && (
     <section class="hero wrap enter" aria-labelledby="hero-title">
+      <Me />
       <p class="eyebrow" style="--i:0" aria-hidden="true">~/README.md</p>
       <h1 id="hero-title" style="--i:1">
         {hero.data.title.split("\n").map((line, i, all) => <>{line}{i < all.length - 1 && <br />}</>)}<span class="cursor" aria-hidden="true"></span>

@@ -1,5 +1,6 @@
 ---
 import Icon from "../components/Icon.astro";
+import Me from "../components/Me.astro";
 import "@fontsource/commit-mono/400.css";
 import "@fontsource/commit-mono/700.css";
 import "@fontsource-variable/inter/opsz.css";
@@ -78,8 +79,9 @@ const targets = Object.fromEntries([
         {elsewhere.map((n) => <li><a href={n.href} aria-label={n.label} title={n.label}><Icon logo={n.logo} /></a></li>)}
       </ul>
     </nav>
-    {field && <div class="pagetop"><p class="eyebrow wrap" aria-hidden="true">~/{file}</p><slot name="field" /></div>}
+    {field && <div class="pagetop"><Me class="wrap" /><p class="eyebrow wrap" aria-hidden="true">~/{file}</p><slot name="field" /></div>}
     <main id="main" tabindex="-1" data-file={file}>
+      {!field && file !== "README.md" && <Me class="reading" />}
       <slot />
     </main>
     <footer class="quit" data-file=":q">

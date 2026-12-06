@@ -58,7 +58,7 @@ Load Inter with its optical-size axis (`@fontsource-variable/inter/opsz.css`). T
 - **The rail.** A glass panel, 10.5rem wide, fixed 1.5rem from the left edge and centred top to bottom. From top to bottom it holds the owner's photo, shown whole and square, the name in mono with an accent underscore, the site's pages with 16px icons, and the off-site links as marks after a hairline.
 - **The column.** Content centres in the room between the rail's trailing edge and the window's right edge. There is no right-hand margin to mirror the rail. The gap on either side of the column comes out equal.
 - **The corner.** A glass capsule in the bottom-left corner shows how far down the page the reader is and holds a round `:` button that opens the command line.
-- **Phones.** Below 60rem the rail hides behind a menu button in the corner and opens above it as a sheet. The column takes the full width.
+- **Phones.** Below 60rem the rail hides behind a menu button in the corner and opens above it as a sheet. The photo leaves the rail and sits in the page flow above the first heading, 4rem square: centred over centred heads, on the column's edge over an article. The column takes the full width.
 - **The home page.** Each section fills one screen, so `j` and `k` move one screen at a time. Bands alternate between `paper` and `paper-2`.
 
 ## Components

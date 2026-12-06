@@ -230,6 +230,15 @@ kbd + kbd { margin-inline-start: 0.2em; }
 .rail a.rail-name { flex-direction: column; align-items: stretch; gap: var(--space-sm); padding-block: var(--space-xs); margin-block-end: var(--space-2xs); font: 600 var(--text-sm) / 1 var(--font-mono); letter-spacing: -0.01em; }
 .rail-name img { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 1; border-radius: var(--radius); box-shadow: 0 0 0 1px var(--color-hair); }
 .rail-name span::after { content: "_"; color: var(--color-accent); }
+/* On a phone the photo leaves the rail for the top of the page (src/components/Me.astro), in the flow, like the first line of the page. */
+.me { display: none; }
+@media (max-width: 59.99rem) {
+  .rail-name img { display: none; }
+  .me { display: block; margin-block-end: var(--space-lg); }
+  .me img { display: block; inline-size: 4rem; block-size: 4rem; border-radius: var(--radius); box-shadow: 0 0 0 1px var(--color-hair); }
+  .hero .me img, .pagetop .me img { margin-inline: auto; }
+  main > .me.reading { padding-block: var(--space-xl) 0; margin-block-end: calc(var(--space-lg) - var(--space-2xl)); }
+}
 .rail ul { display: grid; gap: 2px; list-style: none; }
 .rail-links a { font-size: var(--text-sm); letter-spacing: -0.006em; }
 /* Nav icons: drawn on a 32-unit grid, shown at 16px (ICONS.md). */

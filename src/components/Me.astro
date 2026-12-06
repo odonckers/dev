@@ -1,0 +1,7 @@
+---
+// Owen's photo at the top of the page, shown on a phone only. On a wide screen it sits in the rail instead.
+import { url } from "../site";
+interface Props { class?: string }
+const { class: cls } = Astro.props;
+---
+<p class:list={["me", cls]} aria-hidden="true"><img src={url("/owen.jpg")} alt="" width="128" height="128" decoding="async" /></p>
