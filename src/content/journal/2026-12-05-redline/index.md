@@ -13,7 +13,7 @@ links:
   - label: "PR 94: the terminal app"
     href: "https://github.com/odonckers/redline/pull/94"
   - label: "Website"
-    href: "https://odonckers.github.io/redline/"
+    href: "https://redline.odonckers.dev/"
 ---
 
 Issue trackers live in browser tabs that are slow to open, slow to search and built for the mouse. If your day already happens in a terminal, every trip to the tracker breaks your flow. And the quick scripts people write around trackers tend to hammer the API until the server slows down for everyone.
@@ -47,8 +47,8 @@ Every request then waits its turn at a pacer, one per tracker. It works like a t
 
 The rebuild deleted far more than it added: about 50,000 lines out, about 8,000 in. It has 53 tests, and I ran it against a real Redmine 6.1 in a local container. CI also tests it against Redmine 7. A review pass at the end hardened the cache, refresh and release paths, and folded a few duplicated pieces into one place each.
 
-It ships three ways: an npm package, native binaries for macOS and Linux, and a Homebrew formula. It also has a website, and Redline now has its own subdomain in my infrastructure.
+It ships three ways: an npm package, native binaries for macOS and Linux, and a Homebrew formula. It also has a website, at [redline.odonckers.dev](https://redline.odonckers.dev/).
 
 ## What's next
 
-Tag the first release of the terminal app, so the npm package, binaries and Homebrew formula go out.
+This is a first look, ahead of the release. The terminal app isn't tagged or published yet. I'll follow up shortly with that release, and the npm package, binaries and Homebrew formula go out with it.

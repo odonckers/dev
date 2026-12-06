@@ -5,7 +5,7 @@ status: Pre-release
 stack: [typescript]
 links:
   - label: Website
-    href: https://odonckers.github.io/redline/
+    href: https://redline.odonckers.dev/
   - label: Source
     href: https://github.com/odonckers/redline
 featured: true
