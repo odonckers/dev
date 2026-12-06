@@ -33,21 +33,29 @@ const sections = await Promise.all(
 );
 const hero = sections.find((s) => s.data.shows === "hero");
 const rest = sections.filter((s) => s !== hero);
+// Words that drift through the sky window: project names and the latest write-up titles.
+const asciiWords = [...allProjects.map((p) => p.data.name), ...(await journal()).slice(0, 6).map((e) => e.data.title)].join(" · ");
 const href = (h: string) => (h.startsWith("/") ? url(h) : h);
 ---
-<Base file="README.md" field>
+<Base file="README.md">
   {hero && (
-    <section class="hero wrap enter" slot="field" aria-labelledby="hero-title">
-      <h1 id="hero-title" style="--i:0">
+    <section class="hero wrap enter" aria-labelledby="hero-title">
+      <p class="eyebrow" style="--i:0" aria-hidden="true">~/README.md</p>
+      <h1 id="hero-title" style="--i:1">
         {hero.data.title.split("\n").map((line, i, all) => <>{line}{i < all.length - 1 && <br />}</>)}<span class="cursor" aria-hidden="true"></span>
       </h1>
-      {hero.hasBody && <div class="lead" style="--i:1"><hero.Content /></div>}
+      {hero.hasBody && <div class="lead" style="--i:2"><hero.Content /></div>}
       {hero.data.actions.length > 0 && (
-        <p class="actions" style="--i:2">
-          {hero.data.actions.map((a, i) => <a class:list={["btn", i > 0 && "ghost"]} href={href(a.href)}>{a.label}</a>)}
+        <p class="actions" style="--i:3">
+          {hero.data.actions.map((a, i) => <a class={i === 0 ? "btn" : "more"} href={href(a.href)}>{a.label}</a>)}
         </p>
       )}
-      <p class="hint" style="--i:3">Press <kbd>j</kbd> to move down and <kbd>:</kbd> for commands.</p>
+      <figure class="window field" style="--i:4">
+        <div class="skyhead" aria-hidden="true"><span>~/sky</span><span class="tty">live</span></div>
+        <div class="alive"><pre class="ascii" aria-hidden="true" data-ascii data-words={asciiWords} data-sun-x="0.5" data-sun-y="0.46"></pre></div>
+        <figcaption>The sky where you are, right now. Its colour follows your sunrise and sunset.</figcaption>
+      </figure>
+      <p class="hint" style="--i:5">Press <kbd>j</kbd> to move down, <kbd>:</kbd> or <kbd>⌘</kbd><kbd>K</kbd> for commands.</p>
     </section>
   )}
 
@@ -62,6 +70,7 @@ const href = (h: string) => (h.startsWith("/") ? url(h) : h);
     return (
       <section class="section" id={s.id} aria-labelledby={`${s.id}-title`} data-file={file ?? `${s.id}.md`}>
         <div class="wrap">
+          <p class="eyebrow" aria-hidden="true">~/{file ?? `${s.id}.md`}</p>
           <h2 id={`${s.id}-title`}>{title}</h2>
           {shows === "keys" ? (
             <div class="keys">
@@ -86,7 +95,7 @@ const href = (h: string) => (h.startsWith("/") ? url(h) : h);
           {shows === "projects" && <Layers brief />}
           {shows === "tech" && <TechList brief />}
           {actions.length > 0 && (
-            <p class="actions">{actions.map((a) => <a class="btn ghost" href={href(a.href)}>{a.label}</a>)}</p>
+            <p class="actions">{actions.map((a) => <a class="more" href={href(a.href)}>{a.label}</a>)}</p>
           )}
         </div>
       </section>

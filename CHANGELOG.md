@@ -11,6 +11,7 @@ Generated from Conventional Commits.
 
 ### Features
 
+- **design:** a redesign that pairs Apple's calm with a terminal: Inter on white with grey tiles and one blue, mono file paths over each section, the living ASCII sky in its own window under a centred headline, grouped lists with chevrons, a frosted nav, a statusline that floats as a capsule, and a Spotlight-style command line that ⌘K or Ctrl+K also opens; the look comes from an `extract-taste` canvas of Apple's developer design pages in `taste/apple-developer/`, and the colours are Flexoki light and dark, the theme in Owen's terminal
 - **nav:** each header link to an area of the site carries a small square-cornered icon in the favicon's style; X and GitHub sit beside the name, after a short rule, as their marks alone; the résumé link is gone for now; the `draw-icons` skill and `ICONS.md` keep new icons in step
 - **stack:** each service, tool and language shows its brand's mark before its name, on `/stack/`, the home page and its own page; marks come from Simple Icons via `node scripts/logos.mjs` and a tech file names one with `logo:`
 - **projects:** projects stack in layers: OwenOS and infrastructure as the foundation, this site on them, and projects beside spikes on top; each layer is a Markdown file in `src/content/layers/` and a project names its `layer`
