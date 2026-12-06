@@ -1,0 +1,83 @@
+#!/usr/bin/env node
+// Print Owen's GitHub profile README (github.com/odonckers) from the site's own Markdown.
+//
+//   npm run profile > ../odonckers/README.md
+//
+// The profile is a snippet of the site, so it says nothing the site doesn't: the hero, the values,
+// the projects and the latest journal write-ups. Drafts stay out. odonckers/odonckers runs this on a
+// schedule and commits the result, so edit the Markdown here, never the profile README.
+import { readdirSync, readFileSync, existsSync } from "node:fs";
+import { join } from "node:path";
+import { parse } from "yaml";
+
+const root = new URL("..", import.meta.url).pathname;
+const content = join(root, "src/content");
+const SITE = "https://odonckers.dev";
+const LATEST = 5;
+
+/** Front matter and body of one Markdown file. */
+function read(path) {
+  const [, fm, body] = readFileSync(path, "utf8").match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/) ?? [];
+  if (fm === undefined) throw new Error(`profile: no front matter in ${path}`);
+  return { data: parse(fm) ?? {}, body: body.trim() };
+}
+
+/** Every live file in a collection, with its id as the site builds it (folder/index.md → folder). */
+function collection(name) {
+  const dir = join(content, name);
+  return readdirSync(dir, { withFileTypes: true })
+    .flatMap((d) => {
+      if (d.isFile() && d.name.endsWith(".md")) return [{ id: d.name.slice(0, -3), ...read(join(dir, d.name)) }];
+      const index = join(dir, d.name, "index.md");
+      return d.isDirectory() && existsSync(index) ? [{ id: d.name, ...read(index) }] : [];
+    })
+    .filter((e) => !e.data.draft);
+}
+
+const byOrder = (a, b) => (a.data.order ?? 100) - (b.data.order ?? 100) || a.id.localeCompare(b.id);
+const date = (d) => (d instanceof Date ? d.toISOString() : String(d)).slice(0, 10);
+const oneLine = (s) => s.replace(/\s+/g, " ").trim();
+
+const home = Object.fromEntries(collection("home").map((s) => [s.id, s]));
+const projects = collection("projects").sort(byOrder);
+const live = new Map(projects.map((p) => [p.id, p]));
+const values = collection("values").sort(byOrder);
+const journal = collection("journal")
+  .filter((e) => live.has(e.data.project))
+  .sort((a, b) => date(b.data.date).localeCompare(date(a.data.date)) || a.id.localeCompare(b.id))
+  .slice(0, LATEST);
+
+const project = (p) => {
+  const source = p.data.source !== "closed" && p.data.links?.find((l) => l.label === "Source");
+  const more = source ? ` [Source](${source.href})` : "";
+  return `- **[${p.data.name}](${SITE}/projects/${p.id}/)** · ${p.data.status}. ${oneLine(p.data.tagline)}${more}`;
+};
+
+const out = [
+  "<!-- Built from odonckers/dev (src/content) by scripts/profile.mjs. Edit the site's Markdown, not this file. -->",
+  "",
+  "# Hi, I'm Owen",
+  "",
+  `**${oneLine(home.hero.data.title)}**`,
+  "",
+  oneLine(home.hero.body),
+  "",
+  `## ${home.wip.data.title}`,
+  "",
+  ...journal.map((e) => `- ${date(e.data.date)} · [${e.data.title}](${SITE}/journal/${e.id}/) (${live.get(e.data.project).data.name})`),
+  "",
+  `[Read the journal](${SITE}/journal/)`,
+  "",
+  `## ${home.projects.data.title}`,
+  "",
+  ...projects.map(project),
+  "",
+  `## ${home.values.data.title}`,
+  "",
+  ...values.map((v) => `- **${v.data.title}** ${oneLine(v.body)}`),
+  "",
+  `More, and my writing, at [odonckers.dev](${SITE}).`,
+  "",
+];
+
+process.stdout.write(out.join("\n"));

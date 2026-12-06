@@ -11,6 +11,7 @@ Generated from Conventional Commits.
 
 ### Features
 
+- **profile:** `npm run profile` prints the GitHub profile README from the site's Markdown (hero, latest five write-ups, projects, values, drafts left out); odonckers/odonckers rebuilds it on a schedule
 - **sky:** the field follows the sun where the reader is: sunrise and sunset come from their time zone (no location prompt), with a colour stop at every 0.1 of the day and of the night, blended in between: lilac at sunrise, yellow by day, coral at sunset, plum, navy through the night and purple before dawn; preview any hour with `?at=21:30` or `:time 21`; `node scripts/zones.mjs` refreshes the zone map
 - **header:** a steady sun by day or crescent moon by night sits in the ASCII field, and the pulse ripples out from it; the pointer no longer moves the ripple
 

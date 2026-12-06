@@ -29,6 +29,8 @@ npm run dev        # http://localhost:4321/, drafts included
 
 A file with `draft: true` shows in `npm run dev` and stays off the live site.
 
+My [GitHub profile](https://github.com/odonckers) is built from the same files: the hero, the latest five write-ups, the projects and the values. [`scripts/profile.mjs`](scripts/profile.mjs) prints it, and [odonckers/odonckers](https://github.com/odonckers/odonckers) runs that every few hours and commits the result. Change the profile here, never there.
+
 ## The end-of-day routine
 
 A scheduled Claude Code task runs every evening. It follows [`.claude/skills/daily-journal/SKILL.md`](.claude/skills/daily-journal/SKILL.md): it checks the repos listed in each project's `repos:` field, works out what changed and why from commits, pull requests and issues, writes one draft write-up per project in my voice, adds diagrams and screenshots, and opens a pull request. I read it, edit it and merge it. Write-ups it drafted carry `by: routine` and say so on the page.
@@ -43,6 +45,7 @@ npm run build     # writes dist/; DRAFTS=1 includes drafts
 npm run preview
 npm run new -- journal <project> "<title>" [--kind spike] [--status shipped] [--date 2026-12-05]
 npm run new -- now reading "<title>" [--by "Author"]
+npm run profile   # prints the GitHub profile README
 ```
 
 `SITE` and `BASE` set the deploy origin and path. They default to the root of `https://odonckers.dev/`. To serve from a subpath, set `BASE`, such as `BASE=/dev`.
