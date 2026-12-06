@@ -1,7 +1,7 @@
 // Facts about Owen used across the site. Change them here, once.
 export const site = {
   name: "Owen Donckers",
-  title: "Owen Donckers: agents for the busywork, software you enjoy",
+  title: "Owen Donckers",
   description:
     "I build agentic automation and software that's a joy to use, so people spend less time at screens and more time with each other.",
   github: "https://github.com/odonckers",
