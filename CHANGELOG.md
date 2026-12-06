@@ -4,6 +4,11 @@ Generated from Conventional Commits.
 
 ## Unreleased
 
+### Fixes
+
+- **layout:** headings sit close to what they label: a project's Journal heading no longer touches its card, month headings on `/journal/` sit 24px over their cards, and a diagram under a write-up heading starts at the same 16px as text; project pages start their Journal 64px after the body, not 96px
+- **layout:** a journal card on a project page keeps its own summary size instead of taking the page's lead size
+
 ### Features
 
 - **sky:** the field follows the sun where the reader is: sunrise and sunset come from their time zone (no location prompt), with a colour stop at every 0.1 of the day and of the night, blended in between: lilac at sunrise, yellow by day, coral at sunset, plum, navy through the night and purple before dawn; preview any hour with `?at=21:30` or `:time 21`; `node scripts/zones.mjs` refreshes the zone map

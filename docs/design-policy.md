@@ -20,6 +20,13 @@ Set 2026-12-05 by Claude, at Owen's request, in the alignment pass on PR 7.
 - Back and forward sit in a two-column pager: back in the left half, forward always in the right half, aligned to the trailing line. Below 40rem they stack and both start on the text line.
 - Every box in one container uses `--radius`. No pills.
 
+## Vertical rhythm
+
+Set 2026-12-06 by Claude, at Owen's request, in the spacing audit.
+
+- A heading sits closer to what it labels than to what came before it. Section and group headings (a month on `/journal/`, a project's Journal) take `--space-lg` under them and at least `--space-xl` over them. Prose headings take `--space-md` under, `--space-2xl` over, whatever follows: text, a diagram or a picture.
+- Styles for a page head (`.reading > header .summary`, `.meta`) stay scoped to the head, so cards inside the column keep their own sizes.
+
 ## Measured and accepted
 
 Ragged-right text and the second column of two-column grids (`.bets`, `.values`, `.posts`, `.keys`) show as leading or trailing misses in the probe. Both are intended: the second column has its own line at the grid's column start.
