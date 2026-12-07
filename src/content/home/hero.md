@@ -1,8 +1,6 @@
 ---
 # The first screen. Each line of the title is its own line on the page.
-title: |-
-  Hand the busywork to agents.
-  Go talk.
+title: Hi! I’m Owen
 order: 0
 shows: hero
 actions:
