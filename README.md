@@ -4,7 +4,7 @@ Owen Donckers' site: who I am, what I hold to, what I'm reading, and above all w
 
 I work in the open. Any day a project moves, it gets a write-up in the **journal**: what I did, why, and what it took, with diagrams and screenshots. Small spikes count. So do private projects: the source stays closed, the thinking doesn't.
 
-Built with [Astro](https://astro.build) and plain CSS in `src/styles/site.css`. The design system is Calmshell, written up in [`docs/calmshell.md`](docs/calmshell.md) so other projects can reuse it. The page answers to Neovim keys: `j` and `k` move between sections, `:` opens a command line, and `:e journal` jumps to the latest work.
+Built with [Astro](https://astro.build) and plain CSS in `src/styles/site.css`. The design system is [Calmshell](https://github.com/odonckers/calmshell), now its own repo so other projects can reuse it. The page answers to Neovim keys: `j` and `k` move between sections, `:` opens a command line, and `:e journal` jumps to the latest work.
 
 ## Write something
 
