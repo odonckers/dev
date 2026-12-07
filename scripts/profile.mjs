@@ -3,7 +3,7 @@
 //
 //   npm run profile > ../odonckers/README.md
 //
-// The profile is a snippet of the site, so it says nothing the site doesn't: the hero, the values,
+// The profile is a snippet of the site, so it says nothing the site doesn't: a hello and the intro, the values,
 // the projects and the latest journal write-ups. Drafts stay out. odonckers/odonckers runs this on a
 // schedule and commits the result, so edit the Markdown here, never the profile README.
 import { readdirSync, readFileSync, existsSync } from "node:fs";
@@ -63,8 +63,6 @@ const out = [
   "<!-- Built from odonckers/dev (src/content) by scripts/profile.mjs. Edit the site's Markdown, not this file. -->",
   "",
   "# Hi, I'm Owen",
-  "",
-  `**${oneLine(home.hero.data.title)}**`,
   "",
   oneLine(home.hero.body),
   "",
