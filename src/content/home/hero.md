@@ -1,6 +1,6 @@
 ---
 # The first screen. Each line of the title is its own line on the page.
-title: Hi! I’m Owen
+title: Hi, I’m Owen
 order: 0
 shows: hero
 actions:

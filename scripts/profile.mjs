@@ -62,7 +62,7 @@ const project = (p) => {
 const out = [
   "<!-- Built from odonckers/dev (src/content) by scripts/profile.mjs. Edit the site's Markdown, not this file. -->",
   "",
-  "# Hi! I'm Owen",
+  "# Hi, I'm Owen",
   "",
   oneLine(home.hero.body),
   "",
