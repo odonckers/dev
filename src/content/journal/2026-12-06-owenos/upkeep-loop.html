@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How OwenOS checks its own work each week</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #fdfcf8;
+      --color-ink:     #24221c;
+      --color-muted:   #5b584f;
+      --color-accent:  #7a5a00;
+      --font-sans:     'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+      --font-serif:    'Commit Mono', ui-monospace, monospace;
+      --font-mono:     'Commit Mono', ui-monospace, monospace;
+    }
+    body { font-family: var(--font-sans); background: var(--color-paper); color: var(--color-ink); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
+    .frame { max-width: 1200px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.5rem; }
+    h1 { font-family: var(--font-serif); font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; color: var(--color-ink); margin-bottom: 1.5rem; }
+    svg { width: 100%; min-width: 768px; display: block; }
+    @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Flowchart · owenos</p>
+    <h1>How OwenOS checks its own work each week</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 36 768 228" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="upkeep-loop-title upkeep-loop-desc">
+        <title id="upkeep-loop-title">How OwenOS checks its own work each week</title>
+        <desc id="upkeep-loop-desc">Routines run through the week and leave task rows and reports. Once a week the upkeep routine reads them and does three things: fixes rows it is certain about, files one question for Owen where it is not, and grades each routine&#x27;s runs. Grades feed new test versions of routine prompts, which Owen approves before they go live.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5b584f"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#7a5a00"/></marker>
+        </defs>
+        <rect y="36" width="768" height="228" fill="#fdfcf8"/>
+        <path d="M162 144 H196" fill="none" stroke="#5b584f" stroke-width="1" marker-end="url(#arrow)"/>
+        <path d="M338 144 H372" fill="none" stroke="#5b584f" stroke-width="1" marker-end="url(#arrow)"/>
+        <path d="M514 132 H553 V80 H590" fill="none" stroke="#5b584f" stroke-width="1" marker-end="url(#arrow)"/>
+        <path d="M514 144 H590" fill="none" stroke="#5b584f" stroke-width="1" marker-end="url(#arrow)"/>
+        <path d="M514 156 H553 V208 H590" fill="none" stroke="#5b584f" stroke-width="1" marker-end="url(#arrow)"/>
+        <path d="M669 232 V252 H92 V170" fill="none" stroke="#5b584f" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+        <text x="380" y="244" fill="#5b584f" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">better prompts, after my yes</text>
+        <text x="92" y="110" fill="#625e55" font-size="8" font-weight="500" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">ALL WEEK</text>
+        <rect x="22" y="120" width="140" height="48" rx="6" fill="#fdfcf8"/>
+        <rect x="22" y="120" width="140" height="48" rx="6" fill="#fdfcf8" stroke="#24221c" stroke-width="1"/>
+        <text x="92" y="142" fill="#24221c" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Routines run</text>
+        <text x="92" y="156" fill="#5b584f" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">triage, reviews, plans</text>
+        <text x="268" y="110" fill="#625e55" font-size="8" font-weight="500" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">RECORD</text>
+        <rect x="198" y="120" width="140" height="48" rx="6" fill="#fdfcf8"/>
+        <rect x="198" y="120" width="140" height="48" rx="6" fill="#fdfcf8" stroke="#24221c" stroke-width="1"/>
+        <text x="268" y="142" fill="#24221c" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Rows and reports</text>
+        <text x="268" y="156" fill="#5b584f" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">one row per job</text>
+        <text x="444" y="110" fill="#625e55" font-size="8" font-weight="500" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">SUNDAY</text>
+        <rect x="374" y="120" width="140" height="48" rx="6" fill="#fdfcf8"/>
+        <rect x="374" y="120" width="140" height="48" rx="6" fill="rgba(245,207,58,0.45)" stroke="#7a5a00" stroke-width="1.2"/>
+        <text x="444" y="142" fill="#24221c" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Weekly upkeep</text>
+        <text x="444" y="156" fill="#5b584f" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">reads, never guesses</text>
+        <rect x="592" y="56" width="154" height="48" rx="6" fill="#fdfcf8"/>
+        <rect x="592" y="56" width="154" height="48" rx="6" fill="#fdfcf8" stroke="#24221c" stroke-width="1"/>
+        <text x="669" y="78" fill="#24221c" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Fix</text>
+        <text x="669" y="92" fill="#5b584f" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">only when certain</text>
+        <rect x="592" y="120" width="154" height="48" rx="6" fill="#fdfcf8"/>
+        <rect x="592" y="120" width="154" height="48" rx="6" fill="#fdfcf8" stroke="#24221c" stroke-width="1"/>
+        <text x="669" y="142" fill="#24221c" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Ask</text>
+        <text x="669" y="156" fill="#5b584f" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">one question to me</text>
+        <rect x="592" y="184" width="154" height="48" rx="6" fill="#fdfcf8"/>
+        <rect x="592" y="184" width="154" height="48" rx="6" fill="#fdfcf8" stroke="#24221c" stroke-width="1"/>
+        <text x="669" y="206" fill="#24221c" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Grade</text>
+        <text x="669" y="220" fill="#5b584f" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">each routine&#x27;s runs</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>
