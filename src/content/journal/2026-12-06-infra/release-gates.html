@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What one line in Terraform gives a publishing repo</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f2f2f0;
+      --color-ink:     #333331;
+      --color-muted:   #4f4f4d;
+      --color-accent:  #b3402e;
+      --font-sans:     'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+      --font-serif:    'Commit Mono', ui-monospace, monospace;
+      --font-mono:     'Commit Mono', ui-monospace, monospace;
+    }
+    body { font-family: var(--font-sans); background: var(--color-paper); color: var(--color-ink); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
+    .frame { max-width: 1200px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.5rem; }
+    h1 { font-family: var(--font-serif); font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; color: var(--color-ink); margin-bottom: 1.5rem; }
+    svg { width: 100%; min-width: 768px; display: block; }
+    @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Architecture · infra</p>
+    <h1>What one line in Terraform gives a publishing repo</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 36 768 216" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="release-gates-title release-gates-desc">
+        <title id="release-gates-title">What one line in Terraform gives a publishing repo</title>
+        <desc id="release-gates-desc">Adding a repo to the publishers list makes Terraform create three things for it: a release environment that Owen must approve on every run, a deploy key that can push to the Homebrew tap and nothing else, and permission for its workflows to open release pull requests. The repo&#x27;s release job waits for Owen&#x27;s approval, then pushes the formula to the tap and publishes to npm through OIDC with no stored token.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f4f4d"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#b3402e"/></marker>
+        </defs>
+        <rect y="36" width="768" height="216" fill="#f2f2f0"/>
+        <path d="M97 128 V88 H212" fill="none" stroke="#4f4f4d" stroke-width="1" marker-end="url(#arrow)"/>
+        <path d="M172 152 H212" fill="none" stroke="#4f4f4d" stroke-width="1" marker-end="url(#arrow)"/>
+        <path d="M97 176 V216 H212" fill="none" stroke="#4f4f4d" stroke-width="1" marker-end="url(#arrow)"/>
+        <path d="M364 88 H481 V126" fill="none" stroke="#4f4f4d" stroke-width="1" marker-end="url(#arrow)"/>
+        <path d="M364 152 H404" fill="none" stroke="#4f4f4d" stroke-width="1" marker-end="url(#arrow)"/>
+        <path d="M364 216 H481 V178" fill="none" stroke="#4f4f4d" stroke-width="1" marker-end="url(#arrow)"/>
+        <path d="M556 140 H576 V120 H596" fill="none" stroke="#b3402e" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+        <path d="M556 164 H576 V184 H596" fill="none" stroke="#b3402e" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+        <rect x="22" y="128" width="150" height="48" rx="6" fill="#f2f2f0"/>
+        <rect x="22" y="128" width="150" height="48" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+        <text x="97" y="150" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">One line</text>
+        <text x="97" y="164" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">per publishing repo</text>
+        <text x="289" y="54" fill="#696967" font-size="8" font-weight="500" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">TERRAFORM MAKES</text>
+        <rect x="214" y="64" width="150" height="48" rx="6" fill="#f2f2f0"/>
+        <rect x="214" y="64" width="150" height="48" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+        <text x="289" y="86" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Release environment</text>
+        <text x="289" y="100" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">I approve every run</text>
+        <rect x="214" y="128" width="150" height="48" rx="6" fill="#f2f2f0"/>
+        <rect x="214" y="128" width="150" height="48" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+        <text x="289" y="150" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Tap deploy key</text>
+        <text x="289" y="164" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">pushes the tap only</text>
+        <rect x="214" y="192" width="150" height="48" rx="6" fill="#f2f2f0"/>
+        <rect x="214" y="192" width="150" height="48" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+        <text x="289" y="214" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">PR permission</text>
+        <text x="289" y="228" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">may open release PRs</text>
+        <text x="481" y="118" fill="#696967" font-size="8" font-weight="500" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">PUBLISHER</text>
+        <rect x="406" y="128" width="150" height="48" rx="6" fill="#f2f2f0"/>
+        <rect x="406" y="128" width="150" height="48" rx="6" fill="#ecdcd6" stroke="#b3402e" stroke-width="1.2"/>
+        <text x="481" y="150" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Release job</text>
+        <text x="481" y="164" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">waits for my yes</text>
+        <text x="673" y="86" fill="#696967" font-size="8" font-weight="500" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">OUT</text>
+        <rect x="598" y="96" width="150" height="48" rx="6" fill="#f2f2f0"/>
+        <rect x="598" y="96" width="150" height="48" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+        <text x="673" y="118" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Homebrew tap</text>
+        <text x="673" y="132" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">brew install</text>
+        <rect x="598" y="160" width="150" height="48" rx="6" fill="#f2f2f0"/>
+        <rect x="598" y="160" width="150" height="48" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+        <text x="673" y="182" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">npm</text>
+        <text x="673" y="196" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">OIDC, no token</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>
