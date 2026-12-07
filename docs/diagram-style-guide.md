@@ -2,7 +2,7 @@
 
 **The single source of truth for colors, typography, and tokens.** Every diagram draws from this — not from hex values inlined in other reference files. If you want to change the visual skin of Diagram Design, change this file.
 
-**Skinned for odonckers.dev (2026-12-05, at Owen's request).** Warm paper and ink from `src/styles/site.css`, the site's search-highlight yellow as the focal fill, and the site's two faces: Commit Mono and Atkinson Hyperlegible Next. The canonical copy of this file is `docs/diagram-style-guide.md` in the site repo; `scripts/update-skills.sh` copies it back over this one after an update. The first-run gate is satisfied: do not re-onboard.
+**Skinned for odonckers.dev in Calmshell (2026-12-07, at Owen's request; first skinned 2026-12-05).** Paper, inks and the rust accent from `src/styles/site.css`: Owen's Rex terminal themes, Newsprint Fog by day and Charcoal Atelier by night. The focal fill is the site's lit-tile wash, as on its approval gate. The faces stay Commit Mono and Atkinson Hyperlegible Next. Draw in the light values; on the page `src/figures.ts` swaps each one for its site token, so diagrams follow light and dark. The canonical copy of this file is `docs/diagram-style-guide.md` in the site repo; `scripts/update-skills.sh` copies it back over this one after an update. The first-run gate is satisfied: do not re-onboard.
 
 To generate your own from a website URL, see [`onboarding.md`](onboarding.md).
 
@@ -16,19 +16,19 @@ Every token is referred to by **semantic role**, not by its hex value. Type refe
 
 | Role | Purpose | Default (light) | Default (dark) |
 |---|---|---|---|
-| `paper` | Page background, default node fill | `#fdfcf8` | `#1b1a16` |
-| `paper-2` | Diagram container bg, secondary fill | `#f3f1ea` | `#24231e` |
-| `ink` | Primary text, primary stroke | `#24221c` | `#efede6` |
-| `ink-strong` | High-contrast text on warm accent fills | `#111111` | `#111111` |
-| `muted` | Secondary text, default arrow stroke | `#5b584f` | `#c4c1b8` |
-| `soft` | Sublabels, boundary labels | `#625e55` | `#a9a59b` |
-| `rule` | Hairline borders | `rgba(36,34,28,0.12)` | `rgba(239,237,230,0.12)` |
-| `rule-solid` | Stronger borders, baselines | `#d6d3ca` | `rgba(196,193,184,0.25)` |
-| `accent` | Focal / 1–2 max per diagram | `#7a5a00` | `#f5cf3a` |
-| `accent-tint` | Fill for accent-bordered boxes | `rgba(245,207,58,0.45)` | `rgba(245,207,58,0.14)` |
-| `link` | HTTP/API calls, external arrows | `#2f5c9e` | `#8fb3ea` |
+| `paper` | Page background, default node fill | `#f2f2f0` | `#161616` |
+| `paper-2` | Diagram container bg, secondary fill | `#e8e8e6` | `#262626` |
+| `ink` | Primary text, primary stroke | `#333331` | `#d6d2cc` |
+| `ink-strong` | High-contrast text on warm accent fills | `#222222` | `#efece7` |
+| `muted` | Secondary text, default arrow stroke | `#4f4f4d` | `#b5b1ab` |
+| `soft` | Sublabels, boundary labels | `#696967` | `#8f8c88` |
+| `rule` | Hairline borders | `rgba(51,51,49,0.12)` | `rgba(214,210,204,0.12)` |
+| `rule-solid` | Stronger borders, baselines | `#cdcdcb` | `#4b4a48` |
+| `accent` | Focal / 1–2 max per diagram | `#b3402e` | `#e66543` |
+| `accent-tint` | Fill for accent-bordered boxes (solid, no opacity) | `#ecdcd6` | `#2e211d` |
+| `link` | HTTP/API calls, external arrows | `#b3402e` | `#e66543` |
 
-> **Brand palette source:** odonckers.dev tokens. `accent` as a stroke or text is a dark mustard (`#7a5a00`) because the site yellow reads under 2:1 on paper; the yellow itself is the focal fill (`accent-tint`), the way the site uses it as a highlight behind ink.
+> **Brand palette source:** odonckers.dev's Calmshell tokens. One rust accent for strokes, arrows and focal labels; the focal box takes the solid lit-tile wash (`accent-tint`) with ink text on it, never an `rgba()` fill, because SVG export splits that into a fill and an opacity the site cannot retheme. `link` shares the accent: the site has one accent colour.
 
 ### Contrast contract
 
@@ -44,7 +44,7 @@ Every token must clear the threshold for each role it plays, against the backgro
 - **A token used in several roles must pass each one.** `accent` is a stroke in one place and a label in another, so it is held to 4.5:1, not the 3:1 its strokes alone would need. Don't assume a token is non-text because it usually is.
 - **Translucent colors are composited first.** An `rgba()` fill or stroke is blended over `paper` before its ratio is measured. A value that clears the bar at full strength can fail at 0.5 opacity.
 - **Surfaces other than `paper` cost contrast.** Inside an `accent-tint` box or on `paper-2` every ratio drops. Measure text placed there against that surface, not against `paper`.
-- **Current defaults:** light `accent` 4.71:1, `soft` 5.34:1, `link` 6.13:1, `muted` 6.11:1 on `#f5f5f5`; dark `accent` 5.21:1, `soft` 4.78:1, `link` 4.76:1 on `#2d3142`.
+- **Current defaults:** light `accent` 5.08:1, `soft` 4.91:1, `muted` 7.32:1 on `#f2f2f0`, `muted` 6.17:1 on `accent-tint`; dark `accent` 5.43:1, `soft` 5.41:1, `muted` 8.48:1 on `#161616`, `muted` 7.28:1 on `accent-tint`.
 
 ### Inversion rule (light → dark)
 

@@ -7,10 +7,10 @@
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --color-paper:   #fdfcf8;
-      --color-ink:     #24221c;
-      --color-muted:   #5b584f;
-      --color-accent:  #7a5a00;
+      --color-paper:   #f2f2f0;
+      --color-ink:     #333331;
+      --color-muted:   #4f4f4d;
+      --color-accent:  #b3402e;
       --font-sans:     'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif;
       --font-serif:    'Commit Mono', ui-monospace, monospace;
       --font-mono:     'Commit Mono', ui-monospace, monospace;
@@ -33,57 +33,57 @@
         <title id="release-flow-title">How Redline releases itself</title>
         <desc id="release-flow-desc">Flowchart: every push to main runs a version check. If package.json names a version with no tag, CI tags it, builds four binaries and a GitHub release, then waits for Owen to approve the release environment before it updates the Homebrew tap and npm without stored tokens. Otherwise CI opens or updates a release PR named chore: version X, and Owen merging it is the next push to main.</desc>
         <defs>
-          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5b584f"/></marker>
-          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#7a5a00"/></marker>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f4f4d"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#b3402e"/></marker>
         </defs>
-        <rect y="36" width="768" height="204" fill="#fdfcf8"/>
-        <path d="M126 92 H144" fill="none" stroke="#5b584f" stroke-width="1" marker-end="url(#arrow)"/>
-        <path d="M250 92 H268" fill="none" stroke="#5b584f" stroke-width="1" marker-end="url(#arrow)"/>
-        <path d="M374 92 H392" fill="none" stroke="#5b584f" stroke-width="1" marker-end="url(#arrow)"/>
-        <path d="M498 92 H516" fill="none" stroke="#7a5a00" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
-        <path d="M622 92 H640" fill="none" stroke="#7a5a00" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
-        <path d="M198 120 V174" fill="none" stroke="#5b584f" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
-        <path d="M146 200 H128" fill="none" stroke="#7a5a00" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
-        <path d="M74 176 V122" fill="none" stroke="#7a5a00" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
-        <text x="206" y="144" fill="#5b584f" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="start">no new version</text>
-        <text x="74" y="54" fill="#625e55" font-size="8" font-weight="500" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">MAIN</text>
-        <rect x="22" y="64" width="104" height="56" rx="6" fill="#fdfcf8"/>
-        <rect x="22" y="64" width="104" height="56" rx="6" fill="#fdfcf8" stroke="#24221c" stroke-width="1"/>
-        <text x="74" y="90" fill="#24221c" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Push to main</text>
-        <text x="74" y="104" fill="#5b584f" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">any merge</text>
-        <text x="198" y="54" fill="#625e55" font-size="8" font-weight="500" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">CI</text>
-        <rect x="146" y="64" width="104" height="56" rx="6" fill="#fdfcf8"/>
-        <rect x="146" y="64" width="104" height="56" rx="6" fill="#fdfcf8" stroke="#24221c" stroke-width="1"/>
-        <text x="198" y="90" fill="#24221c" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Version check</text>
-        <text x="198" y="104" fill="#5b584f" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">tagged yet?</text>
-        <text x="322" y="54" fill="#625e55" font-size="8" font-weight="500" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">CI</text>
-        <rect x="270" y="64" width="104" height="56" rx="6" fill="#fdfcf8"/>
-        <rect x="270" y="64" width="104" height="56" rx="6" fill="#fdfcf8" stroke="#24221c" stroke-width="1"/>
-        <text x="322" y="90" fill="#24221c" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Tag it</text>
-        <text x="322" y="104" fill="#5b584f" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">new version</text>
-        <text x="446" y="54" fill="#625e55" font-size="8" font-weight="500" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">CI</text>
-        <rect x="394" y="64" width="104" height="56" rx="6" fill="#fdfcf8"/>
-        <rect x="394" y="64" width="104" height="56" rx="6" fill="#fdfcf8" stroke="#24221c" stroke-width="1"/>
-        <text x="446" y="90" fill="#24221c" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Build</text>
-        <text x="446" y="104" fill="#5b584f" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">4 binaries</text>
-        <text x="570" y="54" fill="#625e55" font-size="8" font-weight="500" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">GATE</text>
-        <rect x="518" y="64" width="104" height="56" rx="6" fill="#fdfcf8"/>
-        <rect x="518" y="64" width="104" height="56" rx="6" fill="rgba(245,207,58,0.45)" stroke="#7a5a00" stroke-width="1.2"/>
-        <text x="570" y="90" fill="#24221c" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">I approve</text>
-        <text x="570" y="104" fill="#5b584f" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">release env</text>
-        <text x="694" y="54" fill="#625e55" font-size="8" font-weight="500" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">PUBLISH</text>
-        <rect x="642" y="64" width="104" height="56" rx="6" fill="#fdfcf8"/>
-        <rect x="642" y="64" width="104" height="56" rx="6" fill="#fdfcf8" stroke="#24221c" stroke-width="1"/>
-        <text x="694" y="90" fill="#24221c" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Tap + npm</text>
-        <text x="694" y="104" fill="#5b584f" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">no stored token</text>
-        <rect x="146" y="176" width="104" height="48" rx="20" fill="#fdfcf8"/>
-        <rect x="146" y="176" width="104" height="48" rx="20" fill="#fdfcf8" stroke="#24221c" stroke-width="1"/>
-        <text x="198" y="198" fill="#24221c" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Release PR</text>
-        <text x="198" y="212" fill="#5b584f" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">chore: version X</text>
-        <rect x="22" y="176" width="104" height="48" rx="20" fill="#fdfcf8"/>
-        <rect x="22" y="176" width="104" height="48" rx="20" fill="rgba(245,207,58,0.45)" stroke="#7a5a00" stroke-width="1.2"/>
-        <text x="74" y="198" fill="#24221c" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">I merge</text>
-        <text x="74" y="212" fill="#5b584f" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">my yes</text>
+        <rect y="36" width="768" height="204" fill="#f2f2f0"/>
+        <path d="M126 92 H144" fill="none" stroke="#4f4f4d" stroke-width="1" marker-end="url(#arrow)"/>
+        <path d="M250 92 H268" fill="none" stroke="#4f4f4d" stroke-width="1" marker-end="url(#arrow)"/>
+        <path d="M374 92 H392" fill="none" stroke="#4f4f4d" stroke-width="1" marker-end="url(#arrow)"/>
+        <path d="M498 92 H516" fill="none" stroke="#b3402e" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+        <path d="M622 92 H640" fill="none" stroke="#b3402e" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+        <path d="M198 120 V174" fill="none" stroke="#4f4f4d" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+        <path d="M146 200 H128" fill="none" stroke="#b3402e" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+        <path d="M74 176 V122" fill="none" stroke="#b3402e" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+        <text x="206" y="144" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="start">no new version</text>
+        <text x="74" y="54" fill="#696967" font-size="8" font-weight="500" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">MAIN</text>
+        <rect x="22" y="64" width="104" height="56" rx="6" fill="#f2f2f0"/>
+        <rect x="22" y="64" width="104" height="56" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+        <text x="74" y="90" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Push to main</text>
+        <text x="74" y="104" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">any merge</text>
+        <text x="198" y="54" fill="#696967" font-size="8" font-weight="500" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">CI</text>
+        <rect x="146" y="64" width="104" height="56" rx="6" fill="#f2f2f0"/>
+        <rect x="146" y="64" width="104" height="56" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+        <text x="198" y="90" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Version check</text>
+        <text x="198" y="104" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">tagged yet?</text>
+        <text x="322" y="54" fill="#696967" font-size="8" font-weight="500" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">CI</text>
+        <rect x="270" y="64" width="104" height="56" rx="6" fill="#f2f2f0"/>
+        <rect x="270" y="64" width="104" height="56" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+        <text x="322" y="90" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Tag it</text>
+        <text x="322" y="104" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">new version</text>
+        <text x="446" y="54" fill="#696967" font-size="8" font-weight="500" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">CI</text>
+        <rect x="394" y="64" width="104" height="56" rx="6" fill="#f2f2f0"/>
+        <rect x="394" y="64" width="104" height="56" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+        <text x="446" y="90" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Build</text>
+        <text x="446" y="104" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">4 binaries</text>
+        <text x="570" y="54" fill="#696967" font-size="8" font-weight="500" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">GATE</text>
+        <rect x="518" y="64" width="104" height="56" rx="6" fill="#f2f2f0"/>
+        <rect x="518" y="64" width="104" height="56" rx="6" fill="#ecdcd6" stroke="#b3402e" stroke-width="1.2"/>
+        <text x="570" y="90" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">I approve</text>
+        <text x="570" y="104" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">release env</text>
+        <text x="694" y="54" fill="#696967" font-size="8" font-weight="500" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">PUBLISH</text>
+        <rect x="642" y="64" width="104" height="56" rx="6" fill="#f2f2f0"/>
+        <rect x="642" y="64" width="104" height="56" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+        <text x="694" y="90" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Tap + npm</text>
+        <text x="694" y="104" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">no stored token</text>
+        <rect x="146" y="176" width="104" height="48" rx="20" fill="#f2f2f0"/>
+        <rect x="146" y="176" width="104" height="48" rx="20" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+        <text x="198" y="198" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Release PR</text>
+        <text x="198" y="212" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">chore: version X</text>
+        <rect x="22" y="176" width="104" height="48" rx="20" fill="#f2f2f0"/>
+        <rect x="22" y="176" width="104" height="48" rx="20" fill="#ecdcd6" stroke="#b3402e" stroke-width="1.2"/>
+        <text x="74" y="198" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">I merge</text>
+        <text x="74" y="212" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">my yes</text>
       </svg>
     </div>
   </div>

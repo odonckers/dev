@@ -62,7 +62,7 @@
   --d-soft: var(--color-ink-3);
   --d-rule: var(--color-rule);
   --d-accent: var(--color-action);
-  --d-accent-tint: light-dark(rgb(179 64 46 / 0.121), rgb(230 101 67 / 0.136));
+  --d-accent-tint: var(--color-field);
   --d-link: var(--color-accent);
 
   --font-sans: "Inter Variable", "Inter", system-ui, -apple-system, sans-serif;
