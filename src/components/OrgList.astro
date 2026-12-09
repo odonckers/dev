@@ -1,0 +1,29 @@
+---
+import { Image } from "astro:assets";
+import { orgs, projects } from "../lib";
+import { url } from "../site";
+const all = await projects();
+const list = (await orgs()).map((org) => ({ org, members: all.filter((p) => p.data.org?.id === org.id) }));
+---
+{list.length > 0 && (
+  <section class="layer orgs" aria-labelledby="orgs-t">
+    <header>
+      <p class="n" aria-hidden="true">organizations</p>
+      <h3 id="orgs-t">What I run</h3>
+      <div class="about"><p>Companies I own. Their projects post their own updates on the company’s blog, so they don’t show in my journal.</p></div>
+    </header>
+    <div class="bench">
+      {list.map(({ org, members }) => (
+        <article class:list={["sheet", org.data.cover && "has-cover"]} aria-labelledby={`o-${org.id}`}>
+          {org.data.cover && <Image src={org.data.cover} alt="" widths={[480, 800]} sizes="(max-width: 40rem) 100vw, 33vw" class="thumb" />}
+          <h4 id={`o-${org.id}`}><a href={url(`/orgs/${org.id}/`)}>{org.data.name}</a></h4>
+          <p class="status">organization{members.length > 0 && `, ${members.map((p) => p.data.name).join(", ")}`}</p>
+          <p class="about">{org.data.tagline}</p>
+          <p class="links">
+            {org.data.links.map((l) => <a href={l.href}>{l.label.toLowerCase()}<span class="visually-hidden"> for {org.data.name}</span></a>)}
+          </p>
+        </article>
+      ))}
+    </div>
+  </section>
+)}

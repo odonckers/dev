@@ -46,6 +46,25 @@ const tech = defineCollection({
   }),
 });
 
+// Organizations Owen owns, one file each in src/content/orgs/. A project names its org with `org:`.
+const orgs = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/orgs" }),
+  schema: ({ image }) =>
+    z.object({
+      name: z.string(),
+      tagline: z.string(),
+      // Its own site.
+      href: z.string().url(),
+      // Where its projects' posts are listed: each project's are at `${projectPages}${project id}/`.
+      projectPages: z.string().url().optional(),
+      links: z.array(z.object({ label: z.string(), href: z.string().url() })).default([]),
+      cover: image().optional(),
+      coverAlt: z.string().optional(),
+      order: z.number().default(100),
+      draft: z.boolean().default(false),
+    }).refine((d) => !d.cover || d.coverAlt, { message: "a cover needs coverAlt", path: ["coverAlt"] }),
+});
+
 // Things Owen builds. One Markdown file per project in src/content/projects/.
 const projects = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/projects" }),
@@ -66,11 +85,16 @@ const projects = defineCollection({
       coverAlt: z.string().optional(),
       // Which layer it sits in: a file name in src/content/layers/, without .md. Left out, it is one of the projects.
       layer: reference("layers").optional(),
+      // The organization it belongs to: a file name in src/content/orgs/. Its updates live on the org's blog, not
+      // in this site's journal, so an org project lists no `repos`.
+      org: reference("orgs").optional(),
       featured: z.boolean().default(false),
       order: z.number().default(100),
       // Drafts build locally but stay off the live site until Owen says they can be public.
       draft: z.boolean().default(false),
-    }).refine((d) => !d.cover || d.coverAlt, { message: "a cover needs coverAlt", path: ["coverAlt"] }),
+    })
+      .refine((d) => !d.cover || d.coverAlt, { message: "a cover needs coverAlt", path: ["coverAlt"] })
+      .refine((d) => !d.org || d.repos.length === 0, { message: "an org project posts on its org's blog, so leave out repos", path: ["repos"] }),
 });
 
 // What Owen worked on, one write-up per project per day, in src/content/journal/.
@@ -145,4 +169,4 @@ const home = defineCollection({
   }),
 });
 
-export const collections = { layers, tech, writing, projects, journal, now, values, home };
+export const collections = { orgs, layers, tech, writing, projects, journal, now, values, home };

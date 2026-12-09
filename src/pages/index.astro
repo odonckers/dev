@@ -3,6 +3,7 @@ import { render } from "astro:content";
 import Me from "../components/Me.astro";
 import Base from "../layouts/Base.astro";
 import PostList from "../components/PostList.astro";
+import OrgList from "../components/OrgList.astro";
 import Layers from "../components/Layers.astro";
 import TechList from "../components/TechList.astro";
 import JournalCard from "../components/JournalCard.astro";
@@ -87,7 +88,7 @@ const href = (h: string) => (h.startsWith("/") ? url(h) : h);
           {shows === "now" && <NowList items={current} finished={recent} />}
           {shows === "values" && <ValueList items={allValues} />}
           {shows === "writing" && <PostList items={allPosts} brief />}
-          {shows === "projects" && <Layers brief />}
+          {shows === "projects" && <><Layers brief /><OrgList /></>}
           {shows === "tech" && <TechList brief />}
           {actions.length > 0 && (
             <p class="actions">{actions.map((a) => <a class="more" href={href(a.href)}>{a.label}</a>)}</p>

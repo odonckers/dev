@@ -11,7 +11,7 @@ const d = project.data;
 <article class:list={["sheet", d.cover && "has-cover"]} aria-labelledby={`p-${project.id}`}>
   {d.cover && <Image src={d.cover} alt="" widths={[480, 800]} sizes="(max-width: 40rem) 100vw, 33vw" class="thumb" />}
   <H id={`p-${project.id}`}><a href={url(`/projects/${project.id}/`)}>{d.name}</a></H>
-  <p class="status"><span class="visually-hidden">Status: </span>{d.status.toLowerCase()}{d.source === "closed" && ", closed source"}</p>
+  <p class="status"><span class="visually-hidden">Status: </span>{d.status.toLowerCase()}{d.source === "closed" && ", closed source"}{d.org && `, at ${d.org.id}`}</p>
   <p class="about">{d.tagline}</p>
   {!brief && <TechLinks stack={d.stack} class="stack" />}
   {d.links.length > 0 && (

@@ -11,6 +11,7 @@ Generated from Conventional Commits.
 
 ### Features
 
+- **projects:** Textor shows as an organization Owen runs, on `/projects/`, the home page and its own page at `/orgs/textor/`, with a screenshot of textorhq.com; Mordant replaces Remembrancer as a Textor project with a screenshot of its docs site, and its page sends readers to its posts on the Textor blog instead of repeating them; a project with an `org` can't list `repos`, so the journal routine never writes it up
 - **home:** the home page headline is now “Hi, I’m Owen”, and the GitHub profile README opens with the same hello and the intro
 - **share:** links to the site get a preview card of their own in Messages, X and other chats: Owen's photo beside the page's title and summary on Newsprint Fog, with the file path on top and the rust cursor; `src/og/` draws one per page after each build from the page's own tags, so nothing else needs updating
 
