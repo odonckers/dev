@@ -1,5 +1,5 @@
 ---
-project: remembrancer
+project: mordant
 date: 2026-12-04
 title: "Remembrancer, from a name to version 0.1 in a day"
 summary: "I named it, picked the license, built the recall check, had it reviewed, and merged version 0.1. Its rule: an agent recalls only what everyone listening could already see."

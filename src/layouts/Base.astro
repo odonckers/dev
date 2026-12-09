@@ -7,7 +7,7 @@ import "@fontsource-variable/inter/opsz.css";
 import "../styles/site.css";
 import { site, url } from "../site";
 import { getCollection } from "astro:content";
-import { posts, projects } from "../lib";
+import { posts, projects, orgs } from "../lib";
 
 interface Props {
   title?: string;
@@ -49,6 +49,7 @@ const targets = Object.fromEntries([
   ["values", `${url("/")}#values`],
   ...(await posts()).map((p) => [p.id, url(`/writing/${p.id}/`)]),
   ...(await projects()).map((p) => [p.id, url(`/projects/${p.id}/`)]),
+  ...(await orgs()).map((o) => [o.id, url(`/orgs/${o.id}/`)]),
   ...(await getCollection("tech")).map((t) => [t.id, url(`/stack/${t.id}/`)]),
 ]);
 ---

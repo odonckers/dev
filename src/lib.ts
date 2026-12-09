@@ -12,6 +12,15 @@ export async function projects(): Promise<CollectionEntry<"projects">[]> {
   return (await getCollection("projects", visible)).sort((a, b) => a.data.order - b.data.order);
 }
 
+export async function orgs(): Promise<CollectionEntry<"orgs">[]> {
+  return (await getCollection("orgs", visible)).sort((a, b) => a.data.order - b.data.order);
+}
+
+/** Where a project's updates are read: its org's blog page for it, if it has one. */
+export function postsOf(project: CollectionEntry<"projects">, org?: CollectionEntry<"orgs">): string | undefined {
+  return org?.data.projectPages && `${org.data.projectPages}${project.id}/`;
+}
+
 export const KINDS = { service: "Services", tool: "Tools", language: "Languages", framework: "Frameworks", platform: "Platforms", protocol: "Protocols" } as const;
 
 /** Every tech entry, in order, with the projects, write-ups and stories that list it. */

@@ -408,7 +408,8 @@ main[data-file="README.md"] > .section > .wrap > h2 { max-inline-size: 20ch; }
 .layer { display: grid; align-content: start; gap: var(--space-lg); }
 .layer header { display: grid; gap: var(--space-xs); max-inline-size: 60ch; }
 .layer > header h3 { font-size: 1.75rem; }
-.stack-of .sheet h4 { font-size: 1.25rem; }
+.stack-of .sheet h4, .orgs .sheet h4 { font-size: 1.25rem; }
+.orgs { margin-block-start: var(--space-2xl); }
 .layer .n { font-family: var(--font-mono); font-size: var(--text-sm); color: var(--color-ink-3); }
 .layer .n::before { content: "── "; }
 .layer .about { color: var(--color-ink-2); }

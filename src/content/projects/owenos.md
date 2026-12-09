@@ -12,4 +12,4 @@ I work with several AI agents a day. OwenOS gives them one place to read what th
 
 Every piece of agent work gets a task with my exact words of approval, a link to the session, and a result. Scheduled agents run on their own and log each run. Each one runs from a versioned prompt and is graded against test cases. Anything that leaves, such as a message or a deploy, waits for my yes.
 
-It is a working version of the software factory I write about, run on my own life first. Its shared memory is what led to Remembrancer.
+It is a working version of the software factory I write about, run on my own life first. Its shared memory is what led to Mordant.
