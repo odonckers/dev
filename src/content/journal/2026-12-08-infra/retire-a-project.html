@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Retiring a project in two steps</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f2f2f0;
+      --color-ink:     #333331;
+      --color-muted:   #4f4f4d;
+      --color-accent:  #b3402e;
+      --font-sans:     'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+      --font-serif:    'Commit Mono', ui-monospace, monospace;
+      --font-mono:     'Commit Mono', ui-monospace, monospace;
+    }
+    body { font-family: var(--font-sans); background: var(--color-paper); color: var(--color-ink); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
+    .frame { max-width: 1200px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.5rem; }
+    h1 { font-family: var(--font-serif); font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; color: var(--color-ink); margin-bottom: 1.5rem; }
+    svg { width: 100%; min-width: 768px; display: block; }
+    @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Flowchart · infra</p>
+    <h1>Retiring a project in two steps</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 52 768 188" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="retire-title retire-desc">
+        <title id="retire-title">Retiring a project in two steps</title>
+        <desc id="retire-desc">A live project has a repo, a docs site and a DNS record. Step one archives the repo, which makes it read-only on GitHub and leaves its Pages setting frozen in code. Step two drops the DNS record, so the domain stops resolving. The project ends retired, with its code kept and its site dark.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f4f4d"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#b3402e"/></marker>
+        </defs>
+        <rect y="52" width="768" height="188" fill="#f2f2f0"/>
+<path d="M170 112 H216" fill="none" stroke="#4f4f4d" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M368 112 H414" fill="none" stroke="#4f4f4d" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M566 112 H612" fill="none" stroke="#b3402e" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+<path d="M293 136 V174" fill="none" stroke="#4f4f4d" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+<rect x="20" y="88" width="150" height="48" rx="6" fill="#f2f2f0"/>
+<rect x="20" y="88" width="150" height="48" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+<text x="95" y="110" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Live project</text>
+<text x="95" y="124" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">repo, docs site, DNS</text>
+
+<text x="293" y="76" fill="#696967" font-size="8" font-weight="500" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">STEP 1</text>
+
+<rect x="218" y="88" width="150" height="48" rx="6" fill="#f2f2f0"/>
+<rect x="218" y="88" width="150" height="48" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+<text x="293" y="110" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Archive the repo</text>
+<text x="293" y="124" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">read-only on GitHub</text>
+
+<text x="491" y="76" fill="#696967" font-size="8" font-weight="500" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">STEP 2</text>
+
+<rect x="416" y="88" width="150" height="48" rx="6" fill="#f2f2f0"/>
+<rect x="416" y="88" width="150" height="48" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+<text x="491" y="110" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Drop the DNS record</text>
+<text x="491" y="124" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">domain stops resolving</text>
+
+<text x="689" y="76" fill="#696967" font-size="8" font-weight="500" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">DONE</text>
+
+<rect x="614" y="88" width="150" height="48" rx="6" fill="#f2f2f0"/>
+<rect x="614" y="88" width="150" height="48" rx="6" fill="#ecdcd6" stroke="#b3402e" stroke-width="1.2"/>
+<text x="689" y="110" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Retired</text>
+<text x="689" y="124" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">code kept, site dark</text>
+
+<rect x="218" y="176" width="150" height="48" rx="6" fill="#f2f2f0"/>
+<rect x="218" y="176" width="150" height="48" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="293" y="198" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Pages setting</text>
+<text x="293" y="212" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">frozen, stays in code</text>
+</svg>
+    </div>
+  </div>
+</body>
+</html>
