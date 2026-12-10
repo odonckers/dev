@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 52 768 188" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="retire-title retire-desc" id="retire-a-project-root">
+        <title id="retire-title">Retiring a project in two steps</title>
+        <desc id="retire-desc">A live project has a repo, a docs site and a DNS record. Step one archives the repo, which makes it read-only on GitHub and leaves its Pages setting frozen in code. Step two drops the DNS record, so the domain stops resolving. The project ends retired, with its code kept and its site dark.</desc>
+        <defs>
+      <style>#retire-a-project-root { --color-paper:   #f2f2f0;
+      --color-ink:     #333331;
+      --color-muted:   #4f4f4d;
+      --color-accent:  #b3402e;
+      --font-sans:     'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+      --font-serif:    'Commit Mono', ui-monospace, monospace;
+      --font-mono:     'Commit Mono', ui-monospace, monospace; }
+      #retire-a-project-root { font-family: var(--font-sans); color: var(--color-ink); }
+      #retire-a-project-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#retire-a-project-root .diagram-container { overflow-x: visible; }
+}</style>
+          <marker id="retire-a-project-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f4f4d"/></marker>
+          <marker id="retire-a-project-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#b3402e"/></marker>
+        </defs>
+        <rect y="52" width="768" height="188" fill="#f2f2f0"/>
+<path d="M170 112 H216" fill="none" stroke="#4f4f4d" stroke-width="1" marker-end="url(#retire-a-project-arrow)"/>
+<path d="M368 112 H414" fill="none" stroke="#4f4f4d" stroke-width="1" marker-end="url(#retire-a-project-arrow)"/>
+<path d="M566 112 H612" fill="none" stroke="#b3402e" stroke-width="1.2" marker-end="url(#retire-a-project-arrow-accent)"/>
+<path d="M293 136 V174" fill="none" stroke="#4f4f4d" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#retire-a-project-arrow)"/>
+<rect x="20" y="88" width="150" height="48" rx="6" fill="#f2f2f0"/>
+<rect x="20" y="88" width="150" height="48" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+<text x="95" y="110" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Live project</text>
+<text x="95" y="124" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">repo, docs site, DNS</text>
+
+<text x="293" y="76" fill="#696967" font-size="8" font-weight="500" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">STEP 1</text>
+
+<rect x="218" y="88" width="150" height="48" rx="6" fill="#f2f2f0"/>
+<rect x="218" y="88" width="150" height="48" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+<text x="293" y="110" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Archive the repo</text>
+<text x="293" y="124" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">read-only on GitHub</text>
+
+<text x="491" y="76" fill="#696967" font-size="8" font-weight="500" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">STEP 2</text>
+
+<rect x="416" y="88" width="150" height="48" rx="6" fill="#f2f2f0"/>
+<rect x="416" y="88" width="150" height="48" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+<text x="491" y="110" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Drop the DNS record</text>
+<text x="491" y="124" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">domain stops resolving</text>
+
+<text x="689" y="76" fill="#696967" font-size="8" font-weight="500" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">DONE</text>
+
+<rect x="614" y="88" width="150" height="48" rx="6" fill="#f2f2f0"/>
+<rect x="614" y="88" width="150" height="48" rx="6" fill="#ecdcd6" stroke="#b3402e" stroke-width="1.2"/>
+<text x="689" y="110" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Retired</text>
+<text x="689" y="124" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">code kept, site dark</text>
+
+<rect x="218" y="176" width="150" height="48" rx="6" fill="#f2f2f0"/>
+<rect x="218" y="176" width="150" height="48" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="293" y="198" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Pages setting</text>
+<text x="293" y="212" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">frozen, stays in code</text>
+</svg>
