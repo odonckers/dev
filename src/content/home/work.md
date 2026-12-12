@@ -5,4 +5,4 @@ file: work.md
 shows: work
 ---
 
-My day job, since 2022. Most of it now is sign-in: who someone is, and what they may do.
+My day job, since 2022. Most of it now is sign-in, the libraries under it, and seeing what it all does in production.

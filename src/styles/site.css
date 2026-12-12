@@ -442,7 +442,7 @@ main[data-file="README.md"] > .section > .wrap > h2 { max-inline-size: 20ch; }
 .jobs .role { display: grid; align-content: start; gap: var(--space-xs); }
 .jobs h3 { font-size: 1.0625rem; letter-spacing: -0.011em; }
 .jobs .org { color: var(--color-ink-2); font-size: var(--text-sm); }
-.jobs .how { color: var(--color-ink-2); }
+.jobs .how { display: grid; gap: var(--space-sm); color: var(--color-ink-2); }
 .jobs .tech-links { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-ink-3); }
 @media (max-width: 40rem) { .jobs > li { grid-template-columns: minmax(0, 1fr); } }
 .techs .how, .techs .used { color: var(--color-ink-2); font-size: var(--text-sm); }
