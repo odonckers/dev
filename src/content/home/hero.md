@@ -7,7 +7,7 @@ actions:
   - label: See what I’m building
     href: "#build"
   - label: Read how I work
-    href: "#writing"
+    href: "#articles"
 ---
 
 Product engineer and architect. I build agents for the busywork and software people enjoy, so we log off sooner and talk to each other more.

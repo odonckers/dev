@@ -17,12 +17,12 @@ const members = (await projects()).filter((p) => p.data.org?.id === org.id);
 <Base title={d.name} description={d.tagline} file={`orgs/${org.id}.md`}>
   <article class="reading" aria-labelledby="t">
     <header>
-      <p class="back"><a href={url("/projects/")}>projects/</a></p>
+      <p class="back">{d.relation === "employer" ? <a href={url("/#work")}>work.md</a> : <a href={url("/projects/")}>projects/</a>}</p>
       <h1 id="t">{d.name}</h1>
       <p class="summary">{d.tagline}</p>
       <ul class="chips" aria-label="About">
-        <li>organization</li>
-        <li><a href={d.href}>{new URL(d.href).host}</a></li>
+        <li>{d.relation === "employer" ? "where I work" : "organization"}</li>
+        {d.href && <li><a href={d.href}>{new URL(d.href).host}</a></li>}
       </ul>
     </header>
     {d.cover && (

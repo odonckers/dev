@@ -23,7 +23,7 @@ const icons = {
     line("M16 8V13.5M18.5 16H22"),
     block(rect(13.5, 13.5, 18.5, 18.5)),
   ],
-  // writing: a page with a line of text and a cursor under it.
+  // articles: a page with a line of text and a cursor under it.
   page: [
     line("M6.5 4.5H18.5L25.5 11.5V27.5H6.5Z"),
     line("M18.5 5V11.5H25"),

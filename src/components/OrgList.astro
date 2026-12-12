@@ -3,7 +3,7 @@ import { Image } from "astro:assets";
 import { orgs, projects } from "../lib";
 import { url } from "../site";
 const all = await projects();
-const list = (await orgs()).map((org) => ({ org, members: all.filter((p) => p.data.org?.id === org.id) }));
+const list = (await orgs()).filter((o) => o.data.relation === "owner").map((org) => ({ org, members: all.filter((p) => p.data.org?.id === org.id) }));
 ---
 {list.length > 0 && (
   <section class="layer orgs" aria-labelledby="orgs-t">

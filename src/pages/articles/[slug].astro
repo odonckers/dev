@@ -5,6 +5,7 @@ import Pager from "../../components/Pager.astro";
 import { posts } from "../../lib";
 import { url } from "../../site";
 import TechLinks from "../../components/TechLinks.astro";
+import { getEntries, getEntry } from "astro:content";
 
 export async function getStaticPaths() {
   const all = await posts();
@@ -13,15 +14,17 @@ export async function getStaticPaths() {
 
 const { post, next } = Astro.props;
 const { Content } = await render(post);
+const roles = await Promise.all((await getEntries(post.data.work)).map(async (r) => ({ ...r, orgName: (await getEntry(r.data.org)).data.name })));
 const date = post.data.published.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
 ---
-<Base title={post.data.title} description={post.data.summary} file={`writing/${post.id}.md`}>
+<Base title={post.data.title} description={post.data.summary} file={`articles/${post.id}.md`}>
   <article class="reading" aria-labelledby="t">
     <header>
-      <p class="back"><a href={url("/writing/")}>writing/</a></p>
+      <p class="back"><a href={url("/articles/")}>articles/</a></p>
       <h1 id="t">{post.data.title}</h1>
       <p class="summary">{post.data.summary}</p>
       <p class="meta"><time datetime={post.data.published.toISOString().slice(0, 10)}>{date}</time>, {post.data.topics.join(", ").toLowerCase()}</p>
+      {roles.length > 0 && <p class="meta">from {roles.map((r, i) => <>{i > 0 && ", "}<a href={url(`/#work-${r.id}`)}>{r.data.title}</a> at {r.orgName}</>)}</p>}
       <TechLinks stack={post.data.stack} class="meta" />
     </header>
     <div class="prose"><Content /></div>
@@ -32,9 +35,9 @@ const date = post.data.published.toLocaleDateString("en-US", { year: "numeric", 
       </aside>
     )}
     <Pager
-      label="More writing"
-      back={{ href: url("/writing/"), label: "writing/", title: "All writing" }}
-      on={next.id !== post.id ? { href: url(`/writing/${next.id}/`), label: "next", title: next.data.title } : undefined}
+      label="More articles"
+      back={{ href: url("/articles/"), label: "articles/", title: "All articles" }}
+      on={next.id !== post.id ? { href: url(`/articles/${next.id}/`), label: "next", title: next.data.title } : undefined}
     />
   </article>
 </Base>

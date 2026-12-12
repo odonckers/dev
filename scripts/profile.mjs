@@ -83,7 +83,7 @@ const out = [
   "",
   ...values.map((v) => `- **${v.data.title}** ${oneLine(v.body)}`),
   "",
-  `More, and my writing, at [odonckers.dev](${SITE}).`,
+  `More, and my articles, at [odonckers.dev](${SITE}).`,
   "",
 ];
 

@@ -1,0 +1,45 @@
+---
+import { render } from "astro:content";
+import TechLinks from "./TechLinks.astro";
+import { timeline, month, iso } from "../lib";
+import { url } from "../site";
+// Roles as a timeline, latest at the top, one block per organization. Each role links the products worked on in it
+// and shows the articles that came out of it.
+const orgs = await Promise.all(
+  (await timeline()).map(async (o) => ({
+    ...o,
+    rows: await Promise.all(o.rows.map(async (row) => ({ ...row, Content: (await render(row.role)).Content }))),
+  })),
+);
+const span = (start: Date, end?: Date) => `${month(start)} to ${end ? month(end) : "now"}`;
+---
+<div class="jobs">
+  {orgs.map((o) => (
+    <section class="job-org" aria-labelledby={`org-${o.org.id}`}>
+      <header>
+        <h3 id={`org-${o.org.id}`}><a href={url(`/orgs/${o.org.id}/`)}>{o.org.data.name}</a></h3>
+        <p class="when">{span(o.start, o.end)}</p>
+      </header>
+      <ol>
+        {o.rows.map(({ role, products, stories, Content }) => (
+          <li id={`work-${role.id}`} class:list={[!role.data.end && "current"]}>
+            <div class="head">
+              <h4>{role.data.title}</h4>
+              <p class="when"><time datetime={iso(role.data.start)}>{month(role.data.start)}</time> to {role.data.end ? <time datetime={iso(role.data.end)}>{month(role.data.end)}</time> : "now"}</p>
+            </div>
+            <div class="how"><Content /></div>
+            {products.length > 0 && (
+              <p class="products">{products.map((p, i) => <>{i > 0 && <span aria-hidden="true"> · </span>}<a href={url(`/projects/${p.id}/`)}>{p.data.name}</a></>)}</p>
+            )}
+            {stories.length > 0 && (
+              <ul class="posts stories" aria-label="Articles">
+                {stories.map((p) => <li><a href={url(`/articles/${p.id}/`)}><h5>{p.data.title}</h5><p>{p.data.summary}</p></a></li>)}
+              </ul>
+            )}
+            <TechLinks stack={role.data.stack} />
+          </li>
+        ))}
+      </ol>
+    </section>
+  ))}
+</div>

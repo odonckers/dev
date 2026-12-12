@@ -50,7 +50,7 @@ Read the diffs that matter. Run the code if a claim depends on it. If you can't 
 
 Run `npm run new -- journal PROJECT "TITLE" --kind KIND --status STATUS --by routine --date DATE`, then fill the file in. Delete the `draft: true` line: the pull request is the gate.
 
-Before writing, read two pieces from `src/content/writing/` and the newest write-up in `src/content/journal/`. Match that voice:
+Before writing, read two pieces from `src/content/articles/` and the newest write-up in `src/content/journal/`. Match that voice:
 
 - **First person, Owen speaking.** "I", not "the team" or "we" unless others were involved.
 - **Open with the problem or the question,** the thing that makes the day worth reading about. Not "Today I worked on".

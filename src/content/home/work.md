@@ -1,0 +1,8 @@
+---
+title: Where I’ve worked
+order: 7.25
+file: work.md
+shows: work
+---
+
+Sign-in, the libraries under it, and observability, for a large app made of many services.

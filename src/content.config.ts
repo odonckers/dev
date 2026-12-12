@@ -2,9 +2,9 @@ import { defineCollection, reference } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 
-// Stories and essays. One Markdown file per post in src/content/writing/.
-const writing = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./src/content/writing" }),
+// Articles: stories and essays. One Markdown file per post in src/content/articles/.
+const articles = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/articles" }),
   schema: z.object({
     title: z.string(),
     summary: z.string(),
@@ -12,6 +12,8 @@ const writing = defineCollection({
     topics: z.array(z.string()).default([]),
     // Slugs from src/content/tech/ the story involved.
     stack: z.array(reference("tech")).default([]),
+    // Roles from src/content/work/ the story comes out of. The role lists it on the timeline.
+    work: z.array(reference("work")).default([]),
     // The one-line takeaway, set apart at the end of the post and on the index.
     lesson: z.string().optional(),
     order: z.number().default(100),
@@ -46,15 +48,18 @@ const tech = defineCollection({
   }),
 });
 
-// Organizations Owen owns, one file each in src/content/orgs/. A project names its org with `org:`.
+// Organizations Owen owns or works for, one file each in src/content/orgs/. A project names its org with `org:`.
 const orgs = defineCollection({
   loader: glob({ pattern: "*.md", base: "./src/content/orgs" }),
   schema: ({ image }) =>
     z.object({
       name: z.string(),
       tagline: z.string(),
+      // owner: a company Owen runs, listed under "What I run". employer: where Owen works; its roles show on the
+      // work timeline and its projects stay out of the layers.
+      relation: z.enum(["owner", "employer"]).default("owner"),
       // Its own site.
-      href: z.string().url(),
+      href: z.string().url().optional(),
       // Where its projects' posts are listed: each project's are at `${projectPages}${project id}/`.
       projectPages: z.string().url().optional(),
       links: z.array(z.object({ label: z.string(), href: z.string().url() })).default([]),
@@ -63,6 +68,24 @@ const orgs = defineCollection({
       order: z.number().default(100),
       draft: z.boolean().default(false),
     }).refine((d) => !d.cover || d.coverAlt, { message: "a cover needs coverAlt", path: ["coverAlt"] }),
+});
+
+// Roles Owen has held, one file per role in src/content/work/. The body says what the role is.
+const work = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/work" }),
+  schema: z.object({
+    title: z.string(),
+    // A file name in src/content/orgs/.
+    org: reference("orgs"),
+    // Products worked on in the role: file names in src/content/projects/ that belong to the same org.
+    projects: z.array(reference("projects")).default([]),
+    start: z.coerce.date(),
+    // Left out while Owen still holds the role.
+    end: z.coerce.date().optional(),
+    // Slugs from src/content/tech/ the role used.
+    stack: z.array(reference("tech")).default([]),
+    draft: z.boolean().default(false),
+  }).refine((d) => !d.end || d.end > d.start, { message: "a role ends after it starts", path: ["end"] }),
 });
 
 // Things Owen builds. One Markdown file per project in src/content/projects/.
@@ -144,8 +167,8 @@ const values = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/values" }),
   schema: z.object({
     title: z.string(),
-    // The story in writing/ where this value was learned, if there is one.
-    story: reference("writing").optional(),
+    // The article in articles/ where this value was learned, if there is one.
+    story: reference("articles").optional(),
     order: z.number().default(100),
     draft: z.boolean().default(false),
   }),
@@ -158,7 +181,7 @@ const home = defineCollection({
   schema: z.object({
     title: z.string(),
     order: z.number(),
-    shows: z.enum(["hero", "text", "points", "steps", "journal", "now", "values", "writing", "projects", "tech", "keys"]).default("text"),
+    shows: z.enum(["hero", "text", "points", "steps", "journal", "now", "values", "articles", "projects", "tech", "work", "keys"]).default("text"),
     // For points, steps and keys: the rows themselves. `gate` marks the step a person must approve.
     items: z.array(z.object({ title: z.string(), text: z.string().default(""), gate: z.boolean().default(false) })).default([]),
     // Buttons under the section. A path like /journal/ or an anchor like #build.
@@ -169,4 +192,4 @@ const home = defineCollection({
   }),
 });
 
-export const collections = { orgs, layers, tech, writing, projects, journal, now, values, home };
+export const collections = { orgs, work, layers, tech, articles, projects, journal, now, values, home };

@@ -319,7 +319,7 @@ main[data-file="README.md"] > .section > .wrap > :is(.eyebrow, h2, .say, .action
 main[data-file="README.md"] > .section > .wrap > h2 { max-inline-size: 20ch; }
 .section > .wrap > .eyebrow + h2 { margin-block-start: var(--space-sm); }
 .section > .wrap > * + * { margin-block-start: var(--space-lg); }
-.section > .wrap > :is(.bets, .run, .posts, .bench, .keys, .values, .threads, .now, .stack-of, .techs, .cards) { margin-block-start: var(--space-2xl); }
+.section > .wrap > :is(.bets, .run, .posts, .bench, .keys, .values, .threads, .now, .stack-of, .techs, .jobs, .cards) { margin-block-start: var(--space-2xl); }
 .section > .wrap > .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-sm) var(--space-xl); margin-block-start: var(--space-xl); }
 .intro { max-inline-size: 52ch; font-size: var(--text-lead); line-height: 1.38; color: var(--color-ink-2); }
 .say > * { max-inline-size: 48ch; margin-inline: auto; }
@@ -436,6 +436,28 @@ main[data-file="README.md"] > .section > .wrap > h2 { max-inline-size: 20ch; }
 .techs ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: var(--space-lg) var(--space-xl); }
 .techs li { display: grid; align-content: start; gap: var(--space-xs); }
 .techs h4 { font-size: 1.0625rem; letter-spacing: -0.011em; }
+/* Work, as a timeline, latest at the top: one rule down the left per org, a dot per role, rust while it's going. */
+.jobs { display: grid; gap: var(--space-2xl); }
+.job-org { display: grid; gap: var(--space-lg); }
+.job-org > header { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-xs) var(--space-md); }
+.job-org h3 { font-size: 1.375rem; }
+.job-org > ol { list-style: none; position: relative; display: grid; gap: var(--space-xl); padding-inline-start: var(--space-xl); }
+.job-org > ol::before { content: ""; position: absolute; inset-block: 0.5rem; inset-inline-start: calc(0.3125rem - 1px); width: 2px; background: var(--color-rule); }
+.job-org > ol > li { position: relative; display: grid; gap: var(--space-xs); }
+.job-org > ol > li::before { content: ""; position: absolute; inset-block-start: 0.4rem; inset-inline-start: calc(var(--space-xl) * -1); width: 0.625rem; height: 0.625rem; border-radius: 50%; background: var(--color-ink-3); }
+.job-org > ol > li.current::before { background: var(--color-accent); }
+.jobs .head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2xs) var(--space-md); }
+.jobs h4 { font-size: 1.0625rem; letter-spacing: -0.011em; }
+.job-org h3 a { color: inherit; }
+.job-org h3 a:hover { color: var(--color-accent); }
+.jobs .products { font-weight: 500; }
+.jobs .products span { color: var(--color-ink-3); }
+.jobs .when { font: 400 var(--text-sm) / 1.4 var(--font-mono); color: var(--color-ink-3); }
+.jobs .how { display: grid; gap: var(--space-sm); color: var(--color-ink-2); max-width: 62ch; }
+.jobs .stories { max-width: 62ch; margin-block: var(--space-xs); }
+.jobs .stories a { grid-template-columns: minmax(0, 1fr); padding-inline-end: calc(var(--space-lg) * 2.5); }
+.jobs .stories h5 { margin: 0; font-size: 1.0625rem; letter-spacing: -0.011em; }
+.jobs .tech-links { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-ink-3); }
 .techs .how, .techs .used { color: var(--color-ink-2); font-size: var(--text-sm); }
 .techs .used { font-family: var(--font-mono); font-size: var(--text-xs); }
 .uses { list-style: none; display: grid; gap: var(--space-md); margin-block-start: var(--space-md); }

@@ -229,7 +229,7 @@ Computers took too much of our day. I want them to give it back.
 | `journal` | the three latest write-ups, plus the date of the last one |
 | `now` | what I'm reading and studying, from `src/content/now/` |
 | `values` | everything in `src/content/values/` |
-| `writing` | the posts in `src/content/writing/` |
+| `articles` | the posts in `src/content/articles/` |
 | `projects` | the projects in `src/content/projects/`, stacked by layer |
 | `tech` | the stack in `src/content/tech/`, grouped by kind |
 | `keys` | `items` as a table of keys (`title`) and what they do (`text`), beside the body |
@@ -250,8 +250,8 @@ The numbers live in `src/lib.ts`.
 
 | Content | Folder | Fields |
 | --- | --- | --- |
-| Values | `src/content/values/` | `title`, `story` (a file name in `writing/`), `order`, `draft` |
-| Writing | `src/content/writing/` | `title`, `summary`, `published`, `topics`, `stack`, `lesson`, `order`, `draft` |
+| Values | `src/content/values/` | `title`, `story` (a file name in `articles/`), `order`, `draft` |
+| Articles | `src/content/articles/` | `title`, `summary`, `published`, `topics`, `stack`, `work`, `lesson`, `order`, `draft` |
 
 The schema for all of it is `src/content.config.ts`.
 

@@ -5,14 +5,14 @@ import { site, url } from "../site";
 
 export async function GET(context: APIContext) {
   return rss({
-    title: `${site.name}: writing`,
+    title: `${site.name}: articles`,
     description: site.description,
     site: context.site!,
     items: (await posts()).map((p) => ({
       title: p.data.title,
       description: p.data.summary,
       pubDate: p.data.published,
-      link: url(`/writing/${p.id}/`),
+      link: url(`/articles/${p.id}/`),
     })),
   });
 }

@@ -15,7 +15,7 @@ const rows = await Promise.all(items.map(async (v) => ({
       <h3>{v.data.title}</h3>
       <div>
         <Content />
-        {story && !story.data.draft && <p class="from">Learned in <a href={url(`/writing/${story.id}/`)}>{story.data.title}</a></p>}
+        {story && !story.data.draft && <p class="from">Learned in <a href={url(`/articles/${story.id}/`)}>{story.data.title}</a></p>}
       </div>
     </li>
   ))}

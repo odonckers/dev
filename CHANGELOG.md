@@ -11,6 +11,10 @@ Generated from Conventional Commits.
 
 ### Features
 
+- **work:** a “Where I’ve worked” section on the home page shows Owen's roles as a timeline down the left, latest at the top, one block per organization, a rust dot while a role is held; each role links the products worked on in it (`projects:`) and shows the articles that came out of it as cards (`work:` in an article); one Markdown file per role in `src/content/work/`, with `:e work` to jump there; a tech page shows the roles that used it
+- **orgs:** an org can be an `employer` as well as an `owner`; Watchtower is one, with Login and Documents as its closed-source projects; employer projects stay out of the layers and "What I run"
+- **articles:** ⚠ writing is now articles: `/articles/`, `src/content/articles/`, the nav, `:e articles` and the RSS title; `/writing/` and each old post address redirect
+- **stack:** adds C# and .NET, Duende IdentityServer, OpenID Connect and OAuth 2.0, ASP.NET Core Razor, Angular, Kubernetes, Android, Kotlin, Jetpack Compose, Datadog and OpenTelemetry
 - **projects:** Textor shows as an organization Owen runs, on `/projects/`, the home page and its own page at `/orgs/textor/`, with a screenshot of textorhq.com; Mordant replaces Remembrancer as a Textor project with a screenshot of its docs site, and its page sends readers to its posts on the Textor blog instead of repeating them; a project with an `org` can't list `repos`, so the journal routine never writes it up
 - **home:** the home page headline is now “Hi, I’m Owen”, and the GitHub profile README opens with the same hello and the intro
 - **share:** links to the site get a preview card of their own in Messages, X and other chats: Owen's photo beside the page's title and summary on Newsprint Fog, with the file path on top and the rust cursor; `src/og/` draws one per page after each build from the page's own tags, so nothing else needs updating
