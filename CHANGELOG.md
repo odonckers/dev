@@ -11,6 +11,8 @@ Generated from Conventional Commits.
 
 ### Features
 
+- **nav:** a LinkedIn link beside X and GitHub in the sidebar and footer; its mark comes from Simple Icons 13.21.0, the last release that had it
+- **footer:** the keys table closes every page, above `:q`, so `?` and `:help` jump to it in place; the home page drops its “How I work” section (the articles page covers it) and the hero's second button opens `/articles/`
 - **nav:** ⚠ the sidebar lists every home section and marks the one in view as you scroll; journal, articles and projects sit under a hairline below them. `/stack/` is now a home section with the full list and redirects there; `/now/`, the reading section and the run.log section are gone (`/now/` redirects home); each section takes a short `label` for the sidebar
 - **work:** a “Where I’ve worked” section on the home page shows Owen's roles as a timeline down the left, latest at the top, one block per organization, a rust dot while a role is held; each role links the products worked on in it (`projects:`) and shows the articles that came out of it as cards (`work:` in an article); one Markdown file per role in `src/content/work/`, with `:e work` to jump there; a tech page shows the roles that used it
 - **orgs:** an org can be an `employer` as well as an `owner`; Watchtower is one, with Login and Documents as its closed-source projects; employer projects stay out of the layers and "What I run"

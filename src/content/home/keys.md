@@ -1,6 +1,5 @@
 ---
 title: Built for the keyboard
-label: keys
 order: 8
 file: keys.md
 shows: keys
@@ -13,8 +12,8 @@ items:
     text: open the command line
   - title: ":e journal"
     text: what I worked on each day, and why
-  - title: ":e now"
-    text: what I’m building and reading right now
+  - title: ":e stack"
+    text: the tools and languages I work with
   - title: ":e redline"
     text: open a project or post by name, Tab completes
   - title: "?"
