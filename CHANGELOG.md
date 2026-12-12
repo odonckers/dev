@@ -11,7 +11,7 @@ Generated from Conventional Commits.
 
 ### Features
 
-- **home:** drops the “working on” and “What I build” sections, which the journal and projects pages cover; the footer is about 40% shorter on desktop (smaller keys heading and rows, smaller `:q`, tighter spacing)
+- **home:** drops the “working on” and “What I build” sections, which the journal and projects pages cover; the footer is one band: `:q`, the keyboard words (in place of “Close the laptop…”) and the links on the left, the keys table on the right, at about 40% of its old height on desktop
 - **nav:** a LinkedIn link beside X and GitHub in the sidebar and footer; its mark comes from Simple Icons 13.21.0, the last release that had it
 - **footer:** the keys table closes every page, above `:q`, so `?` and `:help` jump to it in place; the home page drops its “How I work” section (the articles page covers it) and the hero's second button opens `/articles/`
 - **nav:** ⚠ the sidebar lists every home section and marks the one in view as you scroll; journal, articles and projects sit under a hairline below them. `/stack/` is now a home section with the full list and redirects there; `/now/`, the reading section and the run.log section are gone (`/now/` redirects home); each section takes a short `label` for the sidebar
