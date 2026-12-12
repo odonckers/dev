@@ -1,6 +1,7 @@
 ---
 import Icon from "../components/Icon.astro";
 import Me from "../components/Me.astro";
+import Keys from "../components/Keys.astro";
 import "@fontsource/commit-mono/400.css";
 import "@fontsource/commit-mono/700.css";
 import "@fontsource-variable/inter/opsz.css";
@@ -108,8 +109,9 @@ const targets = Object.fromEntries([
       {!field && file !== "README.md" && <Me class="reading" />}
       <slot />
     </main>
-    <footer class="quit" data-file=":q">
-      <div class="wrap">
+    <footer class="quit">
+      <Keys />
+      <div class="wrap" data-file=":q">
         <p class="cmd" aria-hidden="true">:q</p>
         <h2 class="visually-hidden">Contact</h2>
         <p>Close the laptop. Call someone you like. Then, if you have work for an agent, write to me.</p>

@@ -59,20 +59,7 @@ const href = (h: string) => (h.startsWith("/") ? url(h) : h);
         <div class="wrap">
           <p class="eyebrow" aria-hidden="true">~/{file ?? `${s.id}.md`}</p>
           <h2 id={`${s.id}-title`}>{title}</h2>
-          {shows === "keys" ? (
-            <div class="keys">
-              <div>
-                {say}
-                <p><button class="btn ghost" type="button" data-open-cmd>Open the command line</button></p>
-              </div>
-              <table>
-                <caption class="visually-hidden">Keys this page answers to</caption>
-                <tbody>
-                  {items.map((k) => <tr><th scope="row"><kbd>{k.title}</kbd></th><td>{k.text}</td></tr>)}
-                </tbody>
-              </table>
-            </div>
-          ) : say}
+          {say}
           {shows === "points" && <ul class="bets">{items.map((b) => <li><h3>{b.title}</h3><p>{b.text}</p></li>)}</ul>}
           {shows === "steps" && <ol class="run">{items.map((r) => <li class:list={[r.gate && "gate"]}><b>{r.title}</b><span>{r.text}</span></li>)}</ol>}
           {shows === "journal" && <div class="cards lead">{latest.map((e) => <JournalCard entry={e} projectName={names.get(e.data.project.id)} />)}</div>}

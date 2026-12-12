@@ -233,7 +233,7 @@ Computers took too much of our day. I want them to give it back.
 | `articles` | the posts in `src/content/articles/` |
 | `projects` | the projects in `src/content/projects/`, stacked by layer |
 | `tech` | the stack in `src/content/tech/`, grouped by kind |
-| `keys` | `items` as a table of keys (`title`) and what they do (`text`), beside the body |
+| `keys` | `items` as a table of keys (`title`) and what they do (`text`), beside the body. Only `keys.md` uses it, and it shows in the footer of every page rather than on the home page |
 
 To add a section, copy a file, give it a new name and `order`, and pick `shows`. Every section but the hero gets a link in the sidebar, named by `label` (or the file name), and lights up while it's on screen. A new kind of section needs a line in `src/pages/index.astro`.
 
