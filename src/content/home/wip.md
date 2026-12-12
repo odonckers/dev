@@ -1,5 +1,6 @@
 ---
 title: What I’m working on
+label: working on
 order: 2
 file: journal/
 shows: journal

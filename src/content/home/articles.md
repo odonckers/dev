@@ -1,5 +1,6 @@
 ---
 title: How I work
+label: how I work
 order: 6
 file: articles/
 shows: articles

@@ -1,5 +1,6 @@
 ---
 title: Nothing leaves without a person
+label: the gate
 order: 5
 file: run.log
 shows: steps

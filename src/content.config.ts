@@ -156,7 +156,7 @@ const now = defineCollection({
     by: z.string().optional(),
     href: z.string().url().optional(),
     since: z.coerce.date(),
-    // Set when finished. The item leaves the home page a month later and stays on /now/.
+    // Set when finished. It stays on the home page, marked finished.
     done: z.coerce.date().optional(),
     draft: z.boolean().default(false),
   }),
@@ -188,6 +188,8 @@ const home = defineCollection({
     actions: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
     // The name the statusline shows while this section is on screen.
     file: z.string().optional(),
+    // The section's short name in the rail. Defaults to the file name.
+    label: z.string().optional(),
     draft: z.boolean().default(false),
   }),
 });

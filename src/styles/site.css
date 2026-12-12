@@ -220,6 +220,10 @@ kbd + kbd { margin-inline-start: 0.2em; }
   -webkit-backdrop-filter: saturate(1.8) blur(20px);
   box-shadow: 0 0 0 1px var(--color-hair), 0 10px 30px -12px var(--shadow-float);
   translate: 0 -50%;
+  /* Clear of the corner above and below, since the rail is centred; it scrolls inside if a screen is shorter still. */
+  max-block-size: calc(100dvh - 2 * (var(--space-sm) + 2.75rem + var(--space-sm)));
+  overflow-y: auto;
+  scrollbar-width: none;
 }
 .rail a { display: flex; align-items: center; gap: var(--space-sm); min-block-size: 2.25rem; padding-inline: var(--space-sm); border-radius: var(--radius); color: var(--color-ink-2); text-decoration: none; transition: background-color var(--dur-short) var(--ease), color var(--dur-short) var(--ease); }
 .rail a:hover { background: var(--color-hair); color: var(--color-ink); text-decoration: none; }
@@ -245,6 +249,20 @@ kbd + kbd { margin-inline-start: 0.2em; }
 }
 .rail ul { display: grid; gap: 2px; list-style: none; }
 .rail-links a { font-size: var(--text-sm); letter-spacing: -0.006em; }
+/* The home page's sections, like a table of contents: text only, shorter rows, and a rust tick on the one in view. */
+.rail-sections a { position: relative; min-block-size: 1.75rem; font-size: var(--text-sm); letter-spacing: -0.006em; color: var(--color-ink-3); }
+.rail-sections a::before { content: ""; position: absolute; inset-inline-start: 0; inset-block: 0.45rem; inline-size: 2px; border-radius: 1px; background: var(--color-accent); opacity: 0; transition: opacity var(--dur-short) var(--ease); }
+.rail-sections a[aria-current="location"] { color: var(--color-ink); font-weight: 600; }
+.rail-sections a[aria-current="location"]::before { opacity: 1; }
+.rail > * { flex: none; }
+/* On a short screen the rail hangs from the top instead, so it can use the height above the corner. */
+@media (min-width: 60rem) and (max-height: 52rem) {
+  .rail { gap: var(--space-2xs); inset-block-start: var(--space-sm); translate: none; max-block-size: calc(100dvh - 3 * var(--space-sm) - 2.75rem - var(--space-sm)); }
+  .rail-sections a { min-block-size: 1.5rem; }
+  .rail-links a, .rail .elsewhere a { min-block-size: 2rem; }
+}
+/* Pages of their own sit under a hairline, apart from the sections above. */
+.rail .rail-links { padding-block-start: var(--space-xs); border-block-start: 1px solid var(--color-hair); }
 /* Nav icons: drawn on a 32-unit grid, shown at 16px (ICONS.md). */
 .rail .icon svg { display: block; inline-size: 16px; block-size: 16px; }
 /* X and GitHub: marks only, after a hairline, so they read as ways to reach Owen rather than places on the site. */
@@ -260,7 +278,7 @@ kbd + kbd { margin-inline-start: 0.2em; }
 }
 /* On a phone and a small tablet the rail waits behind the corner's menu button. */
 @media (max-width: 59.99rem) {
-  .rail { inset-block-start: auto; inset-block-end: calc(var(--space-sm) + 2.75rem + var(--space-sm)); inset-inline-start: var(--space-sm); translate: none; }
+  .rail { inset-block-start: auto; inset-block-end: calc(var(--space-sm) + 2.75rem + var(--space-sm)); inset-inline-start: var(--space-sm); translate: none; max-block-size: calc(100dvh - 3 * var(--space-sm) - 2.75rem - var(--space-sm)); }
   /* Hidden only once the script that opens it has run, so without it the rail stays in view. */
   .js .rail { visibility: hidden; opacity: 0; transform: translateY(6px) scale(0.98); transform-origin: bottom left; transition: opacity var(--dur-short) var(--ease), transform var(--dur-short) var(--ease-out), visibility 0s var(--dur-short); background: var(--color-sheet); box-shadow: 0 0 0 1px var(--color-hair), 0 30px 80px var(--shadow-lift); }
   .js.rail-open .rail { visibility: visible; opacity: 1; transform: none; transition: opacity var(--dur-short) var(--ease), transform var(--dur-short) var(--ease-out); }
@@ -319,13 +337,12 @@ main[data-file="README.md"] > .section > .wrap > :is(.eyebrow, h2, .say, .action
 main[data-file="README.md"] > .section > .wrap > h2 { max-inline-size: 20ch; }
 .section > .wrap > .eyebrow + h2 { margin-block-start: var(--space-sm); }
 .section > .wrap > * + * { margin-block-start: var(--space-lg); }
-.section > .wrap > :is(.bets, .run, .posts, .bench, .keys, .values, .threads, .now, .stack-of, .techs, .jobs, .cards) { margin-block-start: var(--space-2xl); }
+.section > .wrap > :is(.bets, .run, .posts, .bench, .keys, .values, .now, .stack-of, .techs, .jobs, .cards) { margin-block-start: var(--space-2xl); }
 .section > .wrap > .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-sm) var(--space-xl); margin-block-start: var(--space-xl); }
 .intro { max-inline-size: 52ch; font-size: var(--text-lead); line-height: 1.38; color: var(--color-ink-2); }
 .say > * { max-inline-size: 48ch; margin-inline: auto; }
 .say > * + * { margin-block-start: var(--space-md); }
 .say > :first-child { font-size: var(--text-lead); line-height: 1.38; color: var(--color-ink-2); }
-.aside { font-family: var(--font-mono); font-size: var(--text-sm); color: var(--color-ink-3); }
 
 /* Tiles: the one surface. Grey on white, white on grey, no border, no shadow. */
 .tile, .bets li, .sheet, .card, .pager a, .group, .values li, .run li { background: var(--tile, var(--color-tile)); border-radius: var(--radius-lg); }
@@ -355,24 +372,19 @@ main[data-file="README.md"] > .section > .wrap > h2 { max-inline-size: 20ch; }
 }
 
 /* Grouped lists: rows in one rounded tile, hairlines inset, a chevron at the end. */
-.posts, .threads { list-style: none; border-radius: var(--radius-lg); background: var(--tile, var(--color-tile)); overflow: hidden; }
-.posts li + li, .threads li + li { box-shadow: inset 0 1px 0 var(--color-hair); }
-.posts a, .threads a { position: relative; display: grid; gap: var(--space-2xs) var(--space-xl); padding: var(--space-lg);
+.posts { list-style: none; border-radius: var(--radius-lg); background: var(--tile, var(--color-tile)); overflow: hidden; }
+.posts li + li { box-shadow: inset 0 1px 0 var(--color-hair); }
+.posts a { position: relative; display: grid; gap: var(--space-2xs) var(--space-xl); padding: var(--space-lg);
   padding-inline-end: calc(var(--space-lg) + 1.5rem); color: inherit; text-decoration: none; transition: background-color var(--dur-short) var(--ease); }
-.posts a::after, .threads a::after { content: "›"; position: absolute; inset-inline-end: var(--space-lg); inset-block-start: 50%; translate: 0 -50%; font-size: 1.5rem; line-height: 1; color: var(--color-ink-3); transition: translate var(--dur-short) var(--ease); }
-.posts a:hover, .threads a:hover { background: var(--color-tile-2); }
-.posts a:hover::after, .threads a:hover::after { translate: 3px -50%; }
+.posts a::after { content: "›"; position: absolute; inset-inline-end: var(--space-lg); inset-block-start: 50%; translate: 0 -50%; font-size: 1.5rem; line-height: 1; color: var(--color-ink-3); transition: translate var(--dur-short) var(--ease); }
+.posts a:hover { background: var(--color-tile-2); }
+.posts a:hover::after { translate: 3px -50%; }
 .posts a { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: baseline; }
 .posts h3 { font-size: 1.25rem; }
 .posts p { color: var(--color-ink-2); font-size: var(--text-sm); }
 .posts .lesson { grid-column: 2; font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-ink-3); }
 @media (max-width: 48rem) { .posts a { grid-template-columns: minmax(0, 1fr); } .posts .lesson { grid-column: 1; } }
 
-.threads a { grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) minmax(0, 3fr); align-items: baseline; }
-.threads .who { font-weight: 600; font-size: 1.1875rem; letter-spacing: -0.015em; }
-.threads .when { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-ink-3); text-align: end; }
-.threads .quiet { color: var(--color-ink-3); }
-@media (max-width: 56rem) { .threads a { grid-template-columns: minmax(0, 1fr); } .threads .when { text-align: start; } }
 
 /* Projects: tiles on a bench, the first two wide. */
 .bench { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-md); }
