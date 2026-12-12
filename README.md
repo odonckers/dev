@@ -24,7 +24,7 @@ npm run dev        # http://localhost:4321/, drafts included
 | Projects | `src/content/projects/` | home, `/projects/` |
 | Reading and studying | `src/content/now/` | home, `/now/` |
 | Values | `src/content/values/` | home |
-| Writing | `src/content/writing/` | home, `/writing/`, `/rss.xml` |
+| Articles | `src/content/articles/` | home, `/articles/`, `/rss.xml` |
 | Home page sections | `src/content/home/` | home: every heading, intro, list and button |
 
 A file with `draft: true` shows in `npm run dev` and stays off the live site.

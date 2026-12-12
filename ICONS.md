@@ -18,7 +18,7 @@ Owen asked for sharp icons that match the monospace type and the Vim feel, on th
 
 ## Where they show
 
-The main nav in the header, beside the label: journal `notebook`, now `clock`, writing `page`, projects `tiles`, stack `layers`. Beside Owen's name, after a short rule, X and GitHub show their own marks with no label, as ways to reach Owen rather than places on the site.
+The main nav in the header, beside the label: journal `notebook`, now `clock`, articles `page`, projects `tiles`, stack `layers`. Beside Owen's name, after a short rule, X and GitHub show their own marks with no label, as ways to reach Owen rather than places on the site.
 
 ## Brand marks
 
@@ -27,7 +27,7 @@ Stack items and the X and GitHub links show the brand's official mark from Simpl
 ## Decisions
 
 - The viewBox is twice the display size, against the skill's default, so the set keeps the favicon's 32 grid and stroke of 3. At 1× the half-unit edges soften; at 2× they are exact.
-- Icons on project cards, the writing list, journal cards and page heads were tried in PR 14 and dropped: Owen didn't like the look.
+- Icons on project cards, the articles list, journal cards and page heads were tried in PR 14 and dropped: Owen didn't like the look.
 - No fillable body: the nav never fills an icon.
 
 ## Neighbors

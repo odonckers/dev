@@ -1,11 +1,12 @@
 ---
 import { render } from "astro:content";
-import { techByKind } from "../lib";
+import { techByKind, orgs } from "../lib";
 import { url } from "../site";
 import Icon from "./Icon.astro";
 // Services, tools and languages, grouped by kind. Brief shows names only; full adds how Owen uses each.
 interface Props { brief?: boolean }
 const { brief = false } = Astro.props;
+const orgName = new Map((await orgs()).map((o) => [o.id, o.data.name]));
 const groups = await Promise.all(
   (await techByKind()).map(async (g) => ({
     ...g,
@@ -26,7 +27,7 @@ const groups = await Promise.all(
               <h4><a class="named" href={url(`/stack/${t.tech.id}/`)}>{t.tech.data.logo && <Icon logo={t.tech.data.logo} />}{t.tech.data.name}</a></h4>
               <div class="how"><t.Content /></div>
               {t.projects.length > 0 && <p class="used">in {t.projects.map((p, i) => <>{i > 0 && ", "}<a href={url(`/projects/${p.id}/`)}>{p.data.name}</a></>)}</p>}
-              {t.work.length > 0 && <p class="used">at {[...new Set(t.work.map((r) => r.data.org))].join(", ")}</p>}
+              {t.work.length > 0 && <p class="used">at {[...new Set(t.work.map((r) => orgName.get(r.data.org.id)))].join(", ")}</p>}
             </li>
           ))}
         </ul>

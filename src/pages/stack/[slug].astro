@@ -4,14 +4,15 @@ import Base from "../../layouts/Base.astro";
 import JournalCard from "../../components/JournalCard.astro";
 import Icon from "../../components/Icon.astro";
 import PostList from "../../components/PostList.astro";
-import { techs, KINDS, month } from "../../lib";
+import { techs, KINDS, month, orgs } from "../../lib";
 import { url } from "../../site";
 
 export async function getStaticPaths() {
   return (await techs()).map((t) => ({ params: { slug: t.tech.id }, props: t }));
 }
-const { tech, projects, journal, writing, work } = Astro.props;
+const { tech, projects, journal, articles, work } = Astro.props;
 const d = tech.data;
+const orgName = new Map((await orgs()).map((o) => [o.id, o.data.name]));
 const { Content } = await render(tech);
 const kind = KINDS[d.kind].toLowerCase().replace(/s$/, "");
 ---
@@ -33,13 +34,13 @@ const kind = KINDS[d.kind].toLowerCase().replace(/s$/, "");
     {work.length > 0 && (
       <section class="project-log" aria-labelledby="r-t" data-file={`stack/${tech.id}/work`}>
         <h2 id="r-t">Work</h2>
-        <ul class="uses">{work.map((r) => <li><a href={url(`/#work-${r.id}`)}>{r.data.title}</a> <span>{r.data.org}, {month(r.data.start)} to {r.data.end ? month(r.data.end) : "now"}</span></li>)}</ul>
+        <ul class="uses">{work.map((r) => <li><a href={url(`/#work-${r.id}`)}>{r.data.title}</a> <span>{orgName.get(r.data.org.id)}, {month(r.data.start)} to {r.data.end ? month(r.data.end) : "now"}</span></li>)}</ul>
       </section>
     )}
-    {writing.length > 0 && (
-      <section class="project-log" aria-labelledby="w-t" data-file={`stack/${tech.id}/writing`}>
-        <h2 id="w-t">Writing</h2>
-        <PostList items={writing} brief />
+    {articles.length > 0 && (
+      <section class="project-log" aria-labelledby="w-t" data-file={`stack/${tech.id}/articles`}>
+        <h2 id="w-t">Articles</h2>
+        <PostList items={articles} brief />
       </section>
     )}
     {journal.length > 0 && (

@@ -29,7 +29,7 @@ const cardDescription = card?.description ?? description;
 const nav = [
   { href: url("/journal/"), label: "journal", icon: "notebook" },
   { href: url("/now/"), label: "now", icon: "clock" },
-  { href: url("/writing/"), label: "writing", icon: "page" },
+  { href: url("/articles/"), label: "articles", icon: "page" },
   { href: url("/projects/"), label: "projects", icon: "tiles" },
   { href: url("/stack/"), label: "stack", icon: "layers" },
 ];
@@ -41,14 +41,14 @@ const elsewhere = [
 // Targets the command line can open with :e, built from the Markdown collections.
 const targets = Object.fromEntries([
   ["home", url("/")],
-  ["writing", url("/writing/")],
+  ["articles", url("/articles/")],
   ["projects", url("/projects/")],
   ["stack", url("/stack/")],
   ["now", url("/now/")],
   ["journal", url("/journal/")],
   ["values", `${url("/")}#values`],
   ["work", `${url("/")}#work`],
-  ...(await posts()).map((p) => [p.id, url(`/writing/${p.id}/`)]),
+  ...(await posts()).map((p) => [p.id, url(`/articles/${p.id}/`)]),
   ...(await projects()).map((p) => [p.id, url(`/projects/${p.id}/`)]),
   ...(await orgs()).map((o) => [o.id, url(`/orgs/${o.id}/`)]),
   ...(await getCollection("tech")).map((t) => [t.id, url(`/stack/${t.id}/`)]),
@@ -78,7 +78,7 @@ const targets = Object.fromEntries([
     <meta name="theme-color" content="#161616" media="(prefers-color-scheme: dark)" />
     <script is:inline>document.documentElement.classList.add("js");</script>
     <link rel="icon" href={url("/favicon.svg")} type="image/svg+xml" />
-    <link rel="alternate" type="application/rss+xml" title="Writing" href={url("/rss.xml")} />
+    <link rel="alternate" type="application/rss+xml" title="Articles" href={url("/rss.xml")} />
     <link rel="alternate" type="application/rss+xml" title="Journal" href={url("/journal.xml")} />
   </head>
   <body>
@@ -113,7 +113,7 @@ const targets = Object.fromEntries([
             <li><a href={site.github}>github.com/odonckers</a></li>
             <li><a href={site.x}>x.com/thedonckerino</a></li>
             <li><a href={url("/journal.xml")}>journal rss</a></li>
-            <li><a href={url("/rss.xml")}>writing rss</a></li>
+            <li><a href={url("/rss.xml")}>articles rss</a></li>
           </ul>
         </nav>
         <p class="colophon">© 2026 Owen Donckers. <a href="https://github.com/odonckers/dev">Source on GitHub</a>.</p>
@@ -137,7 +137,7 @@ const targets = Object.fromEntries([
         <label for="cmd">:</label>
         <input id="cmd" name="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" list="cmd-list" />
         <datalist id="cmd-list">
-          {["help", "now", "journal", "writing", "projects", "stack", "home", "q", ...Object.keys(targets).map((t) => `e ${t}`)].map((c) => <option value={c} />)}
+          {["help", "now", "journal", "articles", "projects", "stack", "home", "q", ...Object.keys(targets).map((t) => `e ${t}`)].map((c) => <option value={c} />)}
         </datalist>
       </form>
       <p class="complete">Try <code>help</code>, <code>e journal</code>, <code>e redline</code> or <code>q</code>. Tab completes.</p>

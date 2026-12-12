@@ -27,7 +27,7 @@ const empty: Record<string, boolean> = {
   journal: latest.length === 0,
   now: current.length === 0 && recent.length === 0,
   values: allValues.length === 0,
-  writing: allPosts.length === 0,
+  articles: allPosts.length === 0,
   projects: allProjects.length === 0,
   work: allWork.length === 0,
 };
@@ -90,7 +90,7 @@ const href = (h: string) => (h.startsWith("/") ? url(h) : h);
           {shows === "journal" && <div class="cards lead">{latest.map((e) => <JournalCard entry={e} projectName={names.get(e.data.project.id)} />)}</div>}
           {shows === "now" && <NowList items={current} finished={recent} />}
           {shows === "values" && <ValueList items={allValues} />}
-          {shows === "writing" && <PostList items={allPosts} brief />}
+          {shows === "articles" && <PostList items={allPosts} brief />}
           {shows === "projects" && <><Layers brief /><OrgList /></>}
           {shows === "work" && <WorkList />}
           {shows === "tech" && <TechList brief />}

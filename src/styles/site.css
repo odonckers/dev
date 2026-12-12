@@ -448,11 +448,15 @@ main[data-file="README.md"] > .section > .wrap > h2 { max-inline-size: 20ch; }
 .job-org > ol > li.current::before { background: var(--color-accent); }
 .jobs .head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2xs) var(--space-md); }
 .jobs h4 { font-size: 1.0625rem; letter-spacing: -0.011em; }
-.jobs h4 span { font-weight: 400; color: var(--color-ink-3); }
+.job-org h3 a { color: inherit; }
+.job-org h3 a:hover { color: var(--color-accent); }
+.jobs .products { font-weight: 500; }
+.jobs .products span { color: var(--color-ink-3); }
 .jobs .when { font: 400 var(--text-sm) / 1.4 var(--font-mono); color: var(--color-ink-3); }
 .jobs .how { display: grid; gap: var(--space-sm); color: var(--color-ink-2); max-width: 62ch; }
-.jobs .stories { list-style: none; display: grid; gap: var(--space-2xs); }
-.jobs .stories a::before { content: "writing/ "; font: 400 var(--text-xs) / 1 var(--font-mono); color: var(--color-ink-3); }
+.jobs .stories { max-width: 62ch; margin-block: var(--space-xs); }
+.jobs .stories a { grid-template-columns: minmax(0, 1fr); padding-inline-end: calc(var(--space-lg) * 2.5); }
+.jobs .stories h5 { margin: 0; font-size: 1.0625rem; letter-spacing: -0.011em; }
 .jobs .tech-links { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-ink-3); }
 .techs .how, .techs .used { color: var(--color-ink-2); font-size: var(--text-sm); }
 .techs .used { font-family: var(--font-mono); font-size: var(--text-xs); }
