@@ -2,6 +2,9 @@
 title: Senior full stack developer
 org: Watchtower
 start: 2024-10-01
+milestones:
+  - date: 2026-03-01
+    text: Took on observability, with Datadog and OpenTelemetry.
 stack: [dotnet, duende-identityserver, openid-connect, razor, angular, kubernetes, datadog, opentelemetry]
 ---
 

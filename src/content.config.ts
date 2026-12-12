@@ -76,6 +76,8 @@ const work = defineCollection({
     end: z.coerce.date().optional(),
     // Slugs from src/content/tech/ the role used.
     stack: z.array(reference("tech")).default([]),
+    // Turning points within the role, each its own small mark on the timeline.
+    milestones: z.array(z.object({ date: z.coerce.date(), text: z.string() })).default([]),
     draft: z.boolean().default(false),
   }).refine((d) => !d.end || d.end > d.start, { message: "a role ends after it starts", path: ["end"] }),
 });

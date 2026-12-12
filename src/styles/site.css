@@ -436,15 +436,21 @@ main[data-file="README.md"] > .section > .wrap > h2 { max-inline-size: 20ch; }
 .techs ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: var(--space-lg) var(--space-xl); }
 .techs li { display: grid; align-content: start; gap: var(--space-xs); }
 .techs h4 { font-size: 1.0625rem; letter-spacing: -0.011em; }
-.jobs { list-style: none; display: grid; gap: var(--space-md); }
-.jobs > li { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: var(--space-sm) var(--space-2xl); padding: var(--space-lg); border-radius: var(--radius-lg); background: var(--tile, var(--color-tile)); }
+/* Work, as a timeline: a rule down the left, a dot per role and per milestone, the latest at the top. */
+.jobs { --rail: 2.25rem; list-style: none; position: relative; display: grid; gap: var(--space-lg); padding-inline-start: var(--rail); }
+.jobs::before { content: ""; position: absolute; inset-block: 0.5rem 0.5rem; inset-inline-start: calc(0.375rem - 1px); width: 2px; border-radius: 1px; background: var(--color-rule); }
+.jobs > li { position: relative; display: grid; gap: var(--space-sm); }
+.jobs > li::before { content: ""; position: absolute; inset-block-start: 0.3rem; inset-inline-start: calc(var(--rail) * -1); width: 0.75rem; height: 0.75rem; border-radius: 50%; background: var(--color-ink-3); }
+.jobs > li.current::before { background: var(--color-accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-accent) 22%, transparent); }
+.jobs > li.mark::before { inset-inline-start: calc(var(--rail) * -1 + 0.1875rem); width: 0.375rem; height: 0.375rem; inset-block-start: 0.45rem; }
 .jobs .when { font: 400 var(--text-sm) / 1.4 var(--font-mono); color: var(--color-ink-3); }
-.jobs .role { display: grid; align-content: start; gap: var(--space-xs); }
+.jobs .mark p:not(.when) { color: var(--color-ink-2); }
+.jobs .role { display: grid; align-content: start; gap: var(--space-xs); padding: var(--space-lg); border-radius: var(--radius-lg); background: var(--tile, var(--color-tile)); }
 .jobs h3 { font-size: 1.0625rem; letter-spacing: -0.011em; }
 .jobs .org { color: var(--color-ink-2); font-size: var(--text-sm); }
 .jobs .how { display: grid; gap: var(--space-sm); color: var(--color-ink-2); }
 .jobs .tech-links { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-ink-3); }
-@media (max-width: 40rem) { .jobs > li { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 40rem) { .jobs { --rail: 1.75rem; } }
 .techs .how, .techs .used { color: var(--color-ink-2); font-size: var(--text-sm); }
 .techs .used { font-family: var(--font-mono); font-size: var(--text-xs); }
 .uses { list-style: none; display: grid; gap: var(--space-md); margin-block-start: var(--space-md); }

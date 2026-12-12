@@ -2,19 +2,32 @@
 import { render, type CollectionEntry } from "astro:content";
 import TechLinks from "./TechLinks.astro";
 import { month, iso } from "../lib";
-// Roles Owen has held, newest first: dates on the left, the role and what he did on the right.
+// Roles Owen has held, as a timeline: one card per role and one small mark per milestone, the latest at the top.
 interface Props { items: CollectionEntry<"work">[] }
-const roles = await Promise.all(Astro.props.items.map(async (r) => ({ r, Content: (await render(r)).Content })));
+type Point =
+  | { kind: "role"; at: Date; r: CollectionEntry<"work">; Content: Awaited<ReturnType<typeof render>>["Content"] }
+  | { kind: "mark"; at: Date; text: string };
+const points: Point[] = (
+  await Promise.all(Astro.props.items.map(async (r): Promise<Point[]> => [
+    { kind: "role", at: r.data.start, r, Content: (await render(r)).Content },
+    ...r.data.milestones.map((m) => ({ kind: "mark" as const, at: m.date, text: m.text })),
+  ]))
+).flat().sort((a, b) => b.at.getTime() - a.at.getTime());
 ---
 <ol class="jobs">
-  {roles.map(({ r, Content }) => (
-    <li>
-      <p class="when"><time datetime={iso(r.data.start)}>{month(r.data.start)}</time> to {r.data.end ? <time datetime={iso(r.data.end)}>{month(r.data.end)}</time> : "now"}</p>
+  {points.map((p) => p.kind === "mark" ? (
+    <li class="mark">
+      <p class="when"><time datetime={iso(p.at)}>{month(p.at)}</time></p>
+      <p>{p.text}</p>
+    </li>
+  ) : (
+    <li class:list={[!p.r.data.end && "current"]}>
+      <p class="when"><time datetime={iso(p.r.data.start)}>{month(p.r.data.start)}</time> to {p.r.data.end ? <time datetime={iso(p.r.data.end)}>{month(p.r.data.end)}</time> : "now"}</p>
       <div class="role">
-        <h3>{r.data.title}</h3>
-        <p class="org">{r.data.org}</p>
-        <div class="how"><Content /></div>
-        <TechLinks stack={r.data.stack} />
+        <h3>{p.r.data.title}</h3>
+        <p class="org">{p.r.data.org}</p>
+        <div class="how"><p.Content /></div>
+        <TechLinks stack={p.r.data.stack} />
       </div>
     </li>
   ))}
