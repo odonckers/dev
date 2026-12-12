@@ -12,6 +12,8 @@ const writing = defineCollection({
     topics: z.array(z.string()).default([]),
     // Slugs from src/content/tech/ the story involved.
     stack: z.array(reference("tech")).default([]),
+    // Roles from src/content/work/ the story comes out of. The role lists it on the timeline.
+    work: z.array(reference("work")).default([]),
     // The one-line takeaway, set apart at the end of the post and on the index.
     lesson: z.string().optional(),
     order: z.number().default(100),
@@ -65,19 +67,20 @@ const orgs = defineCollection({
     }).refine((d) => !d.cover || d.coverAlt, { message: "a cover needs coverAlt", path: ["coverAlt"] }),
 });
 
-// Jobs Owen has held, one file per role in src/content/work/. The body says what the role was and what he did.
+// Roles Owen has held, one file per role in src/content/work/. Roles in one org that overlap in time draw as
+// parallel lanes on the timeline. The body says what the role is.
 const work = defineCollection({
   loader: glob({ pattern: "*.md", base: "./src/content/work" }),
   schema: z.object({
     title: z.string(),
+    // The job title behind it, when the role is a team or discipline rather than a title.
+    position: z.string().optional(),
     org: z.string(),
     start: z.coerce.date(),
     // Left out while Owen still holds the role.
     end: z.coerce.date().optional(),
     // Slugs from src/content/tech/ the role used.
     stack: z.array(reference("tech")).default([]),
-    // Turning points within the role, each its own small mark on the timeline.
-    milestones: z.array(z.object({ date: z.coerce.date(), text: z.string() })).default([]),
     draft: z.boolean().default(false),
   }).refine((d) => !d.end || d.end > d.start, { message: "a role ends after it starts", path: ["end"] }),
 });

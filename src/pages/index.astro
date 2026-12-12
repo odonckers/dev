@@ -92,7 +92,7 @@ const href = (h: string) => (h.startsWith("/") ? url(h) : h);
           {shows === "values" && <ValueList items={allValues} />}
           {shows === "writing" && <PostList items={allPosts} brief />}
           {shows === "projects" && <><Layers brief /><OrgList /></>}
-          {shows === "work" && <WorkList items={allWork} />}
+          {shows === "work" && <WorkList />}
           {shows === "tech" && <TechList brief />}
           {actions.length > 0 && (
             <p class="actions">{actions.map((a) => <a class="more" href={href(a.href)}>{a.label}</a>)}</p>

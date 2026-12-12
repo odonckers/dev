@@ -5,6 +5,7 @@ import Pager from "../../components/Pager.astro";
 import { posts } from "../../lib";
 import { url } from "../../site";
 import TechLinks from "../../components/TechLinks.astro";
+import { getEntries } from "astro:content";
 
 export async function getStaticPaths() {
   const all = await posts();
@@ -13,6 +14,7 @@ export async function getStaticPaths() {
 
 const { post, next } = Astro.props;
 const { Content } = await render(post);
+const roles = await getEntries(post.data.work);
 const date = post.data.published.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
 ---
 <Base title={post.data.title} description={post.data.summary} file={`writing/${post.id}.md`}>
@@ -22,6 +24,7 @@ const date = post.data.published.toLocaleDateString("en-US", { year: "numeric", 
       <h1 id="t">{post.data.title}</h1>
       <p class="summary">{post.data.summary}</p>
       <p class="meta"><time datetime={post.data.published.toISOString().slice(0, 10)}>{date}</time>, {post.data.topics.join(", ").toLowerCase()}</p>
+      {roles.length > 0 && <p class="meta">from {roles.map((r, i) => <>{i > 0 && ", "}<a href={url(`/#work-${r.id}`)}>{r.data.title}</a> at {r.data.org}</>)}</p>}
       <TechLinks stack={post.data.stack} class="meta" />
     </header>
     <div class="prose"><Content /></div>

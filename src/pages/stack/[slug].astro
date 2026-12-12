@@ -33,7 +33,7 @@ const kind = KINDS[d.kind].toLowerCase().replace(/s$/, "");
     {work.length > 0 && (
       <section class="project-log" aria-labelledby="r-t" data-file={`stack/${tech.id}/work`}>
         <h2 id="r-t">Work</h2>
-        <ul class="uses">{work.map((r) => <li><a href={url("/#work")}>{r.data.title}</a> <span>{r.data.org}, {month(r.data.start)} to {r.data.end ? month(r.data.end) : "now"}</span></li>)}</ul>
+        <ul class="uses">{work.map((r) => <li><a href={url(`/#work-${r.id}`)}>{r.data.title}</a> <span>{r.data.org}, {month(r.data.start)} to {r.data.end ? month(r.data.end) : "now"}</span></li>)}</ul>
       </section>
     )}
     {writing.length > 0 && (

@@ -436,21 +436,32 @@ main[data-file="README.md"] > .section > .wrap > h2 { max-inline-size: 20ch; }
 .techs ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: var(--space-lg) var(--space-xl); }
 .techs li { display: grid; align-content: start; gap: var(--space-xs); }
 .techs h4 { font-size: 1.0625rem; letter-spacing: -0.011em; }
-/* Work, as a timeline: a rule down the left, a dot per role and per milestone, the latest at the top. */
-.jobs { --rail: 2.25rem; list-style: none; position: relative; display: grid; gap: var(--space-lg); padding-inline-start: var(--rail); }
-.jobs::before { content: ""; position: absolute; inset-block: 0.5rem 0.5rem; inset-inline-start: calc(0.375rem - 1px); width: 2px; border-radius: 1px; background: var(--color-rule); }
-.jobs > li { position: relative; display: grid; gap: var(--space-sm); }
-.jobs > li::before { content: ""; position: absolute; inset-block-start: 0.3rem; inset-inline-start: calc(var(--rail) * -1); width: 0.75rem; height: 0.75rem; border-radius: 50%; background: var(--color-ink-3); }
-.jobs > li.current::before { background: var(--color-accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-accent) 22%, transparent); }
-.jobs > li.mark::before { inset-inline-start: calc(var(--rail) * -1 + 0.1875rem); width: 0.375rem; height: 0.375rem; inset-block-start: 0.45rem; }
+/* Work, as a timeline, latest at the top. Each org is a block; roles held at the same time run in parallel lanes
+   down the left: a dot where a role starts, a line up to where it ends, rust for roles still going. */
+.jobs { display: grid; gap: var(--space-2xl); }
+.job-org { --lane: 1.5rem; display: grid; gap: var(--space-lg); }
+.job-org > header { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-xs) var(--space-md); }
+.job-org h3 { font-size: 1.375rem; }
+.job-org > ol { list-style: none; }
+.job-org > ol > li { display: grid; grid-template-columns: calc(var(--lanes) * var(--lane)) minmax(0, 1fr); column-gap: var(--space-md); }
+.job-org > ol > li > .entry { display: grid; gap: var(--space-sm); padding-block-end: var(--space-lg); }
+.job-org > ol > li:last-child > .entry { padding-block-end: 0; }
+.lanes { display: grid; grid-template-columns: repeat(var(--lanes), var(--lane)); }
+.lanes span { position: relative; }
+.lanes :is(.through, .start-up)::before { content: ""; position: absolute; inset-inline-start: calc(50% - 1px); width: 2px; background: var(--color-rule); }
+.lanes .through::before { inset-block: 0; }
+.lanes .start-up::before { inset-block: 0 auto; height: 0.7rem; }
+.lanes :is(.start, .start-up)::after { content: ""; position: absolute; inset-block-start: 0.3rem; inset-inline-start: calc(50% - 0.375rem); width: 0.75rem; height: 0.75rem; border-radius: 50%; background: var(--color-ink-3); }
+.job-org li.current .lanes :is(.start, .start-up)::after { background: var(--color-accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-accent) 22%, transparent); }
 .jobs .when { font: 400 var(--text-sm) / 1.4 var(--font-mono); color: var(--color-ink-3); }
-.jobs .mark p:not(.when) { color: var(--color-ink-2); }
 .jobs .role { display: grid; align-content: start; gap: var(--space-xs); padding: var(--space-lg); border-radius: var(--radius-lg); background: var(--tile, var(--color-tile)); }
-.jobs h3 { font-size: 1.0625rem; letter-spacing: -0.011em; }
+.jobs h4 { font-size: 1.0625rem; letter-spacing: -0.011em; }
 .jobs .org { color: var(--color-ink-2); font-size: var(--text-sm); }
 .jobs .how { display: grid; gap: var(--space-sm); color: var(--color-ink-2); }
+.jobs .stories { list-style: none; display: grid; gap: var(--space-2xs); margin-block: var(--space-xs); }
+.jobs .stories a::before { content: "writing/ "; font: 400 var(--text-xs) / 1 var(--font-mono); color: var(--color-ink-3); }
 .jobs .tech-links { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-ink-3); }
-@media (max-width: 40rem) { .jobs { --rail: 1.75rem; } }
+@media (max-width: 40rem) { .job-org { --lane: 1.125rem; } .job-org > ol > li { column-gap: var(--space-sm); } }
 .techs .how, .techs .used { color: var(--color-ink-2); font-size: var(--text-sm); }
 .techs .used { font-family: var(--font-mono); font-size: var(--text-xs); }
 .uses { list-style: none; display: grid; gap: var(--space-md); margin-block-start: var(--space-md); }
