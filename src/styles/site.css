@@ -528,10 +528,7 @@ main[data-file="README.md"] > .section > .wrap > h2 { max-inline-size: 20ch; }
 .quit { padding-block: var(--space-xl) var(--space-lg); background: var(--color-paper-2); text-align: center; }
 /* The keys close every page, above :q. */
 .keys-foot { --tile: var(--color-tile-band); padding-block-end: var(--space-xl); }
-.keys-foot h2 { font-size: var(--text-h3); }
 .keys-foot .say, .keys-foot .say p { font-size: var(--text-body); line-height: 1.5; }
-.keys-foot .eyebrow + h2 { margin-block-start: var(--space-sm); }
-.keys-foot .keys { margin-block-start: var(--space-lg); }
 .quit .cmd { font: 700 clamp(2.5rem, 1.75rem + 3vw, 4rem) / 1 var(--font-mono); letter-spacing: -0.04em; }
 .quit .cmd::after { content: ""; display: inline-block; inline-size: 0.5em; block-size: 0.8em; margin-inline-start: 0.06em; vertical-align: -0.04em; border-radius: 3px; background: var(--color-action); }
 .quit .wrap > p:not(.cmd, .colophon) { margin: var(--space-md) auto 0; max-inline-size: 48ch; font-size: var(--text-body); line-height: 1.38; color: var(--color-ink-2); }

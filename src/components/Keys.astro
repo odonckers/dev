@@ -7,13 +7,9 @@ const Content = keys ? (await render(keys)).Content : null;
 {keys && Content && (
   <section class="keys-foot" id="keys" aria-labelledby="keys-title" data-file={keys.data.file ?? "keys.md"}>
     <div class="wrap">
-      <p class="eyebrow" aria-hidden="true">~/{keys.data.file ?? "keys.md"}</p>
-      <h2 id="keys-title">{keys.data.title}</h2>
+      <h2 id="keys-title" class="visually-hidden">{keys.data.title}</h2>
       <div class="keys">
-        <div>
-          <div class="say"><Content /></div>
-          <p><button class="btn ghost" type="button" data-open-cmd>Open the command line</button></p>
-        </div>
+        <div class="say"><Content /></div>
         <table>
           <caption class="visually-hidden">Keys this page answers to</caption>
           <tbody>
