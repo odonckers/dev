@@ -65,6 +65,21 @@ const orgs = defineCollection({
     }).refine((d) => !d.cover || d.coverAlt, { message: "a cover needs coverAlt", path: ["coverAlt"] }),
 });
 
+// Jobs Owen has held, one file per role in src/content/work/. The body says what the role was and what he did.
+const work = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/work" }),
+  schema: z.object({
+    title: z.string(),
+    org: z.string(),
+    start: z.coerce.date(),
+    // Left out while Owen still holds the role.
+    end: z.coerce.date().optional(),
+    // Slugs from src/content/tech/ the role used.
+    stack: z.array(reference("tech")).default([]),
+    draft: z.boolean().default(false),
+  }).refine((d) => !d.end || d.end > d.start, { message: "a role ends after it starts", path: ["end"] }),
+});
+
 // Things Owen builds. One Markdown file per project in src/content/projects/.
 const projects = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/projects" }),
@@ -158,7 +173,7 @@ const home = defineCollection({
   schema: z.object({
     title: z.string(),
     order: z.number(),
-    shows: z.enum(["hero", "text", "points", "steps", "journal", "now", "values", "writing", "projects", "tech", "keys"]).default("text"),
+    shows: z.enum(["hero", "text", "points", "steps", "journal", "now", "values", "writing", "projects", "tech", "work", "keys"]).default("text"),
     // For points, steps and keys: the rows themselves. `gate` marks the step a person must approve.
     items: z.array(z.object({ title: z.string(), text: z.string().default(""), gate: z.boolean().default(false) })).default([]),
     // Buttons under the section. A path like /journal/ or an anchor like #build.
@@ -169,4 +184,4 @@ const home = defineCollection({
   }),
 });
 
-export const collections = { orgs, layers, tech, writing, projects, journal, now, values, home };
+export const collections = { orgs, work, layers, tech, writing, projects, journal, now, values, home };

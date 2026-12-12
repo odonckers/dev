@@ -1,0 +1,21 @@
+---
+import { render, type CollectionEntry } from "astro:content";
+import TechLinks from "./TechLinks.astro";
+import { month, iso } from "../lib";
+// Roles Owen has held, newest first: dates on the left, the role and what he did on the right.
+interface Props { items: CollectionEntry<"work">[] }
+const roles = await Promise.all(Astro.props.items.map(async (r) => ({ r, Content: (await render(r)).Content })));
+---
+<ol class="jobs">
+  {roles.map(({ r, Content }) => (
+    <li>
+      <p class="when"><time datetime={iso(r.data.start)}>{month(r.data.start)}</time> to {r.data.end ? <time datetime={iso(r.data.end)}>{month(r.data.end)}</time> : "now"}</p>
+      <div class="role">
+        <h3>{r.data.title}</h3>
+        <p class="org">{r.data.org}</p>
+        <div class="how"><Content /></div>
+        <TechLinks stack={r.data.stack} />
+      </div>
+    </li>
+  ))}
+</ol>

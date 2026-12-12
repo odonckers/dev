@@ -26,6 +26,7 @@ const groups = await Promise.all(
               <h4><a class="named" href={url(`/stack/${t.tech.id}/`)}>{t.tech.data.logo && <Icon logo={t.tech.data.logo} />}{t.tech.data.name}</a></h4>
               <div class="how"><t.Content /></div>
               {t.projects.length > 0 && <p class="used">in {t.projects.map((p, i) => <>{i > 0 && ", "}<a href={url(`/projects/${p.id}/`)}>{p.data.name}</a></>)}</p>}
+              {t.work.length > 0 && <p class="used">at {[...new Set(t.work.map((r) => r.data.org))].join(", ")}</p>}
             </li>
           ))}
         </ul>

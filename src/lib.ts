@@ -16,6 +16,11 @@ export async function orgs(): Promise<CollectionEntry<"orgs">[]> {
   return (await getCollection("orgs", visible)).sort((a, b) => a.data.order - b.data.order);
 }
 
+/** Roles Owen has held, the current one first. */
+export async function work(): Promise<CollectionEntry<"work">[]> {
+  return (await getCollection("work", visible)).sort((a, b) => (b.data.end?.getTime() ?? Infinity) - (a.data.end?.getTime() ?? Infinity) || b.data.start.getTime() - a.data.start.getTime());
+}
+
 /** Where a project's updates are read: its org's blog page for it, if it has one. */
 export function postsOf(project: CollectionEntry<"projects">, org?: CollectionEntry<"orgs">): string | undefined {
   return org?.data.projectPages && `${org.data.projectPages}${project.id}/`;
@@ -25,11 +30,11 @@ export const KINDS = { service: "Services", tool: "Tools", language: "Languages"
 
 /** Every tech entry, in order, with the projects, write-ups and stories that list it. */
 export async function techs() {
-  const [all, ps, js, ws] = await Promise.all([getCollection("tech"), projects(), journal(), posts()]);
+  const [all, ps, js, ws, rs] = await Promise.all([getCollection("tech"), projects(), journal(), posts(), work()]);
   const uses = <T extends { data: { stack: { id: string }[] } }>(items: T[], id: string) => items.filter((e) => e.data.stack.some((s) => s.id === id));
   return all
     .sort((a, b) => a.data.order - b.data.order || a.data.name.localeCompare(b.data.name))
-    .map((t) => ({ tech: t, projects: uses(ps, t.id), journal: uses(js, t.id), writing: uses(ws, t.id) }));
+    .map((t) => ({ tech: t, projects: uses(ps, t.id), journal: uses(js, t.id), writing: uses(ws, t.id), work: uses(rs, t.id) }));
 }
 
 /** Tech entries grouped by kind, services first. */

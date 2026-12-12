@@ -6,16 +6,18 @@ import PostList from "../components/PostList.astro";
 import OrgList from "../components/OrgList.astro";
 import Layers from "../components/Layers.astro";
 import TechList from "../components/TechList.astro";
+import WorkList from "../components/WorkList.astro";
 import JournalCard from "../components/JournalCard.astro";
 import NowList from "../components/NowList.astro";
 import ValueList from "../components/ValueList.astro";
-import { posts, projects, journal, nowItems, values, homeSections, day, iso } from "../lib";
+import { posts, projects, journal, nowItems, values, work, homeSections, day, iso } from "../lib";
 import { url } from "../site";
 
 // Every section's words live in src/content/home/. This page only decides how each kind is drawn.
 const allPosts = await posts();
 const allProjects = await projects();
 const allValues = await values();
+const allWork = await work();
 const latest = (await journal()).slice(0, 3);
 const names = new Map(allProjects.map((p) => [p.id, p.data.name]));
 const { current, recent } = await nowItems();
@@ -27,6 +29,7 @@ const empty: Record<string, boolean> = {
   values: allValues.length === 0,
   writing: allPosts.length === 0,
   projects: allProjects.length === 0,
+  work: allWork.length === 0,
 };
 const sections = await Promise.all(
   (await homeSections())
@@ -89,6 +92,7 @@ const href = (h: string) => (h.startsWith("/") ? url(h) : h);
           {shows === "values" && <ValueList items={allValues} />}
           {shows === "writing" && <PostList items={allPosts} brief />}
           {shows === "projects" && <><Layers brief /><OrgList /></>}
+          {shows === "work" && <WorkList items={allWork} />}
           {shows === "tech" && <TechList brief />}
           {actions.length > 0 && (
             <p class="actions">{actions.map((a) => <a class="more" href={href(a.href)}>{a.label}</a>)}</p>

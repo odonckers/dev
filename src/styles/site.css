@@ -319,7 +319,7 @@ main[data-file="README.md"] > .section > .wrap > :is(.eyebrow, h2, .say, .action
 main[data-file="README.md"] > .section > .wrap > h2 { max-inline-size: 20ch; }
 .section > .wrap > .eyebrow + h2 { margin-block-start: var(--space-sm); }
 .section > .wrap > * + * { margin-block-start: var(--space-lg); }
-.section > .wrap > :is(.bets, .run, .posts, .bench, .keys, .values, .threads, .now, .stack-of, .techs, .cards) { margin-block-start: var(--space-2xl); }
+.section > .wrap > :is(.bets, .run, .posts, .bench, .keys, .values, .threads, .now, .stack-of, .techs, .jobs, .cards) { margin-block-start: var(--space-2xl); }
 .section > .wrap > .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-sm) var(--space-xl); margin-block-start: var(--space-xl); }
 .intro { max-inline-size: 52ch; font-size: var(--text-lead); line-height: 1.38; color: var(--color-ink-2); }
 .say > * { max-inline-size: 48ch; margin-inline: auto; }
@@ -436,6 +436,15 @@ main[data-file="README.md"] > .section > .wrap > h2 { max-inline-size: 20ch; }
 .techs ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: var(--space-lg) var(--space-xl); }
 .techs li { display: grid; align-content: start; gap: var(--space-xs); }
 .techs h4 { font-size: 1.0625rem; letter-spacing: -0.011em; }
+.jobs { list-style: none; display: grid; gap: var(--space-md); }
+.jobs > li { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: var(--space-sm) var(--space-2xl); padding: var(--space-lg); border-radius: var(--radius-lg); background: var(--tile, var(--color-tile)); }
+.jobs .when { font: 400 var(--text-sm) / 1.4 var(--font-mono); color: var(--color-ink-3); }
+.jobs .role { display: grid; align-content: start; gap: var(--space-xs); }
+.jobs h3 { font-size: 1.0625rem; letter-spacing: -0.011em; }
+.jobs .org { color: var(--color-ink-2); font-size: var(--text-sm); }
+.jobs .how { color: var(--color-ink-2); }
+.jobs .tech-links { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-ink-3); }
+@media (max-width: 40rem) { .jobs > li { grid-template-columns: minmax(0, 1fr); } }
 .techs .how, .techs .used { color: var(--color-ink-2); font-size: var(--text-sm); }
 .techs .used { font-family: var(--font-mono); font-size: var(--text-xs); }
 .uses { list-style: none; display: grid; gap: var(--space-md); margin-block-start: var(--space-md); }

@@ -47,6 +47,7 @@ const targets = Object.fromEntries([
   ["now", url("/now/")],
   ["journal", url("/journal/")],
   ["values", `${url("/")}#values`],
+  ["work", `${url("/")}#work`],
   ...(await posts()).map((p) => [p.id, url(`/writing/${p.id}/`)]),
   ...(await projects()).map((p) => [p.id, url(`/projects/${p.id}/`)]),
   ...(await orgs()).map((o) => [o.id, url(`/orgs/${o.id}/`)]),
