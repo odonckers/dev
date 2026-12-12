@@ -21,47 +21,17 @@ export async function work(): Promise<CollectionEntry<"work">[]> {
   return (await getCollection("work", visible)).sort((a, b) => (b.data.end?.getTime() ?? Infinity) - (a.data.end?.getTime() ?? Infinity) || b.data.start.getTime() - a.data.start.getTime());
 }
 
-/** A lane on the timeline at one row: the row's own role starting, another role running through, or empty. */
-export type Lane = "start" | "start-up" | "through" | "none";
-
-/**
- * Roles grouped by org for the timeline, the latest org first. Within an org, roles that overlap in time take
- * separate lanes, and each row (one role, latest start at the top) says what every lane draws beside it.
- */
+/** Roles grouped by org for the timeline, the latest org first, each org's roles latest first, with their stories. */
 export async function timeline() {
   const [roles, stories] = await Promise.all([work(), posts()]);
-  const active = (r: CollectionEntry<"work">, t: Date) => r.data.start <= t && (!r.data.end || r.data.end > t);
   const orgs = [...new Set(roles.map((r) => r.data.org))];
   return orgs.map((org) => {
-    const mine = roles.filter((r) => r.data.org === org);
-    // Give each role the lowest lane that's free when it starts, oldest first.
-    const lane = new Map<string, number>();
-    // When each lane frees up; null while its role is still going.
-    const laneEnds: (Date | null)[] = [];
-    for (const r of [...mine].sort((a, b) => a.data.start.getTime() - b.data.start.getTime())) {
-      let i = laneEnds.findIndex((end) => end !== null && end <= r.data.start);
-      if (i === -1) i = laneEnds.length;
-      laneEnds[i] = r.data.end ?? null;
-      lane.set(r.id, i);
-    }
-    const lanes = laneEnds.length;
-    const rows = [...mine].sort((a, b) => b.data.start.getTime() - a.data.start.getTime() || lane.get(a.id)! - lane.get(b.id)!);
+    const mine = roles.filter((r) => r.data.org === org).sort((a, b) => b.data.start.getTime() - a.data.start.getTime());
     return {
       org,
       start: new Date(Math.min(...mine.map((r) => r.data.start.getTime()))),
       end: mine.some((r) => !r.data.end) ? undefined : new Date(Math.max(...mine.map((r) => r.data.end!.getTime()))),
-      lanes,
-      rows: rows.map((role, i) => {
-        const draw: Lane[] = Array(lanes).fill("none");
-        rows.forEach((other, j) => {
-          const at = lane.get(other.id)!;
-          // A role's line reaches up while it's still going: to now, or to a later row.
-          const up = !role.data.end || rows.slice(0, i).some((r) => active(role, r.data.start));
-          if (j === i) draw[at] = up ? "start-up" : "start";
-          else if (j > i && active(other, role.data.start)) draw[at] = "through";
-        });
-        return { role, draw, stories: stories.filter((p) => p.data.work.some((w) => w.id === role.id)) };
-      }),
+      rows: mine.map((role) => ({ role, stories: stories.filter((p) => p.data.work.some((w) => w.id === role.id)) })),
     };
   });
 }

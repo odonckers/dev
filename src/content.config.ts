@@ -67,8 +67,8 @@ const orgs = defineCollection({
     }).refine((d) => !d.cover || d.coverAlt, { message: "a cover needs coverAlt", path: ["coverAlt"] }),
 });
 
-// Roles Owen has held, one file per role in src/content/work/. Roles in one org that overlap in time draw as
-// parallel lanes on the timeline. The body says what the role is.
+// Roles Owen has held, one file per role in src/content/work/. Roles can overlap in time. The body says what the
+// role is.
 const work = defineCollection({
   loader: glob({ pattern: "*.md", base: "./src/content/work" }),
   schema: z.object({

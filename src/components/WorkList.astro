@@ -3,8 +3,7 @@ import { render } from "astro:content";
 import TechLinks from "./TechLinks.astro";
 import { timeline, month, iso } from "../lib";
 import { url } from "../site";
-// Roles as a timeline, latest at the top, one block per organization. Roles held at the same time run in parallel
-// lanes down the left; each card lists the stories that come out of it.
+// Roles as a timeline, latest at the top, one block per organization. Each role lists the stories it led to.
 const orgs = await Promise.all(
   (await timeline()).map(async (o) => ({
     ...o,
@@ -15,29 +14,25 @@ const span = (start: Date, end?: Date) => `${month(start)} to ${end ? month(end)
 ---
 <div class="jobs">
   {orgs.map((o) => (
-    <section class="job-org" aria-labelledby={`org-${o.org}`} style={`--lanes: ${o.lanes}`}>
+    <section class="job-org" aria-labelledby={`org-${o.org}`}>
       <header>
         <h3 id={`org-${o.org}`}>{o.org}</h3>
         <p class="when">{span(o.start, o.end)}</p>
       </header>
       <ol>
-        {o.rows.map(({ role, draw, stories, Content }) => (
+        {o.rows.map(({ role, stories, Content }) => (
           <li id={`work-${role.id}`} class:list={[!role.data.end && "current"]}>
-            <div class="lanes" aria-hidden="true">{draw.map((d) => <span class={d} />)}</div>
-            <div class="entry">
+            <div class="head">
+              <h4>{role.data.title}{role.data.position && <span>, {role.data.position}</span>}</h4>
               <p class="when"><time datetime={iso(role.data.start)}>{month(role.data.start)}</time> to {role.data.end ? <time datetime={iso(role.data.end)}>{month(role.data.end)}</time> : "now"}</p>
-              <div class="role">
-                <h4>{role.data.title}</h4>
-                {role.data.position && <p class="org">{role.data.position}</p>}
-                <div class="how"><Content /></div>
-                {stories.length > 0 && (
-                  <ul class="stories" aria-label="Writing">
-                    {stories.map((p) => <li><a href={url(`/writing/${p.id}/`)}>{p.data.title}</a></li>)}
-                  </ul>
-                )}
-                <TechLinks stack={role.data.stack} />
-              </div>
             </div>
+            <div class="how"><Content /></div>
+            {stories.length > 0 && (
+              <ul class="stories" aria-label="Writing">
+                {stories.map((p) => <li><a href={url(`/writing/${p.id}/`)}>{p.data.title}</a></li>)}
+              </ul>
+            )}
+            <TechLinks stack={role.data.stack} />
           </li>
         ))}
       </ol>
