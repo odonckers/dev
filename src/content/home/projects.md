@@ -1,5 +1,6 @@
 ---
 title: What I build, and what it stands on
+label: what I build
 order: 7
 file: projects/
 shows: projects

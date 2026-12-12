@@ -19,6 +19,15 @@ export function startVim() {
 
   const say = (text: string) => { msg.textContent = text; };
 
+  // The rail's section links. On the home page the one for the section in view is marked as you scroll.
+  const railLinks = new Map([...document.querySelectorAll<HTMLAnchorElement>("[data-section]")].map((a) => [a.dataset.section!, a]));
+  const markSection = (id: string | undefined) => {
+    for (const [key, a] of railLinks) {
+      if (key === id) a.setAttribute("aria-current", "location");
+      else a.removeAttribute("aria-current");
+    }
+  };
+
   // Statusline: which "file" is under the reader, and how far down they are.
   const onScroll = () => {
     const max = document.documentElement.scrollHeight - innerHeight;
@@ -28,6 +37,10 @@ export function startVim() {
     let current: HTMLElement | undefined;
     for (const s of sections()) if (s.getBoundingClientRect().top <= mid) current = s;
     fileName.textContent = (current ?? document.querySelector<HTMLElement>("main"))?.dataset.file ?? "";
+    // Past the last section (the footer), the last one stays marked; above the first (the hero), none is.
+    const tracked = sections().filter((s) => railLinks.has(s.id));
+    const inView = y >= max - 2 ? tracked.at(-1) : [...tracked].reverse().find((s) => s.getBoundingClientRect().top <= mid);
+    markSection(inView?.id);
   };
   let ticking = false;
   addEventListener("scroll", () => {
@@ -92,7 +105,7 @@ export function startVim() {
         const hits = Object.keys(targets).filter((k) => k.startsWith(arg));
         if (hits.length) input.value = `${head} ${hits[0]}`;
       } else {
-        const hit = ["help", "now", "journal", "articles", "projects", "stack", "home", "quit"].find((c) => c.startsWith(head));
+        const hit = ["help", "journal", "articles", "projects", "now", "stack", "home", "quit"].find((c) => c.startsWith(head));
         if (hit) input.value = hit;
       }
     }

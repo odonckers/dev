@@ -159,7 +159,7 @@ The words under the heading: what this layer does for the ones above it.
 
 ## Stack: services, tools and languages
 
-One file per thing I work with in `src/content/tech/`. The file name is the slug that projects, write-ups and stories list under `stack`. Each gets a page at `/stack/<slug>/` that lists everything using it.
+One file per thing I work with in `src/content/tech/`. The file name is the slug that projects, write-ups and stories list under `stack`. Each gets a page at `/stack/<slug>/` that lists everything using it, and the home page's stack section lists them all.
 
 ```yaml
 ---
@@ -206,6 +206,7 @@ Every section of the home page is one Markdown file in `src/content/home/`. The 
 ```yaml
 ---
 title: What I’m building toward   # the heading. For the hero, each line of a |- block is its own line
+label: building toward            # optional. The section's name in the sidebar; defaults to the file name
 order: 1
 shows: points                     # what fills the section, below
 file: build.md                    # optional. The file path shown over the section; defaults to <anchor>.md
@@ -234,7 +235,7 @@ Computers took too much of our day. I want them to give it back.
 | `tech` | the stack in `src/content/tech/`, grouped by kind |
 | `keys` | `items` as a table of keys (`title`) and what they do (`text`), beside the body |
 
-To add a section, copy a file, give it a new name and `order`, and pick `shows`. A new kind of section needs a line in `src/pages/index.astro`.
+To add a section, copy a file, give it a new name and `order`, and pick `shows`. Every section but the hero gets a link in the sidebar, named by `label` (or the file name), and lights up while it's on screen. A new kind of section needs a line in `src/pages/index.astro`.
 
 ## How things age
 
@@ -242,7 +243,7 @@ The site rebuilds every day, so ages stay true without a commit.
 
 - A project with no write-up in **30 days** shows as quiet.
 - After **90 days**, or once its latest status is `done`, it leaves the home page. Its write-ups stay on `/journal/` and its project page.
-- A finished book stays on the home page for **30 days**, and on `/now/` for good.
+- A finished book stays on the home page, marked finished.
 
 The numbers live in `src/lib.ts`.
 

@@ -89,6 +89,21 @@ export async function homeSections(): Promise<CollectionEntry<"home">[]> {
   return (await getCollection("home", visible)).sort((a, b) => a.data.order - b.data.order || a.id.localeCompare(b.id));
 }
 
+/** The home sections that show: a section fed by a collection hides while that collection is empty. The page and
+ * the rail both read this, so the rail never links a section that isn't there. */
+export async function shownHomeSections(): Promise<CollectionEntry<"home">[]> {
+  const { current, finished } = await nowItems();
+  const empty: Partial<Record<CollectionEntry<"home">["data"]["shows"], boolean>> = {
+    journal: (await journal()).length === 0,
+    now: current.length === 0 && finished.length === 0,
+    values: (await values()).length === 0,
+    articles: (await posts()).length === 0,
+    projects: (await projects()).length === 0,
+    work: (await work()).length === 0,
+  };
+  return (await homeSections()).filter((s) => !empty[s.data.shows]);
+}
+
 // ---------- freshness ----------
 // Ages count from the build. The deploy workflow rebuilds daily, so they hold without a commit.
 export const builtAt = new Date();

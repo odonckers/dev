@@ -1,5 +1,6 @@
 ---
 title: What I hold to
+label: values
 order: 4
 file: values.md
 shows: values

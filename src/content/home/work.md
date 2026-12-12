@@ -1,5 +1,6 @@
 ---
 title: Where I’ve worked
+label: work history
 order: 7.25
 file: work.md
 shows: work

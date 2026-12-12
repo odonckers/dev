@@ -7,7 +7,7 @@ import "@fontsource-variable/inter/opsz.css";
 import "../styles/site.css";
 import { site, url } from "../site";
 import { getCollection } from "astro:content";
-import { posts, projects, orgs } from "../lib";
+import { posts, projects, orgs, shownHomeSections } from "../lib";
 
 interface Props {
   title?: string;
@@ -26,12 +26,17 @@ const cardPath = path.slice(import.meta.env.BASE_URL.replace(/\/?$/, "/").length
 const cardImage = new URL(url(`/og/${cardPath}.png`), Astro.site).href;
 const cardTitle = card?.title ?? title ?? site.title;
 const cardDescription = card?.description ?? description;
+const home = url("/");
+const onHome = path === home;
+// The home page's sections, in page order. On the home page the one in view lights up as you scroll (src/vim.ts).
+const sections = (await shownHomeSections())
+  .filter((s) => s.data.shows !== "hero")
+  .map((s) => ({ id: s.id, label: s.data.label ?? s.id, href: `${onHome ? "" : home}#${s.id}` }));
+// The areas with pages of their own, under a hairline below the sections.
 const nav = [
   { href: url("/journal/"), label: "journal", icon: "notebook" },
-  { href: url("/now/"), label: "now", icon: "clock" },
   { href: url("/articles/"), label: "articles", icon: "page" },
   { href: url("/projects/"), label: "projects", icon: "tiles" },
-  { href: url("/stack/"), label: "stack", icon: "layers" },
 ];
 // Where to find Owen off the site: icons only, beside his name and apart from the areas above.
 const elsewhere = [
@@ -40,14 +45,11 @@ const elsewhere = [
 ];
 // Targets the command line can open with :e, built from the Markdown collections.
 const targets = Object.fromEntries([
-  ["home", url("/")],
+  ["home", home],
+  ...sections.map((s) => [s.id, `${home}#${s.id}`]),
   ["articles", url("/articles/")],
   ["projects", url("/projects/")],
-  ["stack", url("/stack/")],
-  ["now", url("/now/")],
   ["journal", url("/journal/")],
-  ["values", `${url("/")}#values`],
-  ["work", `${url("/")}#work`],
   ...(await posts()).map((p) => [p.id, url(`/articles/${p.id}/`)]),
   ...(await projects()).map((p) => [p.id, url(`/projects/${p.id}/`)]),
   ...(await orgs()).map((o) => [o.id, url(`/orgs/${o.id}/`)]),
@@ -85,13 +87,16 @@ const targets = Object.fromEntries([
     <a class="skip" href="#main">Skip to main content</a>
     <!-- The site's areas on a rail down the left, centred top to bottom. On a phone it opens from the corner. -->
     <nav class="rail" id="rail" aria-label="Main">
-      <a class="rail-name" href={url("/")} aria-current={path === url("/") ? "page" : undefined}>
+      <a class="rail-name" href={home} aria-current={onHome ? "page" : undefined}>
         <img src={url("/owen.jpg")} alt="" width="160" height="160" decoding="async" />
         <span>owen donckers</span>
       </a>
-      <ul class="rail-links">
+      <ul class="rail-sections" aria-label="On the home page">
+        {sections.map((s) => <li><a href={s.href} data-section={s.id}>{s.label}</a></li>)}
+      </ul>
+      <ul class="rail-links" aria-label="Pages">
         {nav.map((n) => (
-          <li><a href={n.href} aria-current={path.startsWith(n.href) ? "page" : undefined}><Icon name={n.icon} /><span>{n.label}</span></a></li>
+          <li><a href={n.href} aria-current={path.startsWith(n.href) ? "page" : undefined}><span>{n.label}</span><Icon name={n.icon} /></a></li>
         ))}
       </ul>
       <ul class="elsewhere" aria-label="Elsewhere">

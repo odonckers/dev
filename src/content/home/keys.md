@@ -1,5 +1,6 @@
 ---
 title: Built for the keyboard
+label: keys
 order: 8
 file: keys.md
 shows: keys

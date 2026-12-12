@@ -1,5 +1,6 @@
 ---
 title: What I’m building toward
+label: building toward
 order: 1
 file: build.md
 shows: points
