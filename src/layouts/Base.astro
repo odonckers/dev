@@ -96,7 +96,7 @@ const targets = Object.fromEntries([
       </ul>
       <ul class="rail-links" aria-label="Pages">
         {nav.map((n) => (
-          <li><a href={n.href} aria-current={path.startsWith(n.href) ? "page" : undefined}><Icon name={n.icon} /><span>{n.label}</span></a></li>
+          <li><a href={n.href} aria-current={path.startsWith(n.href) ? "page" : undefined}><span>{n.label}</span><Icon name={n.icon} /></a></li>
         ))}
       </ul>
       <ul class="elsewhere" aria-label="Elsewhere">
