@@ -101,7 +101,7 @@ export async function shownHomeSections(): Promise<CollectionEntry<"home">[]> {
     projects: (await projects()).length === 0,
     work: (await work()).length === 0,
   };
-  // The keys close every page in the footer (src/components/Keys.astro), so they aren't a home section.
+  // The keys live in the footer of every page (src/layouts/Base.astro), so they aren't a home section.
   return (await homeSections()).filter((s) => s.data.shows !== "keys" && !empty[s.data.shows]);
 }
 

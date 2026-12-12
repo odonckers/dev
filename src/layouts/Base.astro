@@ -1,13 +1,12 @@
 ---
 import Icon from "../components/Icon.astro";
 import Me from "../components/Me.astro";
-import Keys from "../components/Keys.astro";
 import "@fontsource/commit-mono/400.css";
 import "@fontsource/commit-mono/700.css";
 import "@fontsource-variable/inter/opsz.css";
 import "../styles/site.css";
 import { site, url } from "../site";
-import { getCollection } from "astro:content";
+import { getCollection, getEntry, render } from "astro:content";
 import { posts, projects, orgs, shownHomeSections } from "../lib";
 
 interface Props {
@@ -28,6 +27,9 @@ const cardImage = new URL(url(`/og/${cardPath}.png`), Astro.site).href;
 const cardTitle = card?.title ?? title ?? site.title;
 const cardDescription = card?.description ?? description;
 const home = url("/");
+// The keys the site answers to, from src/content/home/keys.md: its words open the footer, its table sits beside them.
+const keys = await getEntry("home", "keys");
+const KeysSay = keys ? (await render(keys)).Content : null;
 const onHome = path === home;
 // The home page's sections, in page order. On the home page the one in view lights up as you scroll (src/vim.ts).
 const sections = (await shownHomeSections())
@@ -111,22 +113,34 @@ const targets = Object.fromEntries([
       <slot />
     </main>
     <footer class="quit">
-      <Keys />
-      <div class="wrap" data-file=":q">
-        <p class="cmd" aria-hidden="true">:q</p>
-        <h2 class="visually-hidden">Contact</h2>
-        <p>Close the laptop. Call someone you like. Then, if you have work for an agent, write to me.</p>
-        <nav aria-label="Elsewhere">
-          <ul>
-            <li><a href={site.github}>github.com/odonckers</a></li>
-            <li><a href={site.x}>x.com/thedonckerino</a></li>
-            <li><a href={site.linkedin}>linkedin</a></li>
-            <li><a href={url("/journal.xml")}>journal rss</a></li>
-            <li><a href={url("/rss.xml")}>articles rss</a></li>
-          </ul>
-        </nav>
-        <p class="colophon">© 2026 Owen Donckers. <a href="https://github.com/odonckers/dev">Source on GitHub</a>.</p>
+      <div class="wrap foot">
+        <div class="foot-main" data-file=":q">
+          <p class="cmd" aria-hidden="true">:q</p>
+          <h2 class="visually-hidden">Contact</h2>
+          {KeysSay && <div class="say"><KeysSay /></div>}
+          <nav aria-label="Elsewhere">
+            <ul>
+              <li><a href={site.github}>github.com/odonckers</a></li>
+              <li><a href={site.x}>x.com/thedonckerino</a></li>
+              <li><a href={site.linkedin}>linkedin</a></li>
+              <li><a href={url("/journal.xml")}>journal rss</a></li>
+              <li><a href={url("/rss.xml")}>articles rss</a></li>
+            </ul>
+          </nav>
+        </div>
+        {keys && (
+          <section class="keys" id="keys" aria-labelledby="keys-title" data-file={keys.data.file ?? "keys.md"}>
+            <h2 id="keys-title" class="visually-hidden">{keys.data.title}</h2>
+            <table>
+              <caption class="visually-hidden">Keys this page answers to</caption>
+              <tbody>
+                {keys.data.items.map((k) => <tr><th scope="row"><kbd>{k.title}</kbd></th><td>{k.text}</td></tr>)}
+              </tbody>
+            </table>
+          </section>
+        )}
       </div>
+      <p class="colophon wrap">© 2026 Owen Donckers. <a href="https://github.com/odonckers/dev">Source on GitHub</a>.</p>
     </footer>
 
     <!-- The corner: how far down the page you are, and the command line. -->

@@ -1,7 +1,7 @@
 ---
 title: Where I’ve worked
 label: work history
-order: 7.25
+order: 7.75
 file: work.md
 shows: work
 ---

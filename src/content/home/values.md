@@ -6,4 +6,4 @@ file: values.md
 shows: values
 ---
 
-The rules I design by. Most came out of the stories further down.
+The rules I design by. Most came out of the stories in my [articles](/articles/).
