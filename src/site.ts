@@ -6,6 +6,7 @@ export const site = {
     "I build agentic automation and software that's a joy to use, so people spend less time at screens and more time with each other.",
   github: "https://github.com/odonckers",
   x: "https://x.com/thedonckerino",
+  linkedin: "https://www.linkedin.com/in/owen-donckers-23b1461bb/",
 };
 
 /** Prefix an internal path with the deploy base, so links work at "/" or under a subpath. */
