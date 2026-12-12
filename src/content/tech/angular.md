@@ -5,4 +5,4 @@ href: https://angular.dev
 logo: angular
 ---
 
-The front end of the login I work on at my day job.
+The front end of the login at Watchtower.

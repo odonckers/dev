@@ -5,4 +5,4 @@ file: work.md
 shows: work
 ---
 
-My day job, since 2022. Most of it now is sign-in, the libraries under it, and seeing what it all does in production.
+Sign-in, the libraries under it, and observability, for a large app made of many services.

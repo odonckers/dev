@@ -5,4 +5,4 @@ href: https://opentelemetry.io
 logo: opentelemetry
 ---
 
-Our standard for traces, metrics and logs at my day job, so the services aren't tied to one vendor.
+The standard for traces, metrics and logs at Watchtower, so the services aren’t tied to one vendor.

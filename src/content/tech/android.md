@@ -5,4 +5,4 @@ href: https://developer.android.com
 logo: android
 ---
 
-My first two years at Watchtower, as an Android developer.
+Android apps at Watchtower.
