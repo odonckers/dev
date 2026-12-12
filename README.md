@@ -22,7 +22,6 @@ npm run dev        # http://localhost:4321/, drafts included
 | --- | --- | --- |
 | Journal write-ups | `src/content/journal/<date>-<project>/index.md` | home, `/journal/`, each project page, `/journal.xml` |
 | Projects | `src/content/projects/` | home, `/projects/` |
-| Reading and studying | `src/content/now/` | home |
 | Values | `src/content/values/` | home |
 | Articles | `src/content/articles/` | home, `/articles/`, `/rss.xml` |
 | Home page sections | `src/content/home/` | home: every heading, intro, list and button |

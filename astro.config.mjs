@@ -15,8 +15,8 @@ export default defineConfig({
     syntaxHighlight: { type: "shiki", excludeLangs: ["mermaid", "math"] },
   },
   // The short log became the journal on 2026-12-05.
-  // /now/ and /stack/ became home sections on 2026-12-12.
-  redirects: { "/log/": "/journal/", "/writing/": "/articles/", "/writing/[slug]": "/articles/[slug]", "/now/": "/#now", "/stack/": "/#stack" },
+  // /stack/ became a home section on 2026-12-12; /now/ was retired.
+  redirects: { "/log/": "/journal/", "/writing/": "/articles/", "/writing/[slug]": "/articles/[slug]", "/now/": "/", "/stack/": "/#stack" },
   // A link-preview card for every page, drawn after the build.
   integrations: [cards()],
 });
