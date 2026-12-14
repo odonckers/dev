@@ -1,0 +1,12 @@
+@font-face{font-family:Inter;src:url(../../node_modules/@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:Mono;src:url(../../node_modules/@fontsource/commit-mono/files/commit-mono-latin-400-normal.woff2) format("woff2")}
+*{box-sizing:border-box;margin:0}
+html,body{width:1500px;height:500px;overflow:hidden}
+body{font-family:Inter;font-optical-sizing:auto;letter-spacing:-0.011em;position:relative}
+.light{--paper:#f2f2f0;--tile:#e8e8e6;--band:#f7f7f5;--ink:#333331;--ink2:#4f4f4d;--ink3:#696967;--rule:#cdcdcb;--acc:#b3402e}
+.dark{--paper:#161616;--tile:#262626;--band:#1d1d1d;--ink:#d6d2cc;--ink2:#b5b1ab;--ink3:#8f8c88;--rule:#4b4a48;--acc:#e66543}
+body{background:var(--paper);color:var(--ink)}
+.mono{font-family:Mono;letter-spacing:0}
+.cur{display:inline-block;width:.5em;height:.12em;background:var(--acc);border-radius:2px;vertical-align:baseline;margin-left:.08em}
+.block{display:inline-block;width:.55em;height:.9em;background:var(--acc);border-radius:3px;vertical-align:-.08em;margin-left:.06em}
+.url{position:absolute;right:64px;bottom:56px;font-size:22px;color:var(--ink3)}

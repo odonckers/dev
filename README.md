@@ -28,7 +28,7 @@ npm run dev        # http://localhost:4321/, drafts included
 
 A file with `draft: true` shows in `npm run dev` and stays off the live site.
 
-My [GitHub profile](https://github.com/odonckers) is built from the same files: the hero, the latest five write-ups, the projects and the values. [`scripts/profile.mjs`](scripts/profile.mjs) prints it, and [odonckers/odonckers](https://github.com/odonckers/odonckers) runs that every few hours and commits the result. Change the profile here, never there.
+My [GitHub profile](https://github.com/odonckers) is built from the same files: the X cover image, the hero, the latest five write-ups, the projects and the values. [`scripts/profile.mjs`](scripts/profile.mjs) prints it, and [odonckers/odonckers](https://github.com/odonckers/odonckers) runs that every few hours and commits the result. Change the profile here, never there.
 
 ## The end-of-day routine
 
