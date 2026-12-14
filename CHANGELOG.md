@@ -6,6 +6,7 @@ Generated from Conventional Commits.
 
 ### Fixes
 
+- **profile:** the GitHub profile builds again: it broke when the home page lost its “working on” and “What I build” sections, so those two headings now live in the script; Watchtower's Login and Documents stay out of its project list, as on the site
 - **layout:** headings sit close to what they label: a project's Journal heading no longer touches its card, month headings on `/journal/` sit 24px over their cards, and a diagram under a write-up heading starts at the same 16px as text; project pages start their Journal 64px after the body, not 96px
 - **layout:** a journal card on a project page keeps its own summary size instead of taking the page's lead size
 
