@@ -12,6 +12,7 @@ Generated from Conventional Commits.
 
 ### Features
 
+- **social:** the four covers at LinkedIn's banner size, 1584×396, in `social/linkedin-cover/`; `social/render.mjs` renders every cover at its own size
 - **social:** four X cover images in Calmshell, 1500×500 HTML saved as 3000×1000 PNGs, in `social/x-cover/` with a script that renders them; the one in use is served at `/social/x-cover.png` and heads the GitHub profile README
 - **home:** drops the “working on” and “What I build” sections, which the journal and projects pages cover; the footer is one band: `:q`, the keyboard words (in place of “Close the laptop…”) and the links on the left, the keys table on the right, at about 40% of its old height on desktop
 - **nav:** a LinkedIn link beside X and GitHub in the sidebar and footer; its mark comes from Simple Icons 13.21.0, the last release that had it

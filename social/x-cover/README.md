@@ -1,6 +1,6 @@
 # X cover
 
-Header images for the X profile, in Calmshell (`docs/calmshell.md`): the site's fonts, colours and rust cursor. Each is 1500×500 HTML, saved as a 3000×1000 PNG. X's profile photo covers the bottom-left corner, so nothing sits there.
+Header images for the X profile, in Calmshell (`docs/calmshell.md`): the site's fonts, colours and rust cursor. Each is 1500×500 HTML (the same four at LinkedIn's size are in `../linkedin-cover/`), saved as a 3000×1000 PNG. X's profile photo covers the bottom-left corner, so nothing sits there.
 
 | File | What it shows | Scheme |
 | --- | --- | --- |
@@ -14,6 +14,6 @@ Header images for the X profile, in Calmshell (`docs/calmshell.md`): the site's 
 To change one, edit its HTML (shared styles in `base.css`), then:
 
 ```sh
-node social/x-cover/render.mjs
+node social/render.mjs   # renders the LinkedIn covers too
 cp social/x-cover/a.png public/social/x-cover.png   # if a changed
 ```
