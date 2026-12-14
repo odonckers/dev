@@ -1,0 +1,16 @@
+<html><head><link rel=stylesheet href=base.css><style>
+.mark{position:absolute;left:150px;top:70px;width:260px;height:260px}
+.keys{position:absolute;right:96px;top:50%;transform:translateY(-50%);display:grid;grid-template-columns:auto auto;column-gap:44px;row-gap:22px;font-size:26px}
+.keys kbd{font-family:Mono;color:var(--ink);background:var(--tile);border:1px solid var(--rule);border-radius:10px;padding:6px 14px;justify-self:end}
+.keys span{color:var(--ink3);align-self:center}
+.mid{position:absolute;left:480px;top:50%;transform:translateY(-50%);width:1px;height:300px;background:var(--rule)}
+</style></head><body class=dark>
+<svg class=mark viewBox="0 0 32 32"><path d="M8 10l6 6-6 6" fill="none" stroke="#d6d2cc" stroke-width="3" stroke-linecap="square"/><rect fill="#e66543" x="16.5" y="19" width="8" height="3.5" rx="0.5"/></svg>
+<div class=mid></div>
+<div class=keys>
+<kbd>j / k</kbd><span>next or previous section</span>
+<kbd>gg / G</kbd><span>top or bottom of the page</span>
+<kbd>:e journal</kbd><span>what I worked on each day, and why</span>
+<kbd>:q</kbd><span>log off</span>
+</div>
+<p class="url mono">odonckers.dev</p></body></html>

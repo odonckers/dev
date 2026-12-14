@@ -3,7 +3,7 @@
 //
 //   npm run profile > ../odonckers/README.md
 //
-// The profile is a snippet of the site, so it says nothing the site doesn't: a hello and the intro, the values,
+// The profile is a snippet of the site, so it says nothing the site doesn't: the X cover (social/x-cover), a hello and the intro, the values,
 // the projects and the latest journal write-ups. Drafts stay out. odonckers/odonckers runs this on a
 // schedule and commits the result, so edit the Markdown here, never the profile README.
 import { readdirSync, readFileSync, existsSync } from "node:fs";
@@ -44,8 +44,13 @@ const live = new Map(projects.map((p) => [p.id, p]));
 const values = collection("values").sort(byOrder);
 // Projects by layer, the ground first. A project that names no layer is one of the projects.
 const layers = collection("layers").sort((a, b) => a.data.level - b.data.level || byOrder(a, b));
+// Projects at an employer show with the work history on the site, not in the layers, so they stay out here too.
+const employers = new Set(collection("orgs").filter((o) => o.data.relation === "employer").map((o) => o.id));
 const layered = layers
-  .map((l) => ({ layer: l, items: projects.filter((p) => (p.data.layer ?? "projects") === l.id) }))
+  .map((l) => ({
+    layer: l,
+    items: projects.filter((p) => !employers.has(p.data.org) && (p.data.layer ?? "projects") === l.id),
+  }))
   .filter((g) => g.items.length > 0);
 const tech = collection("tech").sort((a, b) => a.data.name.localeCompare(b.data.name));
 const journal = collection("journal")
@@ -62,17 +67,20 @@ const project = (p) => {
 const out = [
   "<!-- Built from odonckers/dev (src/content) by scripts/profile.mjs. Edit the site's Markdown, not this file. -->",
   "",
+  `![Computers took too much of our day. I want them to give it back.](${SITE}/social/x-cover.png)`,
+  "",
   "# Hi, I'm Owen",
   "",
   oneLine(home.hero.body),
   "",
-  `## ${home.wip.data.title}`,
+  // The home page no longer has journal or projects sections, so these two headings live here.
+  "## What I’m working on",
   "",
   ...journal.map((e) => `- ${date(e.data.date)} · [${e.data.title}](${SITE}/journal/${e.id}/) (${live.get(e.data.project).data.name})`),
   "",
   `[Read the journal](${SITE}/journal/)`,
   "",
-  `## ${home.projects.data.title}`,
+  "## What I build, and what it stands on",
   "",
   ...layered.flatMap(({ layer, items }) => [`**${layer.data.title}** · ${oneLine(layer.body)}`, "", ...items.map(project), ""]),
   `## ${home.stack.data.title}`,
