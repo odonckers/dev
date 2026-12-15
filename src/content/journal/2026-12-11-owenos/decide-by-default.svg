@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 36 768 228" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="decide-title decide-desc" id="decide-by-default-root">
+        <title id="decide-title">Who makes the call</title>
+        <desc id="decide-desc">An agent hits a choice mid-task and asks whether only Owen can make it: sending, spending, deleting, releasing, posting, signing in, hands-on work, or a fact only he knows. If yes, it asks him one question with options, recommended first; an ask left unanswered resolves to the recommendation after 7 days, or is parked after 14 if it can't be undone. If no, the agent decides, saves a Decision row with why and how to undo it, and the evening review lists it under Decided for you, where Owen can reverse it.</desc>
+        <defs>
+      <style>#decide-by-default-root { --color-paper:   #f2f2f0;
+      --color-ink:     #333331;
+      --color-muted:   #4f4f4d;
+      --color-accent:  #b3402e;
+      --font-sans:     'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+      --font-serif:    'Commit Mono', ui-monospace, monospace;
+      --font-mono:     'Commit Mono', ui-monospace, monospace; }
+      #decide-by-default-root { font-family: var(--font-sans); color: var(--color-ink); }
+      #decide-by-default-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#decide-by-default-root .diagram-container { overflow-x: visible; }
+}</style>
+          <marker id="decide-by-default-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f4f4d"/></marker>
+        </defs>
+        <rect y="36" width="768" height="228" fill="#f2f2f0"/>
+        <path d="M162 144 H196" fill="none" stroke="#4f4f4d" stroke-width="1" marker-end="url(#decide-by-default-arrow)"/>
+        <path d="M338 132 H356 V80 H372" fill="none" stroke="#4f4f4d" stroke-width="1" marker-end="url(#decide-by-default-arrow)"/>
+        <path d="M338 156 H356 V208 H372" fill="none" stroke="#4f4f4d" stroke-width="1" marker-end="url(#decide-by-default-arrow)"/>
+        <path d="M514 80 H590" fill="none" stroke="#4f4f4d" stroke-width="1" marker-end="url(#decide-by-default-arrow)"/>
+        <path d="M514 208 H590" fill="none" stroke="#4f4f4d" stroke-width="1" marker-end="url(#decide-by-default-arrow)"/>
+        <path d="M669 232 V244 H444 V234" fill="none" stroke="#4f4f4d" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#decide-by-default-arrow)"/>
+        <text x="362" y="118" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="start">yes</text>
+        <text x="362" y="180" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="start">no</text>
+        <text x="556" y="258" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">I undo by saying so</text>
+        <text x="92" y="110" fill="#696967" font-size="8" font-weight="500" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">ANY AGENT</text>
+        <rect x="22" y="120" width="140" height="48" rx="6" fill="#f2f2f0"/>
+        <rect x="22" y="120" width="140" height="48" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+        <text x="92" y="142" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">A choice comes up</text>
+        <text x="92" y="156" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">mid-task</text>
+        <text x="268" y="110" fill="#696967" font-size="8" font-weight="500" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">THE TEST</text>
+        <rect x="198" y="120" width="140" height="48" rx="6" fill="#f2f2f0"/>
+        <rect x="198" y="120" width="140" height="48" rx="6" fill="#ecdcd6" stroke="#b3402e" stroke-width="1.2"/>
+        <text x="268" y="142" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Only I can?</text>
+        <text x="268" y="156" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">send, spend, sign in…</text>
+        <rect x="374" y="56" width="140" height="48" rx="6" fill="#f2f2f0"/>
+        <rect x="374" y="56" width="140" height="48" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+        <text x="444" y="78" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Ask me</text>
+        <text x="444" y="92" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">one question, options</text>
+        <rect x="592" y="56" width="154" height="48" rx="6" fill="#f2f2f0"/>
+        <rect x="592" y="56" width="154" height="48" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+        <text x="669" y="78" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Left unanswered</text>
+        <text x="669" y="92" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">7 days: pick wins</text>
+        <rect x="374" y="184" width="140" height="48" rx="6" fill="#f2f2f0"/>
+        <rect x="374" y="184" width="140" height="48" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+        <text x="444" y="206" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Decide</text>
+        <text x="444" y="220" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">recommended option</text>
+        <rect x="592" y="184" width="154" height="48" rx="6" fill="#f2f2f0"/>
+        <rect x="592" y="184" width="154" height="48" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+        <text x="669" y="206" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Decision row</text>
+        <text x="669" y="220" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">why, and how to undo</text>
+      </svg>
