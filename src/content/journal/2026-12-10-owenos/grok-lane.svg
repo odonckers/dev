@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 36 768 228" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="grok-lane-title grok-lane-desc" id="grok-lane-root">
+        <title id="grok-lane-title">A second coordinator joins OwenOS</title>
+        <desc id="grok-lane-desc">The shared rules, the schema and the how-to page, feed a new Grok coordinator. It starts in shadow, proposing until Owen promotes it. Then it writes only three things: its own task rows, its own documents, and Fix rows for Owen. Fix rows go back to Owen, who changes the rules.</desc>
+        <defs>
+      <style>#grok-lane-root { --color-paper:   #f2f2f0;
+      --color-ink:     #333331;
+      --color-muted:   #4f4f4d;
+      --color-accent:  #b3402e;
+      --font-sans:     'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+      --font-serif:    'Commit Mono', ui-monospace, monospace;
+      --font-mono:     'Commit Mono', ui-monospace, monospace; }
+      #grok-lane-root { font-family: var(--font-sans); color: var(--color-ink); }
+      #grok-lane-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#grok-lane-root .diagram-container { overflow-x: visible; }
+}</style>
+          <marker id="grok-lane-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f4f4d"/></marker>
+          <marker id="grok-lane-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#b3402e"/></marker>
+        </defs>
+        <rect y="36" width="768" height="228" fill="#f2f2f0"/>
+        <path d="M162 144 H196" fill="none" stroke="#4f4f4d" stroke-width="1" marker-end="url(#grok-lane-arrow)"/>
+        <path d="M338 144 H372" fill="none" stroke="#4f4f4d" stroke-width="1" marker-end="url(#grok-lane-arrow)"/>
+        <path d="M514 132 H553 V80 H590" fill="none" stroke="#4f4f4d" stroke-width="1" marker-end="url(#grok-lane-arrow)"/>
+        <path d="M514 144 H590" fill="none" stroke="#4f4f4d" stroke-width="1" marker-end="url(#grok-lane-arrow)"/>
+        <path d="M514 156 H553 V208 H590" fill="none" stroke="#4f4f4d" stroke-width="1" marker-end="url(#grok-lane-arrow)"/>
+        <path d="M669 232 V252 H92 V170" fill="none" stroke="#4f4f4d" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#grok-lane-arrow)"/>
+        <text x="380" y="244" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">I change the rules</text>
+        <text x="92" y="110" fill="#696967" font-size="8" font-weight="500" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">EVERY AGENT</text>
+        <rect x="22" y="120" width="140" height="48" rx="6" fill="#f2f2f0"/>
+        <rect x="22" y="120" width="140" height="48" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+        <text x="92" y="142" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Shared rules</text>
+        <text x="92" y="156" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">schema and how-to</text>
+        <text x="268" y="110" fill="#696967" font-size="8" font-weight="500" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">NEW</text>
+        <rect x="198" y="120" width="140" height="48" rx="6" fill="#f2f2f0"/>
+        <rect x="198" y="120" width="140" height="48" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+        <text x="268" y="142" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Grok coordinator</text>
+        <text x="268" y="156" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">reads, never reshapes</text>
+        <text x="444" y="110" fill="#696967" font-size="8" font-weight="500" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">FIRST</text>
+        <rect x="374" y="120" width="140" height="48" rx="6" fill="#f2f2f0"/>
+        <rect x="374" y="120" width="140" height="48" rx="6" fill="#ecdcd6" stroke="#b3402e" stroke-width="1.2"/>
+        <text x="444" y="142" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Shadow</text>
+        <text x="444" y="156" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">proposes until promoted</text>
+        <rect x="592" y="56" width="154" height="48" rx="6" fill="#f2f2f0"/>
+        <rect x="592" y="56" width="154" height="48" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+        <text x="669" y="78" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Its own tasks</text>
+        <text x="669" y="92" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">one row per job</text>
+        <rect x="592" y="120" width="154" height="48" rx="6" fill="#f2f2f0"/>
+        <rect x="592" y="120" width="154" height="48" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+        <text x="669" y="142" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Its own documents</text>
+        <text x="669" y="156" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">outputs it made</text>
+        <rect x="592" y="184" width="154" height="48" rx="6" fill="#f2f2f0"/>
+        <rect x="592" y="184" width="154" height="48" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+        <text x="669" y="206" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Fix rows</text>
+        <text x="669" y="220" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">a gap, filed for me</text>
+      </svg>
