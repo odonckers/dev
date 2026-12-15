@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 40 768 424" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="home-title home-desc" id="home-sections-root">
+        <title id="home-title">The home page before and after</title>
+        <desc id="home-desc">Two columns. Before, the home page had ten sections: hi, building toward, working on, reading, values, run log, how I work, what I build, stack and keys. After, it has hi, building toward, values, stack and a new work history section. Working on, how I work and what I build were dropped because the journal, articles and projects pages already cover them; reading and the run log were removed; keys moved into a footer on every page.</desc>
+        <defs>
+      <style>#home-sections-root { --color-paper:   #f2f2f0;
+      --color-ink:     #333331;
+      --color-muted:   #4f4f4d;
+      --color-accent:  #b3402e;
+      --font-sans:     'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+      --font-serif:    'Commit Mono', ui-monospace, monospace;
+      --font-mono:     'Commit Mono', ui-monospace, monospace; }
+      #home-sections-root { font-family: var(--font-sans); color: var(--color-ink); }
+      #home-sections-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#home-sections-root .diagram-container { overflow-x: visible; }
+}</style>
+          <marker id="home-sections-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f4f4d"/></marker>
+          <marker id="home-sections-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#b3402e"/></marker>
+        </defs>
+        <rect y="40" width="768" height="424" fill="#f2f2f0"/>
+        <polyline points="318,98.0 384.0,98.0 384.0,98.0 448,98.0" fill="none" stroke="#4f4f4d" stroke-width="1" marker-end="url(#home-sections-arrow)"/>
+        <polyline points="318,134.0 384.0,134.0 384.0,134.0 448,134.0" fill="none" stroke="#4f4f4d" stroke-width="1" marker-end="url(#home-sections-arrow)"/>
+        <polyline points="318,242.0 350,242.0 350,170.0 448,170.0" fill="none" stroke="#4f4f4d" stroke-width="1" marker-end="url(#home-sections-arrow)"/>
+        <polyline points="318,386.0 384,386.0 384,206.0 448,206.0" fill="none" stroke="#4f4f4d" stroke-width="1" marker-end="url(#home-sections-arrow)"/>
+        <polyline points="318,422.0 418,422.0 418,278.0 448,278.0" fill="none" stroke="#b3402e" stroke-width="1.2" marker-end="url(#home-sections-arrow-accent)"/>
+        <text x="173.0" y="70" fill="#696967" font-size="8" font-weight="500" letter-spacing="0.18em" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">BEFORE</text>
+        <text x="595.0" y="70" fill="#696967" font-size="8" font-weight="500" letter-spacing="0.18em" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">AFTER</text>
+        <rect x="28" y="84" width="290" height="28" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+        <text x="40" y="102" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="start">Hi, I'm Owen</text>
+        <rect x="28" y="120" width="290" height="28" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+        <text x="40" y="138" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="start">Building toward</text>
+        <rect x="28" y="156" width="290" height="28" rx="6" fill="#f2f2f0" stroke="#696967" stroke-width="1" stroke-dasharray="4 3"/>
+        <text x="40" y="174" fill="#696967" font-size="12" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="start">Working on</text>
+        <text x="306" y="174" fill="#696967" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="end">journal has it</text>
+        <rect x="28" y="192" width="290" height="28" rx="6" fill="#f2f2f0" stroke="#696967" stroke-width="1" stroke-dasharray="4 3"/>
+        <text x="40" y="210" fill="#696967" font-size="12" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="start">Reading</text>
+        <text x="306" y="210" fill="#696967" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="end">removed</text>
+        <rect x="28" y="228" width="290" height="28" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+        <text x="40" y="246" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="start">Values</text>
+        <rect x="28" y="264" width="290" height="28" rx="6" fill="#f2f2f0" stroke="#696967" stroke-width="1" stroke-dasharray="4 3"/>
+        <text x="40" y="282" fill="#696967" font-size="12" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="start">Run log</text>
+        <text x="306" y="282" fill="#696967" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="end">removed</text>
+        <rect x="28" y="300" width="290" height="28" rx="6" fill="#f2f2f0" stroke="#696967" stroke-width="1" stroke-dasharray="4 3"/>
+        <text x="40" y="318" fill="#696967" font-size="12" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="start">How I work</text>
+        <text x="306" y="318" fill="#696967" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="end">articles has it</text>
+        <rect x="28" y="336" width="290" height="28" rx="6" fill="#f2f2f0" stroke="#696967" stroke-width="1" stroke-dasharray="4 3"/>
+        <text x="40" y="354" fill="#696967" font-size="12" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="start">What I build</text>
+        <text x="306" y="354" fill="#696967" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="end">projects has it</text>
+        <rect x="28" y="372" width="290" height="28" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+        <text x="40" y="390" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="start">Stack</text>
+        <rect x="28" y="408" width="290" height="28" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+        <text x="40" y="426" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="start">Keys</text>
+        <rect x="450" y="84" width="290" height="28" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+        <text x="462" y="102" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="start">Hi, I'm Owen</text>
+        <rect x="450" y="120" width="290" height="28" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+        <text x="462" y="138" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="start">Building toward</text>
+        <rect x="450" y="156" width="290" height="28" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+        <text x="462" y="174" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="start">Values</text>
+        <rect x="450" y="192" width="290" height="28" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+        <text x="462" y="210" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="start">Stack</text>
+        <rect x="450" y="228" width="290" height="28" rx="6" fill="#ecdcd6" stroke="#b3402e" stroke-width="1.2"/>
+        <text x="462" y="246" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="start">Work history</text>
+        <text x="728" y="246" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="end">new</text>
+        <rect x="450" y="264" width="290" height="28" rx="6" fill="#ecdcd6" stroke="#b3402e" stroke-width="1.2"/>
+        <text x="462" y="282" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="start">Footer: keys and :q</text>
+        <text x="728" y="282" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="end">every page</text>
+      </svg>
