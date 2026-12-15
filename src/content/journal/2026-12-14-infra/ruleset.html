@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What the ruleset lets through</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f2f2f0;
+      --color-ink:     #333331;
+      --color-muted:   #4f4f4d;
+      --color-accent:  #b3402e;
+      --font-sans:     'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+      --font-serif:    'Commit Mono', ui-monospace, monospace;
+      --font-mono:     'Commit Mono', ui-monospace, monospace;
+    }
+    body { font-family: var(--font-sans); background: var(--color-paper); color: var(--color-ink); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
+    .frame { max-width: 1200px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.5rem; }
+    h1 { font-family: var(--font-serif); font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; color: var(--color-ink); margin-bottom: 1.5rem; }
+    svg { width: 100%; min-width: 768px; display: block; }
+    @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Flowchart · infra</p>
+    <h1>What the ruleset lets through</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 36 768 252" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="d-title d-desc">
+        <title id="d-title">What the ruleset lets through</title>
+        <desc id="d-desc">Flowchart: any change to the repo's default branch, from me or an agent, meets a branch ruleset kept in Terraform. A pull request merges once its build check and its architecture check pass, with no approval needed. A direct push is refused. Deleting the branch or force-pushing to it is refused.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f4f4d"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#b3402e"/></marker>
+        </defs>
+        <rect y="36" width="768" height="252" fill="#f2f2f0"/>
+        <polyline points="168,168 224,168" fill="none" stroke="#4f4f4d" stroke-width="1" marker-end="url(#arrow)"/>
+        <polyline points="376,156 406,156 406,84 436,84" fill="none" stroke="#b3402e" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+        <polyline points="376,168 436,168" fill="none" stroke="#4f4f4d" stroke-width="1" marker-end="url(#arrow)"/>
+        <polyline points="376,180 406,180 406,252 436,252" fill="none" stroke="#4f4f4d" stroke-width="1" marker-end="url(#arrow)"/>
+        <polyline points="588,84 626,84" fill="none" stroke="#b3402e" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+        <text x="607" y="78" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">pass</text>
+        <text x="98" y="130" fill="#696967" font-size="8" font-weight="500" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">ME OR AN AGENT</text>
+        <rect x="28" y="140" width="140" height="56" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+        <text x="98" y="166" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">A change</text>
+        <text x="98" y="180" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">to the main branch</text>
+        <text x="301" y="130" fill="#696967" font-size="8" font-weight="500" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">GITHUB</text>
+        <rect x="226" y="140" width="150" height="56" rx="6" fill="#ecdcd6" stroke="#b3402e" stroke-width="1.2"/>
+        <text x="301" y="166" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Branch ruleset</text>
+        <text x="301" y="180" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">kept in Terraform</text>
+        <rect x="438" y="56" width="150" height="56" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+        <text x="513" y="82" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Pull request</text>
+        <text x="513" y="96" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">two checks required</text>
+        <rect x="438" y="140" width="150" height="56" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+        <text x="513" y="166" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Direct push</text>
+        <text x="513" y="180" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">refused</text>
+        <rect x="438" y="224" width="150" height="56" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+        <text x="513" y="250" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Delete or force-push</text>
+        <text x="513" y="264" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">refused</text>
+        <rect x="628" y="56" width="112" height="56" rx="20" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+        <text x="684" y="82" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Merged</text>
+        <text x="684" y="96" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">no approval needed</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>
