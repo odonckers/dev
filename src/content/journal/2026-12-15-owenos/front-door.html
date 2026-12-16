@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>One front door, one shared record</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f2f2f0;
+      --color-ink:     #333331;
+      --color-muted:   #4f4f4d;
+      --color-accent:  #b3402e;
+      --font-sans:     'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+      --font-serif:    'Commit Mono', ui-monospace, monospace;
+      --font-mono:     'Commit Mono', ui-monospace, monospace;
+    }
+    body { font-family: var(--font-sans); background: var(--color-paper); color: var(--color-ink); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
+    .frame { max-width: 1200px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.5rem; }
+    h1 { font-family: var(--font-serif); font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; color: var(--color-ink); margin-bottom: 1.5rem; }
+    svg { width: 100%; min-width: 768px; display: block; }
+    @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+  </style>
+</head>
+<body>
+    <div class="frame">
+    <p class="eyebrow">Architecture · owenos</p>
+    <h1>One front door, one shared record</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 36 768 344" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="front-door-title front-door-desc">
+        <title id="front-door-title">One front door, one shared record</title>
+        <desc id="front-door-desc">An ask goes to one main chat, which acts as chief of staff and routes it to a channel for an area of life, a code project for one product, or a scheduled task. All three read and write OwenOS in Notion, the one shared record of tasks, decisions and values.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f4f4d"/></marker>
+        </defs>
+        <rect y="36" width="768" height="344" fill="#f2f2f0"/>
+        <path d="M384 104 V134" fill="none" stroke="#4f4f4d" stroke-width="1" marker-end="url(#arrow)"/>
+        <path d="M324 184 V200 H137 V214" fill="none" stroke="#4f4f4d" stroke-width="1" marker-end="url(#arrow)"/>
+        <path d="M137 264 V310" fill="none" stroke="#4f4f4d" stroke-width="1" marker-end="url(#arrow)"/>
+        <path d="M384 184 V214" fill="none" stroke="#4f4f4d" stroke-width="1" marker-end="url(#arrow)"/>
+        <path d="M384 264 V310" fill="none" stroke="#4f4f4d" stroke-width="1" marker-end="url(#arrow)"/>
+        <path d="M444 184 V200 H631 V214" fill="none" stroke="#4f4f4d" stroke-width="1" marker-end="url(#arrow)"/>
+        <path d="M631 264 V310" fill="none" stroke="#4f4f4d" stroke-width="1" marker-end="url(#arrow)"/>
+        <text x="384" y="50" fill="#696967" font-size="8" font-weight="500" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">ME</text>
+        <rect x="294" y="56" width="180" height="48" rx="6" fill="#f2f2f0"/>
+        <rect x="294" y="56" width="180" height="48" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+        <text x="384" y="78" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">One ask</text>
+        <text x="384" y="92" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">in plain words</text>
+        <text x="608" y="164" fill="#696967" font-size="8" font-weight="500" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">ROUTES EACH ASK</text>
+        <rect x="264" y="136" width="240" height="48" rx="6" fill="#f2f2f0"/>
+        <rect x="264" y="136" width="240" height="48" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+        <text x="384" y="158" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Main chat</text>
+        <text x="384" y="172" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">chief of staff</text>
+        <rect x="22" y="216" width="230" height="48" rx="6" fill="#f2f2f0"/>
+        <rect x="22" y="216" width="230" height="48" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+        <text x="137" y="238" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Channels</text>
+        <text x="137" y="252" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">one per area, standing context</text>
+        <rect x="269" y="216" width="230" height="48" rx="6" fill="#f2f2f0"/>
+        <rect x="269" y="216" width="230" height="48" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+        <text x="384" y="238" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Code projects</text>
+        <text x="384" y="252" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">one per product, a factory</text>
+        <rect x="516" y="216" width="230" height="48" rx="6" fill="#f2f2f0"/>
+        <rect x="516" y="216" width="230" height="48" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+        <text x="631" y="238" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Scheduled tasks</text>
+        <text x="631" y="252" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">upkeep that runs on a clock</text>
+        <text x="260" y="292" fill="#696967" font-size="8" font-weight="500" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">READS AND WRITES</text>
+        <rect x="22" y="312" width="724" height="48" rx="6" fill="#f2f2f0"/>
+        <rect x="22" y="312" width="724" height="48" rx="6" fill="#ecdcd6" stroke="#b3402e" stroke-width="1.2"/>
+        <text x="384" y="334" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">OwenOS in Notion</text>
+        <text x="384" y="348" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">tasks, decisions, values: the one shared record</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>
