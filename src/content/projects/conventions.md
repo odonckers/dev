@@ -9,7 +9,6 @@ repos: [odonckers/conventions]
 links:
   - label: Source
     href: https://github.com/odonckers/conventions
-draft: true
 ---
 
 Every agent I work with picks up my habits from scratch, and I correct the same things again and again: commit style, naming, how much to comment, when to stop and ask. Conventions writes those preferences down in one public repo.

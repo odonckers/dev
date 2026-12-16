@@ -12,7 +12,7 @@ Generated from Conventional Commits.
 
 ### Features
 
-- **projects:** Conventions, a public repo for Owen's coding style and preferences, joins the foundation layer as a draft; the journal routine writes up work in `odonckers/conventions`
+- **projects:** Conventions, a public repo for Owen's coding style and preferences, joins the foundation layer; the journal routine writes up work in `odonckers/conventions`
 - **social:** the four covers at LinkedIn's banner size, 1584×396, in `social/linkedin-cover/`; `social/render.mjs` renders every cover at its own size
 - **social:** four X cover images in Calmshell, 1500×500 HTML saved as 3000×1000 PNGs, in `social/x-cover/` with a script that renders them; the one in use is served at `/social/x-cover.png` and heads the GitHub profile README
 - **home:** drops the “working on” and “What I build” sections, which the journal and projects pages cover; the footer is one band: `:q`, the keyboard words (in place of “Close the laptop…”) and the links on the left, the keys table on the right, at about 40% of its old height on desktop
