@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 40 768 224" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="d-title d-desc" id="rename-root">
+        <title id="d-title">Renaming a repo without losing its site</title>
+        <desc id="d-desc">Two rows. The obvious way: rename the repo, and the provider deletes and recreates its Pages site, and a known bug drops its custom domain. What I did: pull request 1 renames the repo in place, then Terraform forgets the Pages sites without destroying them; pull request 2 adopts them again under the new name. The result is the same site, with nothing destroyed.</desc>
+        <defs>
+      <style>#rename-root { --color-paper: #f2f2f0; --color-ink: #333331; --color-muted: #4f4f4d; --color-accent: #b3402e;
+      --font-sans: 'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif; --font-serif: 'Commit Mono', ui-monospace, monospace; --font-mono: 'Commit Mono', ui-monospace, monospace; }
+      #rename-root { font-family: var(--font-sans); color: var(--color-ink); }
+      #rename-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#rename-root .diagram-container { overflow-x: visible; }
+}</style>
+          <marker id="rename-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f4f4d"/></marker>
+          <marker id="rename-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#b3402e"/></marker>
+        </defs>
+        <rect y="40" width="768" height="224" fill="#f2f2f0"/>
+<text x="28" y="62" fill="#696967" font-size="8" font-weight="500" font-family="'Commit Mono', ui-monospace, monospace" letter-spacing="0.18em">THE OBVIOUS WAY</text>
+<polyline points="188,98 224,98" fill="none" stroke="#4f4f4d" stroke-width="1" marker-end="url(#rename-arrow)"/>
+<polyline points="386,98 422,98" fill="none" stroke="#4f4f4d" stroke-width="1" marker-end="url(#rename-arrow)"/>
+<rect x="28" y="70" width="160" height="56" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+<text x="108" y="96" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Rename the repo</text>
+<text x="108" y="110" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">one name change</text>
+<rect x="226" y="70" width="160" height="56" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+<text x="306" y="96" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Site replaced</text>
+<text x="306" y="110" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">provider deletes it</text>
+<rect x="424" y="70" width="160" height="56" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+<text x="504" y="96" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Domain dropped</text>
+<text x="504" y="110" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">a known provider bug</text>
+<text x="28" y="176" fill="#696967" font-size="8" font-weight="500" font-family="'Commit Mono', ui-monospace, monospace" letter-spacing="0.18em">WHAT I DID</text>
+<polyline points="188,212 224,212" fill="none" stroke="#4f4f4d" stroke-width="1" marker-end="url(#rename-arrow)"/>
+<polyline points="386,212 422,212" fill="none" stroke="#4f4f4d" stroke-width="1" marker-end="url(#rename-arrow)"/>
+<polyline points="584,212 620,212" fill="none" stroke="#b3402e" stroke-width="1.2" marker-end="url(#rename-arrow-accent)"/>
+<rect x="28" y="184" width="160" height="56" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+<text x="108" y="210" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Rename in place</text>
+<text x="108" y="224" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">pull request 1</text>
+<rect x="226" y="184" width="160" height="56" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+<text x="306" y="210" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Forget the sites</text>
+<text x="306" y="224" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">state only, none destroyed</text>
+<rect x="424" y="184" width="160" height="56" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+<text x="504" y="210" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Adopt them again</text>
+<text x="504" y="224" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">pull request 2, new name</text>
+<rect x="622" y="184" width="118" height="56" rx="20" fill="#ecdcd6" stroke="#b3402e" stroke-width="1.2"/>
+<text x="681" y="210" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Same site</text>
+<text x="681" y="224" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">0 destroyed</text>
+      </svg>
