@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How one rule reaches every repo</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f2f2f0;
+      --color-ink:     #333331;
+      --color-muted:   #4f4f4d;
+      --color-accent:  #b3402e;
+      --font-sans:     'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+      --font-serif:    'Commit Mono', ui-monospace, monospace;
+      --font-mono:     'Commit Mono', ui-monospace, monospace;
+    }
+    body { font-family: var(--font-sans); background: var(--color-paper); color: var(--color-ink); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
+    .frame { max-width: 1200px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.5rem; }
+    h1 { font-family: var(--font-serif); font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; color: var(--color-ink); margin-bottom: 1.5rem; }
+    svg { width: 100%; min-width: 768px; display: block; }
+    @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Flowchart · conventions</p>
+    <h1>How one rule reaches every repo</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 44 768 112" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="d-title d-desc">
+        <title id="d-title">How one rule reaches every repo</title>
+        <desc id="d-desc">Flowchart: the public conventions repo holds the rules, shared files and commit lint. A shared workflow, pinned to one commit, runs them on each repo's pull requests. A branch ruleset kept in Terraform makes the check required, so a pull request merges only once it passes.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f4f4d"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#b3402e"/></marker>
+        </defs>
+        <rect y="44" width="768" height="112" fill="#f2f2f0"/>
+        <polyline points="148,108 170,108" fill="none" stroke="#b3402e" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+        <polyline points="304,108 326,108" fill="none" stroke="#4f4f4d" stroke-width="1" marker-end="url(#arrow)"/>
+        <polyline points="460,108 482,108" fill="none" stroke="#4f4f4d" stroke-width="1" marker-end="url(#arrow)"/>
+        <polyline points="616,108 638,108" fill="none" stroke="#b3402e" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+        <text x="628" y="102" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">pass</text>
+        <text x="82" y="70" fill="#696967" font-size="8" font-weight="500" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">ONE PUBLIC REPO</text>
+        <rect x="16" y="80" width="132" height="56" rx="6" fill="#ecdcd6" stroke="#b3402e" stroke-width="1.2"/>
+        <text x="82" y="106" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Conventions</text>
+        <text x="82" y="120" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">rules · lint · files</text>
+        <text x="238" y="70" fill="#696967" font-size="8" font-weight="500" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">CI</text>
+        <rect x="172" y="80" width="132" height="56" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+        <text x="238" y="106" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Shared workflow</text>
+        <text x="238" y="120" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">pinned to a commit</text>
+        <text x="394" y="70" fill="#696967" font-size="8" font-weight="500" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">EACH REPO</text>
+        <rect x="328" y="80" width="132" height="56" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+        <text x="394" y="106" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Pull request</text>
+        <text x="394" y="120" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">in each of six repos</text>
+        <text x="550" y="70" fill="#696967" font-size="8" font-weight="500" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">TERRAFORM</text>
+        <rect x="484" y="80" width="132" height="56" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+        <text x="550" y="106" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Branch ruleset</text>
+        <text x="550" y="120" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">check required</text>
+        <rect x="640" y="80" width="112" height="56" rx="20" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+        <text x="696" y="106" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Merged</text>
+        <text x="696" y="120" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">checks green</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>
+

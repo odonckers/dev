@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 44 768 112" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="d-title d-desc" id="release-root">
+        <title id="d-title">The only way to main without a pull request</title>
+        <desc id="d-desc">Flowchart: I start a release by hand. The run waits for my approval in the release environment. Once approved, the job commits the version and changelog and tags it, pushing with a deploy key. The branch ruleset lets only that key past, and the binaries and packages publish from the tag.</desc>
+        <defs>
+      <style>#release-root { --color-paper:   #f2f2f0;
+      --color-ink:     #333331;
+      --color-muted:   #4f4f4d;
+      --color-accent:  #b3402e;
+      --font-sans:     'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+      --font-serif:    'Commit Mono', ui-monospace, monospace;
+      --font-mono:     'Commit Mono', ui-monospace, monospace; }
+      #release-root { font-family: var(--font-sans); color: var(--color-ink); }
+      #release-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#release-root .diagram-container { overflow-x: visible; }
+}</style>
+          <marker id="release-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f4f4d"/></marker>
+          <marker id="release-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#b3402e"/></marker>
+        </defs>
+        <rect y="44" width="768" height="112" fill="#f2f2f0"/>
+        <polyline points="148,108 170,108" fill="none" stroke="#4f4f4d" stroke-width="1" marker-end="url(#release-arrow)"/>
+        <polyline points="304,108 326,108" fill="none" stroke="#b3402e" stroke-width="1.2" marker-end="url(#release-arrow-accent)"/>
+        <polyline points="460,108 482,108" fill="none" stroke="#b3402e" stroke-width="1.2" marker-end="url(#release-arrow-accent)"/>
+        <polyline points="616,108 638,108" fill="none" stroke="#4f4f4d" stroke-width="1" marker-end="url(#release-arrow)"/>
+        <text x="316" y="102" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">yes</text>
+        <text x="472" y="102" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">key</text>
+        <text x="82" y="70" fill="#696967" font-size="8" font-weight="500" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">ME</text>
+        <rect x="16" y="80" width="132" height="56" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+        <text x="82" y="106" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Run release</text>
+        <text x="82" y="120" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">by hand, from main</text>
+        <text x="238" y="70" fill="#696967" font-size="8" font-weight="500" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">ME</text>
+        <rect x="172" y="80" width="132" height="56" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+        <text x="238" y="106" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Approve</text>
+        <text x="238" y="120" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">release environment</text>
+        <text x="394" y="70" fill="#696967" font-size="8" font-weight="500" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">RELEASE JOB</text>
+        <rect x="328" y="80" width="132" height="56" rx="6" fill="#ecdcd6" stroke="#b3402e" stroke-width="1.2"/>
+        <text x="394" y="106" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Commit and tag</text>
+        <text x="394" y="120" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">version, changelog</text>
+        <text x="550" y="70" fill="#696967" font-size="8" font-weight="500" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">GITHUB</text>
+        <rect x="484" y="80" width="132" height="56" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+        <text x="550" y="106" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Main branch</text>
+        <text x="550" y="120" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">key may bypass</text>
+        <rect x="640" y="80" width="112" height="56" rx="20" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+        <text x="696" y="106" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Publish</text>
+        <text x="696" y="120" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">from the tag</text>
+      </svg>
