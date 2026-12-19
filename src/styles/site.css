@@ -243,7 +243,7 @@ kbd + kbd { margin-inline-start: 0.2em; }
   .me a:hover { text-decoration: none; }
   .me a:active { opacity: 0.7; }
   .me span::after { content: "_"; color: var(--color-accent); }
-  .me img { display: block; inline-size: 4rem; block-size: 4rem; border-radius: var(--radius); box-shadow: 0 0 0 1px var(--color-hair); }
+  .me img { display: block; inline-size: 6rem; block-size: 6rem; border-radius: var(--radius); box-shadow: 0 0 0 1px var(--color-hair); }
   .hero .me a, .pagetop .me a { align-items: center; }
   main > .me.reading { padding-block: var(--space-xl) 0; margin-block-end: calc(var(--space-lg) - var(--space-2xl)); }
 }
