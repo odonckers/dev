@@ -6,4 +6,4 @@ file: work.md
 shows: work
 ---
 
-Sign-in, the libraries under it, and observability, for a large app made of many services.
+Systems at Watchtower: printery warehouse apps on Android, then JW Login, identity and web development for nearly 100 engineering teams.

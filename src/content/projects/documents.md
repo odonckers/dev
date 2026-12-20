@@ -1,6 +1,6 @@
 ---
-name: Documents
-tagline: A product moved off a legacy PHP stack onto the new one.
+name: APPS JW
+tagline: A decade-old PHP system whose document inbox moved to C# and Cosmos DB.
 status: Shipping
 source: closed
 org: watchtower
@@ -8,4 +8,8 @@ stack: [dotnet, angular]
 order: 21
 ---
 
-Documents is a product that ran on a legacy PHP stack. It moved onto the same .NET and Angular stack as the rest of the app, with a short-lived stopgap in between that was built to be deleted.
+APPS JW is a decade-old legacy PHP system. The document inbox side of it moved to C# and Cosmos DB as work on JW Login.
+
+Document links and translations lived in abused, freeform wikitext, including nested tables. A parser turns that wikitext into strict objects. The new inbox rolled out through a beta with essentially no downtime, and filtering, speed and notifications improved.
+
+The product had also run on a short-lived stopgap built to be deleted: the front end moved first, and the data stayed until it could be retired with the old product.

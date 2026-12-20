@@ -1,8 +1,8 @@
 ---
 name: Watchtower
-tagline: Where I work, on Login, Documents and the shared libraries under a large app made of many services.
+tagline: Where I work, in Systems, on JW Login, APPS JW, the printery warehouse apps and JW Language.
 relation: employer
 order: 2
 ---
 
-The products I worked on at Watchtower. They are closed source, so their pages describe them without linking to code.
+The products I worked on at Watchtower, in Systems. They are closed source, so their pages describe them without linking to code.
