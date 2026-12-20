@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Which instructions are really rules</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --color-paper: #f2f2f0; --color-ink: #333331; --color-muted: #4f4f4d; --color-accent: #b3402e;
+      --font-sans: 'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif; --font-serif: 'Commit Mono', ui-monospace, monospace; --font-mono: 'Commit Mono', ui-monospace, monospace; }
+    body { font-family: var(--font-sans); background: var(--color-paper); color: var(--color-ink); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
+    .frame { max-width: 1200px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.5rem; }
+    h1 { font-family: var(--font-serif); font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; color: var(--color-ink); margin-bottom: 1.5rem; }
+    svg { width: 100%; min-width: 768px; display: block; }
+    @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Flowchart · owenos</p>
+    <h1>Which instructions are really rules</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 40 768 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="d-title d-desc">
+        <title id="d-title">Which instructions are really rules</title>
+        <desc id="d-desc">Flowchart: 47 instructions written as prose in OwenOS are sorted by who enforces them. 12 become Duet rules that the tool itself holds; 15 are already Duet's default behaviour, so their text can go; 20 stay in OwenOS because they need judgment. A new audit check, still in testing, compares the live rules with the catalog.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f4f4d"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#b3402e"/></marker>
+        </defs>
+        <rect y="40" width="768" height="270" fill="#f2f2f0"/>
+<text x="28" y="62" fill="#696967" font-size="8" font-weight="500" font-family="'Commit Mono', ui-monospace, monospace" letter-spacing="0.18em">BEFORE</text>
+<rect x="28" y="154" width="170" height="56" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+<text x="113" y="180" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">47 instructions</text>
+<text x="113" y="194" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">prose in OwenOS</text>
+<text x="300" y="62" fill="#696967" font-size="8" font-weight="500" font-family="'Commit Mono', ui-monospace, monospace" letter-spacing="0.18em">SORTED BY WHO ENFORCES IT</text>
+<polyline points="198,176 249,176 249,98 298,98" fill="none" stroke="#b3402e" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+<polyline points="198,182 298,182" fill="none" stroke="#4f4f4d" stroke-width="1" marker-end="url(#arrow)"/>
+<polyline points="198,188 249,188 249,266 298,266" fill="none" stroke="#4f4f4d" stroke-width="1" marker-end="url(#arrow)"/>
+<rect x="300" y="70" width="200" height="56" rx="6" fill="#ecdcd6" stroke="#b3402e" stroke-width="1.2"/>
+<text x="400" y="96" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">12 become Duet rules</text>
+<text x="400" y="110" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">the tool holds them</text>
+<rect x="300" y="154" width="200" height="56" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+<text x="400" y="180" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">15 are Duet's default</text>
+<text x="400" y="194" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">already true, cut the text</text>
+<rect x="300" y="238" width="200" height="56" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+<text x="400" y="264" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">20 stay in OwenOS</text>
+<text x="400" y="278" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">need judgment, not a switch</text>
+<polyline points="500,98 560,98" fill="none" stroke="#b3402e" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+<rect x="562" y="70" width="178" height="56" rx="20" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+<text x="651" y="96" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Audit check</text>
+<text x="651" y="110" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">in testing</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>
