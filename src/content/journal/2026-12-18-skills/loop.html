@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>From research to a skill that learns from review</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f2f2f0;
+      --color-ink:     #333331;
+      --color-muted:   #4f4f4d;
+      --color-accent:  #b3402e;
+      --font-sans:     'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+      --font-serif:    'Commit Mono', ui-monospace, monospace;
+      --font-mono:     'Commit Mono', ui-monospace, monospace;
+    }
+    body { font-family: var(--font-sans); background: var(--color-paper); color: var(--color-ink); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
+    .frame { max-width: 1200px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.5rem; }
+    h1 { font-family: var(--font-serif); font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; color: var(--color-ink); margin-bottom: 1.5rem; }
+    svg { width: 100%; min-width: 768px; display: block; }
+    @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+  </style>
+</head>
+<body>
+    <div class="frame">
+    <p class="eyebrow">Loop · skills</p>
+    <h1>From research to a skill that learns from review</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 60 768 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="loop-title loop-desc">
+        <title id="loop-title">From research to a skill that learns from review</title>
+        <desc id="loop-desc">Research into Diataxis, RFCs and decision records becomes the skill: rules plus an inventory script and a move script. The skill runs on a real docs site, I review the result, and what my review changed goes back into the skill as new rules and scripts.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f4f4d"/></marker>
+        </defs>
+        <rect y="60" width="768" height="200" fill="#f2f2f0"/>
+        <path d="M182 138 H208" fill="none" stroke="#4f4f4d" stroke-width="1" marker-end="url(#arrow)"/>
+        <path d="M370 138 H396" fill="none" stroke="#4f4f4d" stroke-width="1" marker-end="url(#arrow)"/>
+        <path d="M558 138 H584" fill="none" stroke="#4f4f4d" stroke-width="1" marker-end="url(#arrow)"/>
+        <path d="M666 166 V212 H290 V168" fill="none" stroke="#4f4f4d" stroke-width="1" marker-end="url(#arrow)"/>
+        <text x="102" y="96" fill="#696967" font-size="8" font-weight="500" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">ONCE</text>
+        <text x="478" y="96" fill="#696967" font-size="8" font-weight="500" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">EVERY RUN</text>
+        <text x="478" y="232" fill="#696967" font-size="8" font-weight="500" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">LESSONS BECOME RULES AND SCRIPTS</text>
+        <rect x="22" y="110" width="160" height="56" rx="6" fill="#f2f2f0"/>
+        <rect x="22" y="110" width="160" height="56" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+        <text x="102" y="134" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Research</text>
+        <text x="102" y="150" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">Diátaxis, RFCs, ADRs</text>
+        <rect x="210" y="110" width="160" height="56" rx="6" fill="#f2f2f0"/>
+        <rect x="210" y="110" width="160" height="56" rx="6" fill="#ecdcd6" stroke="#b3402e" stroke-width="1.2"/>
+        <text x="290" y="134" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">The skill</text>
+        <text x="290" y="150" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">rules and two scripts</text>
+        <rect x="398" y="110" width="160" height="56" rx="6" fill="#f2f2f0"/>
+        <rect x="398" y="110" width="160" height="56" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+        <text x="478" y="134" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">A real docs site</text>
+        <text x="478" y="150" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">the first restructure</text>
+        <rect x="586" y="110" width="160" height="56" rx="6" fill="#f2f2f0"/>
+        <rect x="586" y="110" width="160" height="56" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+        <text x="666" y="134" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">My review</text>
+        <text x="666" y="150" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">what I changed</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

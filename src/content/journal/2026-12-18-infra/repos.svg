@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 84 768 256" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t d" id="repos-root">
+        <title id="t">Three ways a repo enters Terraform</title>
+        <desc id="d">Three changes, each one pull request. A new repo is created with a first commit so its code can arrive by pull request. An existing fork is adopted with an import, so Terraform takes it over without touching it. A new repo that publishes packages also gets a release environment only I can approve, and a deploy key. All three meet the same gate: CI posts the plan, I merge, CI applies.</desc>
+        <defs>
+      <style>#repos-root { --color-paper:   #f2f2f0;
+      --color-ink:     #333331;
+      --color-muted:   #4f4f4d;
+      --color-accent:  #b3402e;
+      --font-sans:     'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+      --font-serif:    'Commit Mono', ui-monospace, monospace;
+      --font-mono:     'Commit Mono', ui-monospace, monospace; }
+      #repos-root { font-family: var(--font-sans); color: var(--color-ink); }
+      #repos-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#repos-root .diagram-container { overflow-x: visible; }
+}</style>
+          <marker id="repos-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f4f4d"/></marker>
+        </defs>
+        <rect y="84" width="768" height="256" fill="#f2f2f0"/>
+        <text x="384" y="104" fill="#696967" font-size="8" font-weight="500" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">THREE REPOS, ONE DAY</text>
+        <path d="M137 164 V194" fill="none" stroke="#4f4f4d" stroke-width="1" marker-end="url(#repos-arrow)"/>
+        <rect x="22" y="114" width="230" height="48" rx="6" fill="#f2f2f0"/>
+        <rect x="22" y="114" width="230" height="48" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+        <text x="137" y="136" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">New repo</text>
+        <text x="137" y="150" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">created, first commit made</text>
+        <path d="M384 164 V194" fill="none" stroke="#4f4f4d" stroke-width="1" marker-end="url(#repos-arrow)"/>
+        <rect x="269" y="114" width="230" height="48" rx="6" fill="#f2f2f0"/>
+        <rect x="269" y="114" width="230" height="48" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+        <text x="384" y="136" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Existing fork</text>
+        <text x="384" y="150" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">imported, nothing changed</text>
+        <path d="M631 164 V194" fill="none" stroke="#4f4f4d" stroke-width="1" marker-end="url(#repos-arrow)"/>
+        <rect x="516" y="114" width="230" height="48" rx="6" fill="#f2f2f0"/>
+        <rect x="516" y="114" width="230" height="48" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+        <text x="631" y="136" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Publishing repo</text>
+        <text x="631" y="150" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">created, plus a release gate</text>
+        <path d="M137 244 V270" fill="none" stroke="#4f4f4d" stroke-width="1" marker-end="url(#repos-arrow)"/>
+        <path d="M384 244 V270" fill="none" stroke="#4f4f4d" stroke-width="1" marker-end="url(#repos-arrow)"/>
+        <path d="M631 244 V270" fill="none" stroke="#4f4f4d" stroke-width="1" marker-end="url(#repos-arrow)"/>
+        <rect x="22" y="196" width="230" height="48" rx="6" fill="#f2f2f0"/>
+        <rect x="22" y="196" width="230" height="48" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+        <text x="137" y="218" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">One pull request</text>
+        <text x="137" y="232" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">a map entry</text>
+        <rect x="269" y="196" width="230" height="48" rx="6" fill="#f2f2f0"/>
+        <rect x="269" y="196" width="230" height="48" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+        <text x="384" y="218" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">One pull request</text>
+        <text x="384" y="232" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">a map entry and an import</text>
+        <rect x="516" y="196" width="230" height="48" rx="6" fill="#f2f2f0"/>
+        <rect x="516" y="196" width="230" height="48" rx="6" fill="#f2f2f0" stroke="#333331" stroke-width="1"/>
+        <text x="631" y="218" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">One pull request</text>
+        <text x="631" y="232" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">two map entries</text>
+        <rect x="22" y="272" width="724" height="48" rx="6" fill="#f2f2f0"/>
+        <rect x="22" y="272" width="724" height="48" rx="6" fill="#ecdcd6" stroke="#b3402e" stroke-width="1.2"/>
+        <text x="384" y="294" fill="#333331" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">CI posts the plan, I merge, CI applies</text>
+        <text x="384" y="308" fill="#4f4f4d" font-size="9" font-family="'Commit Mono', ui-monospace, monospace" text-anchor="middle">only CI holds the keys</text>
+      </svg>
