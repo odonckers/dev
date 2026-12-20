@@ -5,4 +5,4 @@ href: https://dotnet.microsoft.com
 logo: dotnet
 ---
 
-The backend of the login at Watchtower: C# services on large shared libraries.
+The backend of JW Login at Watchtower, and of the APPS JW document inbox: C# services on large shared libraries.

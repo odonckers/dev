@@ -5,4 +5,4 @@ href: https://angular.dev
 logo: angular
 ---
 
-The front end of the login at Watchtower.
+The front end of JW Login at Watchtower, and the front end teams learn in the web development discipline.
