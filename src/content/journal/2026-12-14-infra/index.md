@@ -1,5 +1,5 @@
 ---
-project: infra
+product: infra
 date: 2026-12-14
 title: "Making a CI check binding"
 summary: "One of my repos checks its code against an architecture spec in CI, but nothing stopped a push that skipped it. A branch ruleset, kept in Terraform like everything else, now makes the checks a rule."

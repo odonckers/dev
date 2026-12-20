@@ -1,5 +1,5 @@
 ---
-project: infra
+product: infra
 date: 2026-12-06
 title: "One gate in front of every release"
 summary: "My projects can now publish to Homebrew and npm with no long-lived tokens, and nothing goes out until I approve the run. Adding a project to it is one line of Terraform."

@@ -1,5 +1,5 @@
 ---
-project: owenos
+product: owenos
 date: 2026-12-15
 title: "One front door for every agent"
 summary: "My asks were spread across chats, coding sessions and a separate bot. Now one main chat takes every ask and routes it, and OwenOS in Notion is the memory behind all of it."

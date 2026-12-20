@@ -1,5 +1,5 @@
 ---
-project: owenos
+product: owenos
 date: 2026-12-11
 title: "Agents decide, I answer only what only I can"
 summary: "My agents were asking me 36 questions. Now they make the call, write down how to undo it, and ask only about the things nobody else can do."

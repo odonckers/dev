@@ -1,5 +1,5 @@
 ---
-project: odonckers-dev
+product: odonckers-dev
 date: 2026-12-06
 title: "A calmer site with a terminal underneath"
 summary: "The site got a new look, Calmshell: Apple's quiet product pages over a terminal layer, in the colours of my own terminal themes. It also learned to draw its own link-preview card for every page."

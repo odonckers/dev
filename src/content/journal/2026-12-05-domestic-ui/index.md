@@ -1,5 +1,5 @@
 ---
-project: domestic-ui
+product: domestic-ui
 date: 2026-12-05
 title: "Breaking the API before anyone depends on it"
 summary: "The day before domestic-ui's first npm release, I renamed the attributes that meant two things, found a Safari focus bug with a keyboard sweep of every page, and made the release workflow safe to run twice."

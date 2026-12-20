@@ -1,5 +1,5 @@
 ---
-project: worldpane
+product: worldpane
 date: 2026-12-03
 title: "First local version, with spaces and a whiteboard"
 summary: "A core engine that wraps Claude Code and Codex, a desktop app that draws factories on a canvas, and jobs that carry the context a person needs to approve them."

@@ -4,7 +4,7 @@
 //   npm run profile > ../odonckers/README.md
 //
 // The profile is a snippet of the site, so it says nothing the site doesn't: the X cover (social/x-cover), a hello and the intro, the values,
-// the projects and the latest journal write-ups. Drafts stay out. odonckers/odonckers runs this on a
+// the products and the latest journal write-ups. Drafts stay out. odonckers/odonckers runs this on a
 // schedule and commits the result, so edit the Markdown here, never the profile README.
 import { readdirSync, readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
@@ -39,29 +39,30 @@ const date = (d) => (d instanceof Date ? d.toISOString() : String(d)).slice(0, 1
 const oneLine = (s) => s.replace(/\s+/g, " ").trim();
 
 const home = Object.fromEntries(collection("home").map((s) => [s.id, s]));
-const projects = collection("projects").sort(byOrder);
-const live = new Map(projects.map((p) => [p.id, p]));
+const products = collection("products").sort(byOrder);
+const live = new Map(products.map((p) => [p.id, p]));
 const values = collection("values").sort(byOrder);
-// Projects by layer, the ground first. A project that names no layer is one of the projects.
+// Products by layer, the ground first. A product that names no layer is one of the products.
 const layers = collection("layers").sort((a, b) => a.data.level - b.data.level || byOrder(a, b));
-// Projects at an employer show with the work history on the site, not in the layers, so they stay out here too.
+// Products at an employer show with the work history on the site, not in the layers, so they stay out here too.
+// Work projects stay off the profile as well.
 const employers = new Set(collection("orgs").filter((o) => o.data.relation === "employer").map((o) => o.id));
 const layered = layers
   .map((l) => ({
     layer: l,
-    items: projects.filter((p) => !employers.has(p.data.org) && (p.data.layer ?? "projects") === l.id),
+    items: products.filter((p) => !employers.has(p.data.org) && (p.data.layer ?? "projects") === l.id),
   }))
   .filter((g) => g.items.length > 0);
 const tech = collection("tech").sort((a, b) => a.data.name.localeCompare(b.data.name));
 const journal = collection("journal")
-  .filter((e) => live.has(e.data.project))
+  .filter((e) => live.has(e.data.product))
   .sort((a, b) => date(b.data.date).localeCompare(date(a.data.date)) || a.id.localeCompare(b.id))
   .slice(0, LATEST);
 
-const project = (p) => {
+const product = (p) => {
   const source = p.data.source !== "closed" && p.data.links?.find((l) => l.label === "Source");
   const more = source ? ` [Source](${source.href})` : "";
-  return `- **[${p.data.name}](${SITE}/projects/${p.id}/)** · ${p.data.status}. ${oneLine(p.data.tagline)}${more}`;
+  return `- **[${p.data.name}](${SITE}/products/${p.id}/)** · ${p.data.status}. ${oneLine(p.data.tagline)}${more}`;
 };
 
 const out = [
@@ -76,13 +77,13 @@ const out = [
   // The home page no longer has journal or projects sections, so these two headings live here.
   "## What I’m working on",
   "",
-  ...journal.map((e) => `- ${date(e.data.date)} · [${e.data.title}](${SITE}/journal/${e.id}/) (${live.get(e.data.project).data.name})`),
+  ...journal.map((e) => `- ${date(e.data.date)} · [${e.data.title}](${SITE}/journal/${e.id}/) (${live.get(e.data.product).data.name})`),
   "",
   `[Read the journal](${SITE}/journal/)`,
   "",
   "## What I build, and what it stands on",
   "",
-  ...layered.flatMap(({ layer, items }) => [`**${layer.data.title}** · ${oneLine(layer.body)}`, "", ...items.map(project), ""]),
+  ...layered.flatMap(({ layer, items }) => [`**${layer.data.title}** · ${oneLine(layer.body)}`, "", ...items.map(product), ""]),
   `## ${home.stack.data.title}`,
   "",
   tech.map((t) => `[${t.data.name}](${SITE}/stack/${t.id}/)`).join(" · "),

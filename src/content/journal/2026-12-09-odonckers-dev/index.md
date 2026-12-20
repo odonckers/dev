@@ -1,5 +1,5 @@
 ---
-project: odonckers-dev
+product: odonckers-dev
 date: 2026-12-09
 title: "One home for each project's updates"
 summary: "Some of my work now belongs to Textor, a company with its own blog. The site learned to show an organization and its projects, and to send readers to that blog instead of telling the same story twice."

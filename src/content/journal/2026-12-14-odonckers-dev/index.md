@@ -1,5 +1,5 @@
 ---
-project: odonckers-dev
+product: odonckers-dev
 date: 2026-12-14
 title: "Profile covers from the site's own styles"
 summary: "I needed header images for X and LinkedIn that look like the site. Each one is now a small HTML page in the site's styles, rendered to PNG by one script, and the one I use also heads my GitHub profile."

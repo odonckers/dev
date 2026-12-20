@@ -1,5 +1,5 @@
 ---
-project: odonckers-dev
+product: odonckers-dev
 date: 2026-12-08
 title: "Calmshell gets its own page"
 summary: "Calmshell, the design system I pulled out of this site, now has its own project page, so its work shows up in this journal under its own name."

@@ -10,7 +10,7 @@ import { url } from "../../site";
 export async function getStaticPaths() {
   return (await techs()).map((t) => ({ params: { slug: t.tech.id }, props: t }));
 }
-const { tech, projects, journal, articles, work } = Astro.props;
+const { tech, products, journal, articles, work } = Astro.props;
 const d = tech.data;
 const orgName = new Map((await orgs()).map((o) => [o.id, o.data.name]));
 const { Content } = await render(tech);
@@ -25,10 +25,10 @@ const kind = KINDS[d.kind].toLowerCase().replace(/s$/, "");
     </header>
     <div class="prose"><Content /></div>
     <p class="next"><a class="btn ghost" href={d.href}>{d.name}’s site</a></p>
-    {projects.length > 0 && (
-      <section class="project-log" aria-labelledby="p-t" data-file={`stack/${tech.id}/projects`}>
-        <h2 id="p-t">Projects</h2>
-        <ul class="uses">{projects.map((p) => <li><a href={url(`/projects/${p.id}/`)}>{p.data.name}</a> <span>{p.data.tagline}</span></li>)}</ul>
+    {products.length > 0 && (
+      <section class="project-log" aria-labelledby="p-t" data-file={`stack/${tech.id}/products`}>
+        <h2 id="p-t">Products</h2>
+        <ul class="uses">{products.map((p) => <li><a href={url(`/products/${p.id}/`)}>{p.data.name}</a> <span>{p.data.tagline}</span></li>)}</ul>
       </section>
     )}
     {work.length > 0 && (

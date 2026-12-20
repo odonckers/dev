@@ -1,5 +1,5 @@
 ---
-project: odonckers-dev
+product: odonckers-dev
 date: 2026-12-12
 title: "A shorter home page, and a sidebar that knows where you are"
 summary: "The home page had ten sections, and half of them repeated a page that already existed. I cut it to five, made the sidebar follow you down the page, and folded the keyboard help into one footer that closes every page."

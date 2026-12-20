@@ -8,7 +8,16 @@ export async function posts(): Promise<CollectionEntry<"articles">[]> {
   return (await getCollection("articles", visible)).sort((a, b) => a.data.order - b.data.order);
 }
 
+export async function products(): Promise<CollectionEntry<"products">[]> {
+  return (await getCollection("products", visible)).sort((a, b) => a.data.order - b.data.order);
+}
+
 export async function projects(): Promise<CollectionEntry<"projects">[]> {
+  const productIds = new Set((await getCollection("products")).map((p) => p.id));
+  const clash = (await getCollection("projects")).filter((p) => productIds.has(p.id));
+  if (clash.length) {
+    throw new Error(`src/content/projects: slug already used by a product: ${clash.map((p) => p.id).join(", ")}.`);
+  }
   return (await getCollection("projects", visible)).sort((a, b) => a.data.order - b.data.order);
 }
 
@@ -21,10 +30,10 @@ export async function work(): Promise<CollectionEntry<"work">[]> {
   return (await getCollection("work", visible)).sort((a, b) => (b.data.end?.getTime() ?? Infinity) - (a.data.end?.getTime() ?? Infinity) || b.data.start.getTime() - a.data.start.getTime());
 }
 
-/** Roles grouped by org for the timeline, the latest org first, each org's roles latest first, with their products
- * and articles. */
+/** Roles grouped by org for the timeline, the latest org first, each org's roles latest first, with their products,
+ * projects and articles. */
 export async function timeline() {
-  const [roles, stories, allOrgs, allProjects] = await Promise.all([work(), posts(), orgs(), projects()]);
+  const [roles, stories, allOrgs, allProducts, allProjects] = await Promise.all([work(), posts(), orgs(), products(), projects()]);
   const ids = [...new Set(roles.map((r) => r.data.org.id))];
   return ids.map((id) => {
     const mine = roles.filter((r) => r.data.org.id === id).sort((a, b) => b.data.start.getTime() - a.data.start.getTime());
@@ -34,27 +43,28 @@ export async function timeline() {
       end: mine.some((r) => !r.data.end) ? undefined : new Date(Math.max(...mine.map((r) => r.data.end!.getTime()))),
       rows: mine.map((role) => ({
         role,
-        products: allProjects.filter((p) => role.data.projects.some((x) => x.id === p.id)),
+        products: allProducts.filter((p) => role.data.products.some((x) => x.id === p.id)),
+        projects: allProjects.filter((p) => p.data.work.some((w) => w.id === role.id)),
         stories: stories.filter((p) => p.data.work.some((w) => w.id === role.id)),
       })),
     };
   });
 }
 
-/** Where a project's updates are read: its org's blog page for it, if it has one. */
-export function postsOf(project: CollectionEntry<"projects">, org?: CollectionEntry<"orgs">): string | undefined {
-  return org?.data.projectPages && `${org.data.projectPages}${project.id}/`;
+/** Where a product's updates are read: its org's blog page for it, if it has one. */
+export function postsOf(product: CollectionEntry<"products">, org?: CollectionEntry<"orgs">): string | undefined {
+  return org?.data.projectPages && `${org.data.projectPages}${product.id}/`;
 }
 
 export const KINDS = { service: "Services", tool: "Tools", language: "Languages", framework: "Frameworks", platform: "Platforms", protocol: "Protocols" } as const;
 
-/** Every tech entry, in order, with the projects, write-ups and stories that list it. */
+/** Every tech entry, in order, with the products, write-ups and stories that list it. */
 export async function techs() {
-  const [all, ps, js, ws, rs] = await Promise.all([getCollection("tech"), projects(), journal(), posts(), work()]);
+  const [all, ps, js, ws, rs] = await Promise.all([getCollection("tech"), products(), journal(), posts(), work()]);
   const uses = <T extends { data: { stack: { id: string }[] } }>(items: T[], id: string) => items.filter((e) => e.data.stack.some((s) => s.id === id));
   return all
     .sort((a, b) => a.data.order - b.data.order || a.data.name.localeCompare(b.data.name))
-    .map((t) => ({ tech: t, projects: uses(ps, t.id), journal: uses(js, t.id), articles: uses(ws, t.id), work: uses(rs, t.id) }));
+    .map((t) => ({ tech: t, products: uses(ps, t.id), journal: uses(js, t.id), articles: uses(ws, t.id), work: uses(rs, t.id) }));
 }
 
 /** Tech entries grouped by kind, services first. */
@@ -65,17 +75,17 @@ export async function techByKind() {
     .filter((g) => g.items.length > 0);
 }
 
-/** The layer a project sits in. Left out, it is one of the projects. */
-export const layerOf = (p: CollectionEntry<"projects">) => p.data.layer?.id ?? "projects";
+/** The layer a product sits in. Left out, it is one of the products. */
+export const layerOf = (p: CollectionEntry<"products">) => p.data.layer?.id ?? "projects";
 
-/** Projects grouped by layer, level by level from the ground up. Layers that share a level come together. */
+/** Products grouped by layer, level by level from the ground up. Layers that share a level come together. */
 export async function layered() {
   const employers = new Set((await orgs()).filter((o) => o.data.relation === "employer").map((o) => o.id));
-  const all = (await projects()).filter((p) => !p.data.org || !employers.has(p.data.org.id));
+  const all = (await products()).filter((p) => !p.data.org || !employers.has(p.data.org.id));
   const layers = (await getCollection("layers")).sort((a, b) => a.data.level - b.data.level || a.data.order - b.data.order);
   const groups = layers
-    .map((layer) => ({ layer, projects: all.filter((p) => layerOf(p) === layer.id) }))
-    .filter((g) => g.projects.length > 0);
+    .map((layer) => ({ layer, products: all.filter((p) => layerOf(p) === layer.id) }))
+    .filter((g) => g.products.length > 0);
   const levels = [...new Set(groups.map((g) => g.layer.data.level))];
   return levels.map((level) => ({ level, groups: groups.filter((g) => g.layer.data.level === level) }));
 }
@@ -98,7 +108,7 @@ export async function shownHomeSections(): Promise<CollectionEntry<"home">[]> {
     now: current.length === 0 && finished.length === 0,
     values: (await values()).length === 0,
     articles: (await posts()).length === 0,
-    projects: (await projects()).length === 0,
+    products: (await products()).length === 0,
     work: (await work()).length === 0,
   };
   // The keys live in the footer of every page (src/layouts/Base.astro), so they aren't a home section.
@@ -111,9 +121,9 @@ export const builtAt = new Date();
 const DAY = 86_400_000;
 const age = (d: Date) => Math.floor((builtAt.getTime() - d.getTime()) / DAY);
 
-/** A project with no write-up for this long reads as quiet. */
+/** A product with no write-up for this long reads as quiet. */
 export const QUIET_AFTER_DAYS = 30;
-/** After this long, or once marked done, a project leaves the home page. Its write-ups stay in /journal/. */
+/** After this long, or once marked done, a product leaves the home page. Its write-ups stay in /journal/. */
 export const ARCHIVE_AFTER_DAYS = 90;
 /** A finished book or course stays on the home page this long. */
 export const FINISHED_SHOWN_DAYS = 30;
@@ -123,40 +133,40 @@ const newestFirst = <T extends { id: string }>(date: (e: T) => Date) => (a: T, b
 
 export type WriteUp = CollectionEntry<"journal">;
 
-/** Every write-up for a listed project, newest first. Write-ups for a draft project hide with it. */
+/** Every write-up for a listed product, newest first. Write-ups for a draft product hide with it. */
 export async function journal(): Promise<WriteUp[]> {
   // Astro only warns about a bad reference. Fail the build instead, so a PR shows the mistake.
-  const known = new Set((await getCollection("projects")).map((p) => p.id));
-  const unknown = (await getCollection("journal")).filter((e) => !known.has(e.data.project.id));
+  const known = new Set((await getCollection("products")).map((p) => p.id));
+  const unknown = (await getCollection("journal")).filter((e) => !known.has(e.data.product.id));
   if (unknown.length) {
-    const list = unknown.map((e) => `${e.id} -> "${e.data.project.id}"`).join(", ");
-    throw new Error(`src/content/journal: unknown project in ${list}. Use a file name from src/content/projects/: ${[...known].join(", ")}.`);
+    const list = unknown.map((e) => `${e.id} -> "${e.data.product.id}"`).join(", ");
+    throw new Error(`src/content/journal: unknown product in ${list}. Use a file name from src/content/products/: ${[...known].join(", ")}.`);
   }
-  const listed = new Set((await projects()).map((p) => p.id));
+  const listed = new Set((await products()).map((p) => p.id));
   return (await getCollection("journal", visible))
-    .filter((e) => listed.has(e.data.project.id))
+    .filter((e) => listed.has(e.data.product.id))
     .sort(newestFirst((e) => e.data.date));
 }
 
 export type Freshness = "active" | "quiet" | "archived";
 
 export interface Thread {
-  project: CollectionEntry<"projects">;
+  product: CollectionEntry<"products">;
   updates: WriteUp[]; // newest first, never empty
   freshness: Freshness;
 }
 
-/** One thread per project that has write-ups, the most recently touched first. */
+/** One thread per product that has write-ups, the most recently touched first. */
 export async function threads(): Promise<Thread[]> {
-  const byId = new Map((await projects()).map((p) => [p.id, p]));
+  const byId = new Map((await products()).map((p) => [p.id, p]));
   const grouped = new Map<string, WriteUp[]>();
-  for (const e of await journal()) grouped.set(e.data.project.id, [...(grouped.get(e.data.project.id) ?? []), e]);
+  for (const e of await journal()) grouped.set(e.data.product.id, [...(grouped.get(e.data.product.id) ?? []), e]);
   return [...grouped].map(([id, updates]) => {
     const latest = updates[0].data;
     const days = age(latest.date);
     const freshness: Freshness =
       latest.status === "done" || days > ARCHIVE_AFTER_DAYS ? "archived" : days > QUIET_AFTER_DAYS ? "quiet" : "active";
-    return { project: byId.get(id)!, updates, freshness };
+    return { product: byId.get(id)!, updates, freshness };
   });
 }
 

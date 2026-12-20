@@ -1,5 +1,5 @@
 ---
-project: owenos
+product: owenos
 date: 2026-12-06
 title: "OwenOS checks its own work"
 summary: "The first weekly upkeep ran: an agent that reads what the other agents wrote all week, fixes the gaps it is sure about, asks me about the rest, and grades every routine."

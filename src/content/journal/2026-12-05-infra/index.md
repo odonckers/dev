@@ -1,5 +1,5 @@
 ---
-project: infra
+product: infra
 date: 2026-12-05
 title: "Handing my infrastructure to agents, one plan at a time"
 summary: "I put my DNS, every GitHub repo and their project sites into Terraform. Now an agent can change any of it with a pull request, and nothing goes live until I merge."

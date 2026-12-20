@@ -1,5 +1,5 @@
 ---
-project: owenos
+product: owenos
 date: 2026-11-26
 title: "Stopped casting agents as characters"
 summary: "Nineteen agent roles became nine area playbooks. Agents now load the context for the area they work in, instead of playing a part."

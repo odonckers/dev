@@ -1,5 +1,5 @@
 ---
-project: odonckers-dev
+product: odonckers-dev
 date: 2026-12-05
 title: "A sky that follows your sunset, and a journal that writes itself up"
 summary: "The site moved to odonckers.dev, its one-line log became a daily journal, and its colour now follows the sun where you are, from lilac at dawn to navy at midnight."

@@ -3,7 +3,7 @@ title: Android Developer
 org: watchtower
 start: 2022-10-01
 end: 2024-01-01
-projects: [wms, wps, stock-count, jw-language]
+products: [wms, wps, stock-count, jw-language]
 stack: [android, kotlin, jetpack-compose]
 ---
 

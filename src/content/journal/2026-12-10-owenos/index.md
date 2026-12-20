@@ -1,5 +1,5 @@
 ---
-project: owenos
+product: owenos
 date: 2026-12-10
 title: "A second coordinator, and rules that agree"
 summary: "Grok joins OwenOS as a coordinator that can't change the system's shape, so first the system had to stop saying Grok was retired."

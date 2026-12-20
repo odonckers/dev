@@ -5,14 +5,14 @@ Most changes here are one Markdown file. This page is the whole spec, so Owen, o
 ## The rules
 
 - **Public facts only.** The repo and the site are public. Leave out secrets, personal life, clients, employers and other people, and any number you can't point to.
-- **Closed source, open thinking.** A project with `source: closed` gets write-ups like any other, but no code, file paths, internal names, repo links, customers, prices or revenue.
+- **Closed source, open thinking.** A product with `source: closed` gets write-ups like any other, but no code, file paths, internal names, repo links, customers, prices or revenue.
 - **Plain words.** Short sentences, active voice, no hype. Say what changed and why it matters.
 - **Owen merges.** Anything an agent writes arrives as a pull request. Nothing goes live without his yes.
 - **The build is the check.** A wrong field fails `npm run build` with a message naming the file and field.
 
 ## Journal write-ups
 
-One write-up per project for each day it changed. Each is a folder, so its pictures sit beside it:
+One write-up per product for each day it changed. Each is a folder, so its pictures sit beside it:
 
 ```
 src/content/journal/2026-12-04-remembrancer/
@@ -31,7 +31,7 @@ npm run new -- journal remembrancer "From a name to version 0.1"
 
 ```markdown
 ---
-project: remembrancer        # required. A file name in src/content/projects/, without .md
+product: remembrancer        # required. A file name in src/content/products/, without .md
 date: 2026-12-04             # required. The day of the work, YYYY-MM-DD, New York time
 title: "From a name to version 0.1"   # required. 90 characters or fewer
 summary: "One or two sentences that make someone want to read on."   # required. 20 to 280 characters
@@ -59,11 +59,11 @@ draft: true                  # optional. Shows in npm run dev only
 | `research` | Reading, comparing, deciding. |
 | `design` | The shape of the thing: interfaces, models, flows. |
 
-`status` is where the project stands after the day. `done` takes it off the home page.
+`status` is where the product stands after the day. `done` takes it off the home page.
 
 ### The body
 
-Write it for a curious engineer who has never seen the project. A good write-up answers three things:
+Write it for a curious engineer who has never seen the product. A good write-up answers three things:
 
 1. **Why.** Open with the problem or the question. Not "Today I worked on".
 2. **What.** What changed, in plain words. Technical detail is welcome when you explain it.
@@ -116,9 +116,9 @@ Put the file in the write-up's folder and link it relatively. The build resizes 
 - Screenshots: 1280×800 at 2× pixel density, PNG, cropped to what changed, sample data only.
 - Set your best picture as `cover`, so the home page card shows it.
 
-## Projects
+## Products
 
-Path: `src/content/projects/<name>.md`. The file name is the id write-ups use.
+Path: `src/content/products/<name>.md`. The file name is the id write-ups use. Each product has a page at `/products/<name>/`. The bench is `/products/`.
 
 | Field | Notes |
 | --- | --- |
@@ -129,22 +129,37 @@ Path: `src/content/projects/<name>.md`. The file name is the id write-ups use.
 | `links` | `label` and `href`. Leave empty for closed source. |
 | `source` | `open` (default) or `closed`. |
 | `repos` | GitHub repos as `owner/name`. The daily routine only writes up work in these. |
-| `cover`, `coverAlt` | A picture beside the file, shown on the project page and its card. |
-| `featured`, `order`, `draft` | Order on the bench. A draft project hides its write-ups too. |
+| `cover`, `coverAlt` | A picture beside the file, shown on the product page and its card. |
+| `featured`, `order`, `draft` | Order on the bench. A draft product hides its write-ups too. |
 
 The body is a few paragraphs: what it is, the problem, how it works.
 
-To add a new project, add its file with `draft: true` in the same pull request as its first write-up. Owen removes the line when it can be public.
+To add a new product, add its file with `draft: true` in the same pull request as its first write-up. Owen removes the line when it can be public.
+
+## Projects
+
+Path: `src/content/projects/<name>.md`. A project is a work initiative. Each has a page at `/projects/<name>/`. There is no `/projects/` index: that path redirects to `/products/`. A project slug must not match a product slug.
+
+| Field | Notes |
+| --- | --- |
+| `title`, `summary` | Required. |
+| `work` | File names in `src/content/work/`. The role lists the project on the work timeline. |
+| `products` | File names in `src/content/products/` the project was built on. |
+| `start`, `end` | Optional dates. |
+| `stack` | Slugs from `src/content/tech/`. |
+| `order`, `draft` | Order on the role. A draft stays off the live site. |
+
+The body says what the project is. Keep employer projects off personal layers and off `scripts/profile.mjs`.
 
 ## Layers
 
-Projects stack in layers, one file each in `src/content/layers/`. The ground comes first on the page.
+Products stack in layers, one file each in `src/content/layers/`. The ground comes first on the page.
 
 | Layer | Level | Holds |
 | --- | --- | --- |
 | `foundation` | 0 | What everything else runs on: OwenOS and the infrastructure. |
 | `site` | 1 | This site, where the work shows. |
-| `projects` | 2 | What I build on top. The default for a project with no `layer`. |
+| `projects` | 2 | What I build on top. The default for a product with no `layer`. |
 | `spikes` | 2 | Short bets that prove an idea or end it. Layers on the same level sit side by side. |
 
 ```yaml
@@ -159,7 +174,7 @@ The words under the heading: what this layer does for the ones above it.
 
 ## Stack: services, tools and languages
 
-One file per thing I work with in `src/content/tech/`. The file name is the slug that projects, write-ups and stories list under `stack`. Each gets a page at `/stack/<slug>/` that lists everything using it, and the home page's stack section lists them all.
+One file per thing I work with in `src/content/tech/`. The file name is the slug that products, write-ups and stories list under `stack`. Each gets a page at `/stack/<slug>/` that lists everything using it, and the home page's stack section lists them all.
 
 ```yaml
 ---
@@ -169,7 +184,7 @@ href: https://developer.hashicorp.com/terraform   # required. Its own site
 logo: terraform     # its brand's mark, as a Simple Icons slug (simpleicons.org). The maker's mark is fine when the product has none
 ---
 
-One or two sentences on how I use it, naming the projects. No version numbers, accounts or secrets.
+One or two sentences on how I use it, naming the products. No version numbers, accounts or secrets.
 ```
 
 After adding a `logo`, run `node scripts/logos.mjs` and commit `src/logos/`. It copies the official mark from Simple Icons (CC0); never redraw a brand's mark.
@@ -231,7 +246,7 @@ Computers took too much of our day. I want them to give it back.
 | `now` | what I'm reading and studying, from `src/content/now/` |
 | `values` | everything in `src/content/values/` |
 | `articles` | the posts in `src/content/articles/` |
-| `projects` | the projects in `src/content/projects/`, stacked by layer |
+| `products` | the products in `src/content/products/`, stacked by layer |
 | `tech` | the stack in `src/content/tech/`, grouped by kind |
 | `keys` | `items` as a table of keys (`title`) and what they do (`text`), beside the body. Only `keys.md` uses it, and it shows in the footer of every page rather than on the home page |
 
@@ -241,8 +256,8 @@ To add a section, copy a file, give it a new name and `order`, and pick `shows`.
 
 The site rebuilds every day, so ages stay true without a commit.
 
-- A project with no write-up in **30 days** shows as quiet.
-- After **90 days**, or once its latest status is `done`, it leaves the home page. Its write-ups stay on `/journal/` and its project page.
+- A product with no write-up in **30 days** shows as quiet.
+- After **90 days**, or once its latest status is `done`, it leaves the home page. Its write-ups stay on `/journal/` and its product page.
 - A finished book stays on the home page, marked finished.
 
 The numbers live in `src/lib.ts`.
@@ -253,6 +268,8 @@ The numbers live in `src/lib.ts`.
 | --- | --- | --- |
 | Values | `src/content/values/` | `title`, `story` (a file name in `articles/`), `order`, `draft` |
 | Articles | `src/content/articles/` | `title`, `summary`, `published`, `topics`, `stack`, `work`, `lesson`, `order`, `draft` |
+| Work | `src/content/work/` | `title`, `org`, `products`, `start`, `end`, `stack`, `draft` |
+| Projects | `src/content/projects/` | `title`, `summary`, `work`, `products`, `start`, `end`, `stack`, `order`, `draft` |
 
 The schema for all of it is `src/content.config.ts`.
 

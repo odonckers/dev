@@ -1,0 +1,14 @@
+---
+import Base from "../../layouts/Base.astro";
+import Layers from "../../components/Layers.astro";
+import OrgList from "../../components/OrgList.astro";
+---
+<Base title="Products" file="products/" field description="What Owen Donckers builds, in three layers: the systems his agents run on, the site that shows the work, and the products on top.">
+  <section class="pagehead wrap" slot="field" aria-labelledby="t">
+    <h1 id="t">What’s on my bench</h1>
+    <p>Three layers. The ground runs my agents and my infrastructure, the site shows the work, and the products and spikes on top are what I build. Below them is the company I run.</p>
+  </section>
+  <section class="section" aria-label="Products" data-file="products/">
+    <div class="wrap"><Layers /><OrgList /></div>
+  </section>
+</Base>

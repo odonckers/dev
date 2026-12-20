@@ -1,57 +1,32 @@
 ---
-import { getEntry, getEntries, render } from "astro:content";
+import { getEntries, getEntry, render } from "astro:content";
 import Base from "../../layouts/Base.astro";
-import { Image } from "astro:assets";
-import JournalCard from "../../components/JournalCard.astro";
-import { projects, threads, layerOf, postsOf } from "../../lib";
+import TechLinks from "../../components/TechLinks.astro";
+import { projects, month } from "../../lib";
 import { url } from "../../site";
 
 export async function getStaticPaths() {
   return (await projects()).map((project) => ({ params: { slug: project.id }, props: { project } }));
 }
+
 const { project } = Astro.props;
 const d = project.data;
 const { Content } = await render(project);
-const layer = await getEntry("layers", layerOf(project));
-const org = d.org && (await getEntry(d.org));
-const posts = postsOf(project, org);
-const stack = await getEntries(d.stack);
-const updates = (await threads()).find((t) => t.project.id === project.id)?.updates ?? [];
+const roles = await Promise.all((await getEntries(d.work)).map(async (r) => ({ ...r, orgName: (await getEntry(r.data.org)).data.name })));
+const linked = await getEntries(d.products);
+const span = d.start ? `${month(d.start)} to ${d.end ? month(d.end) : "now"}` : undefined;
 ---
-<Base title={d.name} description={d.tagline} file={`projects/${project.id}.md`}>
+<Base title={d.title} description={d.summary} file={`projects/${project.id}.md`}>
   <article class="reading" aria-labelledby="t">
     <header>
-      <p class="back"><a href={url("/projects/")}>projects/</a></p>
-      <h1 id="t">{d.name}</h1>
-      <p class="summary">{d.tagline}</p>
-      <ul class="chips" aria-label="Status and stack">
-        {org && <li><a href={url(`/orgs/${org.id}/`)}>a {org.data.name} project</a></li>}
-        {layer && <li>layer {layer.data.level}: {layer.data.title.toLowerCase()}</li>}
-        <li>{d.status.toLowerCase()}</li>
-        {d.source === "closed" && <li>closed source</li>}
-        {stack.map((t) => <li><a href={url(`/stack/${t.id}/`)}>{t.data.name}</a></li>)}
-      </ul>
+      <p class="back"><a href={url("/#work")}>work.md</a></p>
+      <h1 id="t">{d.title}</h1>
+      <p class="summary">{d.summary}</p>
+      {span && <p class="meta">{span}</p>}
+      {roles.length > 0 && <p class="meta">from {roles.map((r, i) => <>{i > 0 && ", "}<a href={url(`/#work-${r.id}`)}>{r.data.title}</a> at {r.orgName}</>)}</p>}
+      {linked.length > 0 && <p class="meta">{linked.map((p, i) => <>{i > 0 && " · "}<a href={url(`/products/${p.id}/`)}>{p.data.name}</a></>)}</p>}
+      <TechLinks stack={d.stack} class="meta" />
     </header>
-    {d.cover && (
-      <figure class="cover-figure">
-        <Image src={d.cover} alt={d.coverAlt!} widths={[720, 1280, 1600]} sizes="(max-width: 60rem) 100vw, 56rem" loading="eager" />
-      </figure>
-    )}
     <div class="prose"><Content /></div>
-    {d.links.length > 0 && (
-      <p class="next">{d.links.map((l, i) => <a class:list={["btn", i > 0 && "ghost"]} href={l.href}>{l.label}</a>)}</p>
-    )}
-    {org && posts && (
-      <section class="project-log" id="posts" aria-labelledby="posts-t">
-        <h2 id="posts-t">Updates</h2>
-        <div class="prose"><p>{d.name} posts its updates on the {org.data.name} blog, so they aren’t repeated here. <a href={posts}>Read them on {new URL(posts).host}</a>.</p></div>
-      </section>
-    )}
-    {updates.length > 0 && (
-      <section class="project-log" id="journal" aria-labelledby="log-t" data-file={`journal/${project.id}`}>
-        <h2 id="log-t">Journal</h2>
-        <div class="cards stack">{updates.map((e) => <JournalCard entry={e} />)}</div>
-      </section>
-    )}
   </article>
 </Base>
