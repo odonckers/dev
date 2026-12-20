@@ -33,7 +33,7 @@ const layers = defineCollection({
 });
 
 // The services, tools and languages Owen works with, one file each in src/content/tech/. The file name is the
-// slug projects, write-ups and stories list under `stack`. The body says how Owen uses it.
+// slug products, write-ups and stories list under `stack`. The body says how Owen uses it.
 const tech = defineCollection({
   loader: glob({ pattern: "*.md", base: "./src/content/tech" }),
   schema: z.object({
@@ -48,7 +48,7 @@ const tech = defineCollection({
   }),
 });
 
-// Organizations Owen owns or works for, one file each in src/content/orgs/. A project names its org with `org:`.
+// Organizations Owen owns or works for, one file each in src/content/orgs/. A product names its org with `org:`.
 const orgs = defineCollection({
   loader: glob({ pattern: "*.md", base: "./src/content/orgs" }),
   schema: ({ image }) =>
@@ -56,11 +56,11 @@ const orgs = defineCollection({
       name: z.string(),
       tagline: z.string(),
       // owner: a company Owen runs, listed under "What I run". employer: where Owen works; its roles show on the
-      // work timeline and its projects stay out of the layers.
+      // work timeline and its products stay out of the layers.
       relation: z.enum(["owner", "employer"]).default("owner"),
       // Its own site.
       href: z.string().url().optional(),
-      // Where its projects' posts are listed: each project's are at `${projectPages}${project id}/`.
+      // Where its products' posts are listed: each product's are at `${projectPages}${product id}/`.
       projectPages: z.string().url().optional(),
       links: z.array(z.object({ label: z.string(), href: z.string().url() })).default([]),
       cover: image().optional(),
@@ -77,8 +77,8 @@ const work = defineCollection({
     title: z.string(),
     // A file name in src/content/orgs/.
     org: reference("orgs"),
-    // Products worked on in the role: file names in src/content/projects/ that belong to the same org.
-    projects: z.array(reference("projects")).default([]),
+    // Products worked on in the role: file names in src/content/products/ that belong to the same org.
+    products: z.array(reference("products")).default([]),
     start: z.coerce.date(),
     // Left out while Owen still holds the role.
     end: z.coerce.date().optional(),
@@ -88,9 +88,9 @@ const work = defineCollection({
   }).refine((d) => !d.end || d.end > d.start, { message: "a role ends after it starts", path: ["end"] }),
 });
 
-// Things Owen builds. One Markdown file per project in src/content/projects/.
-const projects = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./src/content/projects" }),
+// Things Owen builds. One Markdown file per product in src/content/products/.
+const products = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/products" }),
   schema: ({ image }) =>
     z.object({
       name: z.string(),
@@ -101,15 +101,15 @@ const projects = defineCollection({
       links: z.array(z.object({ label: z.string(), href: z.string().url() })).default([]),
       // open: the source is public. closed: a private repo, written about in the open but never linked or quoted.
       source: z.enum(["open", "closed"]).default("open"),
-      // GitHub repos ("owner/name") whose daily work the journal routine writes up under this project.
+      // GitHub repos ("owner/name") whose daily work the journal routine writes up under this product.
       repos: z.array(z.string().regex(/^[\w.-]+\/[\w.-]+$/, "use owner/name")).default([]),
       // A picture of the thing itself: a screenshot, a diagram, a photo. Kept beside the file.
       cover: image().optional(),
       coverAlt: z.string().optional(),
-      // Which layer it sits in: a file name in src/content/layers/, without .md. Left out, it is one of the projects.
+      // Which layer it sits in: a file name in src/content/layers/, without .md. Left out, it is one of the products.
       layer: reference("layers").optional(),
       // The organization it belongs to: a file name in src/content/orgs/. Its updates live on the org's blog, not
-      // in this site's journal, so an org project lists no `repos`.
+      // in this site's journal, so an org product lists no `repos`.
       org: reference("orgs").optional(),
       featured: z.boolean().default(false),
       order: z.number().default(100),
@@ -117,24 +117,43 @@ const projects = defineCollection({
       draft: z.boolean().default(false),
     })
       .refine((d) => !d.cover || d.coverAlt, { message: "a cover needs coverAlt", path: ["coverAlt"] })
-      .refine((d) => !d.org || d.repos.length === 0, { message: "an org project posts on its org's blog, so leave out repos", path: ["repos"] }),
+      .refine((d) => !d.org || d.repos.length === 0, { message: "an org product posts on its org's blog, so leave out repos", path: ["repos"] }),
 });
 
-// What Owen worked on, one write-up per project per day, in src/content/journal/.
+// Work initiatives. One Markdown file per project in src/content/projects/. Each has a page at /projects/<id>/.
+const projects = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/projects" }),
+  schema: z.object({
+    title: z.string(),
+    summary: z.string(),
+    // Roles from src/content/work/ the project was worked on during. The role lists it on the timeline.
+    work: z.array(reference("work")).default([]),
+    // Products from src/content/products/ the project was built on.
+    products: z.array(reference("products")).default([]),
+    start: z.coerce.date().optional(),
+    end: z.coerce.date().optional(),
+    // Slugs from src/content/tech/ the project used.
+    stack: z.array(reference("tech")).default([]),
+    order: z.number().default(100),
+    draft: z.boolean().default(false),
+  }).refine((d) => !d.end || !d.start || d.end > d.start, { message: "a project ends after it starts", path: ["end"] }),
+});
+
+// What Owen worked on, one write-up per product per day, in src/content/journal/.
 // Each write-up is a folder: index.md plus any pictures it uses. CONTRIBUTING.md is the spec.
 const journal = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/journal" }),
   schema: ({ image }) =>
     z.object({
-      // Must name a file in src/content/projects/, so only listed projects reach the site.
-      project: reference("projects"),
+      // Must name a file in src/content/products/, so only listed products reach the site.
+      product: reference("products"),
       date: z.coerce.date(),
       title: z.string().min(3).max(90),
       // One or two sentences: the hook on cards, in feeds and in link previews.
       summary: z.string().min(20).max(280),
       // What kind of day it was.
       kind: z.enum(["spike", "build", "fix", "ship", "research", "design"]),
-      // Where the project stands after this day.
+      // Where the product stands after this day.
       status: z.enum(["building", "shipped", "paused", "done"]),
       // hand: Owen wrote it. routine: the daily routine drafted it from the day's work and Owen merged it.
       by: z.enum(["hand", "routine"]).default("hand"),
@@ -181,7 +200,7 @@ const home = defineCollection({
   schema: z.object({
     title: z.string(),
     order: z.number(),
-    shows: z.enum(["hero", "text", "points", "steps", "journal", "now", "values", "articles", "projects", "tech", "work", "keys"]).default("text"),
+    shows: z.enum(["hero", "text", "points", "steps", "journal", "now", "values", "articles", "products", "tech", "work", "keys"]).default("text"),
     // For points, steps and keys: the rows themselves. `gate` marks the step a person must approve.
     items: z.array(z.object({ title: z.string(), text: z.string().default(""), gate: z.boolean().default(false) })).default([]),
     // Buttons under the section. A path like /journal/ or an anchor like #build.
@@ -194,4 +213,4 @@ const home = defineCollection({
   }),
 });
 
-export const collections = { orgs, work, layers, tech, articles, projects, journal, now, values, home };
+export const collections = { orgs, work, layers, tech, articles, products, projects, journal, now, values, home };

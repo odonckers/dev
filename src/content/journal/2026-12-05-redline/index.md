@@ -1,5 +1,5 @@
 ---
-project: redline
+product: redline
 date: 2026-12-05
 title: "Redline starts over, in the terminal"
 summary: "I replaced Redline's desktop app with a keyboard-first terminal app for issue trackers. It speaks one query language, loads only what's on screen, and paces every request so it never gets anyone rate-limited."

@@ -1,5 +1,5 @@
 ---
-project: odonckers-dev
+product: odonckers-dev
 date: 2026-12-07
 title: "The site says hello first"
 summary: "The home page used to open with a slogan. Now it opens with my name and a hello, and the GitHub profile follows. Calmshell, the design behind the site, also moved out to a home of its own."

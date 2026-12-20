@@ -15,7 +15,7 @@ items:
   - title: ":e stack"
     text: the tools and languages I work with
   - title: ":e redline"
-    text: open a project or post by name, Tab completes
+    text: open a product, project or post by name, Tab completes
   - title: "?"
     text: this table
   - title: ":q"

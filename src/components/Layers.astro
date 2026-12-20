@@ -1,6 +1,6 @@
 ---
 import { render } from "astro:content";
-import ProjectSheet from "./ProjectSheet.astro";
+import ProductSheet from "./ProductSheet.astro";
 import { layered } from "../lib";
 interface Props { brief?: boolean }
 const { brief = false } = Astro.props;
@@ -11,17 +11,17 @@ const levels = await Promise.all(
   })),
 );
 ---
-<ol class="stack-of" aria-label="Projects by layer, from the ground up">
+<ol class="stack-of" aria-label="Products by layer, from the ground up">
   {levels.map(({ level, groups }) => (
     <li class:list={["level", level === 0 && "ground"]} data-level={level}>
-      {groups.map(({ layer, projects, Content }) => (
-        <section class="layer" aria-labelledby={`l-${layer.id}`} style={`--n:${projects.length}`}>
+      {groups.map(({ layer, products, Content }) => (
+        <section class="layer" aria-labelledby={`l-${layer.id}`} style={`--n:${products.length}`}>
           <header>
             <p class="n" aria-hidden="true">layer {level}</p>
             <h3 id={`l-${layer.id}`}>{layer.data.title}</h3>
             <div class="about"><Content /></div>
           </header>
-          <div class="bench">{projects.map((p) => <ProjectSheet project={p} brief={brief && level > 0} level={4} />)}</div>
+          <div class="bench">{products.map((p) => <ProductSheet product={p} brief={brief && level > 0} level={4} />)}</div>
         </section>
       ))}
     </li>

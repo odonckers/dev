@@ -1,5 +1,5 @@
 ---
-project: redline
+product: redline
 date: 2026-12-06
 title: "Redline 0.2.0 ships, and releases itself from now on"
 summary: "The terminal rebuild went out as Redline 0.2.0, with binaries for macOS and Linux and a Homebrew formula. Releases now start from a pull request I merge, not a tag I push by hand."

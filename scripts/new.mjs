@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 // Start a new journal write-up or now item with every required field filled in. CONTRIBUTING.md is the spec.
 //
-//   npm run new -- journal <project> "<title>" [--kind build] [--status building] [--date 2026-12-05] [--by routine]
+//   npm run new -- journal <product> "<title>" [--kind build] [--status building] [--date 2026-12-05] [--by routine]
 //   npm run new -- now <reading|studying|curious> "<title>" [--by "Author"] [--href https://...]
 //
-// A write-up is a folder, src/content/journal/<date>-<project>/index.md, so its pictures sit beside it.
+// A write-up is a folder, src/content/journal/<date>-<product>/index.md, so its pictures sit beside it.
 // Prints the path it wrote. It never overwrites: a second write-up for the same day gets "-2".
 import { existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -30,9 +30,9 @@ const free = (path) => { let p = path; for (let n = 2; existsSync(p); n++) p = p
 if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) fail(`--date must be YYYY-MM-DD, got "${date}"`);
 
 if (type === "journal") {
-  const projects = readdirSync(join(root, "src/content/projects")).filter((f) => f.endsWith(".md")).map((f) => f.slice(0, -3));
-  if (!projects.includes(a)) fail(`project must be one of: ${projects.join(", ")}. Add src/content/projects/${a ?? "<name>"}.md first.`);
-  if (!title) fail('give a title: npm run new -- journal <project> "<title>"');
+  const products = readdirSync(join(root, "src/content/products")).filter((f) => f.endsWith(".md")).map((f) => f.slice(0, -3));
+  if (!products.includes(a)) fail(`product must be one of: ${products.join(", ")}. Add src/content/products/${a ?? "<name>"}.md first.`);
+  if (!title) fail('give a title: npm run new -- journal <product> "<title>"');
   const kind = opt.kind ?? "build";
   const status = opt.status ?? "building";
   if (!KINDS.includes(kind)) fail(`--kind must be one of: ${KINDS.join(", ")}`);
@@ -41,12 +41,12 @@ if (type === "journal") {
   const dir = free(join(root, "src/content/journal", `${date}-${a}`));
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, "index.md"), `---
-project: ${a}
+product: ${a}
 date: ${date}
 title: ${q(title)}
 summary: "TODO: one or two sentences that make someone want to read on."
 kind: ${kind}            # ${KINDS.join(" | ")}
-status: ${status}        # ${STATUS.join(" | ")}, where the project stands after today
+status: ${status}        # ${STATUS.join(" | ")}, where the product stands after today
 by: ${by}               # hand | routine
 # cover: ./cover.png     # a picture in this folder, shown on cards and at the top
 # coverAlt: "What the picture shows"

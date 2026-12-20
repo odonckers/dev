@@ -10,15 +10,15 @@ import WorkList from "../components/WorkList.astro";
 import JournalCard from "../components/JournalCard.astro";
 import NowList from "../components/NowList.astro";
 import ValueList from "../components/ValueList.astro";
-import { posts, projects, journal, nowItems, values, shownHomeSections, day, iso } from "../lib";
+import { posts, products, journal, nowItems, values, shownHomeSections, day, iso } from "../lib";
 import { url } from "../site";
 
 // Every section's words live in src/content/home/. This page only decides how each kind is drawn.
 const allPosts = await posts();
-const allProjects = await projects();
+const allProducts = await products();
 const allValues = await values();
 const latest = (await journal()).slice(0, 3);
-const names = new Map(allProjects.map((p) => [p.id, p.data.name]));
+const names = new Map(allProducts.map((p) => [p.id, p.data.name]));
 const { current, finished } = await nowItems();
 
 const sections = await Promise.all(
@@ -62,11 +62,11 @@ const href = (h: string) => (h.startsWith("/") ? url(h) : h);
           {say}
           {shows === "points" && <ul class="bets">{items.map((b) => <li><h3>{b.title}</h3><p>{b.text}</p></li>)}</ul>}
           {shows === "steps" && <ol class="run">{items.map((r) => <li class:list={[r.gate && "gate"]}><b>{r.title}</b><span>{r.text}</span></li>)}</ol>}
-          {shows === "journal" && <div class="cards lead">{latest.map((e) => <JournalCard entry={e} projectName={names.get(e.data.project.id)} />)}</div>}
+          {shows === "journal" && <div class="cards lead">{latest.map((e) => <JournalCard entry={e} productName={names.get(e.data.product.id)} />)}</div>}
           {shows === "now" && <NowList items={current} finished={finished} />}
           {shows === "values" && <ValueList items={allValues} />}
           {shows === "articles" && <PostList items={allPosts} brief />}
-          {shows === "projects" && <><Layers brief /><OrgList /></>}
+          {shows === "products" && <><Layers brief /><OrgList /></>}
           {shows === "work" && <WorkList />}
           {shows === "tech" && <TechList />}
           {actions.length > 0 && (

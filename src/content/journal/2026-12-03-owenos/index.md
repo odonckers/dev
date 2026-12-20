@@ -1,5 +1,5 @@
 ---
-project: owenos
+product: owenos
 date: 2026-12-03
 title: "Version 3: seven plain scheduled tasks, every prompt versioned"
 summary: "Fifteen scheduled agents became seven, and each now runs from a saved prompt version, so a change to how it works can be reviewed and rolled back."

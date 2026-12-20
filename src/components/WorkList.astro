@@ -4,7 +4,7 @@ import TechLinks from "./TechLinks.astro";
 import { timeline, month, iso } from "../lib";
 import { url } from "../site";
 // Roles as a timeline, latest at the top, one block per organization. Each role links the products worked on in it
-// and shows the articles that came out of it.
+// and shows the projects and articles that came out of it.
 const orgs = await Promise.all(
   (await timeline()).map(async (o) => ({
     ...o,
@@ -21,7 +21,7 @@ const span = (start: Date, end?: Date) => `${month(start)} to ${end ? month(end)
         <p class="when">{span(o.start, o.end)}</p>
       </header>
       <ol>
-        {o.rows.map(({ role, products, stories, Content }) => (
+        {o.rows.map(({ role, products, projects, stories, Content }) => (
           <li id={`work-${role.id}`} class:list={[!role.data.end && "current"]}>
             <div class="head">
               <h4>{role.data.title}</h4>
@@ -29,7 +29,12 @@ const span = (start: Date, end?: Date) => `${month(start)} to ${end ? month(end)
             </div>
             <div class="how"><Content /></div>
             {products.length > 0 && (
-              <p class="products">{products.map((p, i) => <>{i > 0 && <span aria-hidden="true"> · </span>}<a href={url(`/projects/${p.id}/`)}>{p.data.name}</a></>)}</p>
+              <p class="products">{products.map((p, i) => <>{i > 0 && <span aria-hidden="true"> · </span>}<a href={url(`/products/${p.id}/`)}>{p.data.name}</a></>)}</p>
+            )}
+            {projects.length > 0 && (
+              <ul class="posts stories" aria-label="Projects">
+                {projects.map((p) => <li><a href={url(`/projects/${p.id}/`)}><h5>{p.data.title}</h5><p>{p.data.summary}</p></a></li>)}
+              </ul>
             )}
             {stories.length > 0 && (
               <ul class="posts stories" aria-label="Articles">

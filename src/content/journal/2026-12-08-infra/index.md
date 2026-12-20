@@ -1,5 +1,5 @@
 ---
-project: infra
+product: infra
 date: 2026-12-08
 title: "Retiring a project in two pull requests"
 summary: "I shut Remembrancer down. Archiving its repo took one new setting in Terraform, and taking its docs site offline taught me what Terraform can't do to a repo that GitHub has frozen."

@@ -1,5 +1,5 @@
 ---
-project: odonckers-dev
+product: odonckers-dev
 date: 2026-12-04
 title: "A portfolio you drive like Neovim"
 summary: "I built this site as a Neovim buffer: a statusline, j and k between sections, and a working command line where :q tells you to go talk to someone."

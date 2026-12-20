@@ -7,7 +7,7 @@ import "@fontsource-variable/inter/opsz.css";
 import "../styles/site.css";
 import { site, url } from "../site";
 import { getCollection, getEntry, render } from "astro:content";
-import { posts, projects, orgs, shownHomeSections } from "../lib";
+import { posts, products, projects, orgs, shownHomeSections } from "../lib";
 
 interface Props {
   title?: string;
@@ -39,7 +39,7 @@ const sections = (await shownHomeSections())
 const nav = [
   { href: url("/journal/"), label: "journal", icon: "notebook" },
   { href: url("/articles/"), label: "articles", icon: "page" },
-  { href: url("/projects/"), label: "projects", icon: "tiles" },
+  { href: url("/products/"), label: "products", icon: "tiles" },
 ];
 // Where to find Owen off the site: icons only, beside his name and apart from the areas above.
 const elsewhere = [
@@ -52,9 +52,11 @@ const targets = Object.fromEntries([
   ["home", home],
   ...sections.map((s) => [s.id, `${home}#${s.id}`]),
   ["articles", url("/articles/")],
-  ["projects", url("/projects/")],
+  ["products", url("/products/")],
+  ["projects", url("/products/")],
   ["journal", url("/journal/")],
   ...(await posts()).map((p) => [p.id, url(`/articles/${p.id}/`)]),
+  ...(await products()).map((p) => [p.id, url(`/products/${p.id}/`)]),
   ...(await projects()).map((p) => [p.id, url(`/projects/${p.id}/`)]),
   ...(await orgs()).map((o) => [o.id, url(`/orgs/${o.id}/`)]),
   ...(await getCollection("tech")).map((t) => [t.id, url(`/stack/${t.id}/`)]),
@@ -160,7 +162,7 @@ const targets = Object.fromEntries([
         <label for="cmd">:</label>
         <input id="cmd" name="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" list="cmd-list" />
         <datalist id="cmd-list">
-          {["help", "now", "journal", "articles", "projects", "stack", "home", "q", ...Object.keys(targets).map((t) => `e ${t}`)].map((c) => <option value={c} />)}
+          {["help", "now", "journal", "articles", "products", "stack", "home", "q", ...Object.keys(targets).map((t) => `e ${t}`)].map((c) => <option value={c} />)}
         </datalist>
       </form>
       <p class="complete">Try <code>help</code>, <code>e journal</code>, <code>e redline</code> or <code>q</code>. Tab completes.</p>

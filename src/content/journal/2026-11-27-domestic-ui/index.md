@@ -1,5 +1,5 @@
 ---
-project: domestic-ui
+product: domestic-ui
 date: 2026-11-27
 title: "Docs search, a faster CI, and one markup for three frameworks"
 summary: "The slowest docs test went from minutes to milliseconds, and the Vue and Svelte demos now use the same native markup as plain HTML."

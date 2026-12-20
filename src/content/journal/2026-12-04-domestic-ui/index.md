@@ -1,5 +1,5 @@
 ---
-project: domestic-ui
+product: domestic-ui
 date: 2026-12-04
 title: "A UI audit: fifteen bugs fixed, six design changes in"
 summary: "A review pass with design-review skills turned up fifteen bugs and six design changes. All of them went in."

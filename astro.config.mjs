@@ -16,7 +16,33 @@ export default defineConfig({
   },
   // The short log became the journal on 2026-12-05.
   // /stack/ became a home section on 2026-12-12; /now/ was retired.
-  redirects: { "/log/": "/journal/", "/writing/": "/articles/", "/writing/[slug]": "/articles/[slug]", "/now/": "/", "/stack/": "/#stack" },
+  redirects: {
+    "/log/": "/journal/",
+    "/writing/": "/articles/",
+    "/writing/[slug]": "/articles/[slug]",
+    "/now/": "/",
+    "/stack/": "/#stack",
+    // The bench moved from /projects/ to /products/ on 2026-12-20. Old product URLs keep working.
+    "/projects/": "/products/",
+    "/projects/berean/": "/products/berean/",
+    "/projects/calmshell/": "/products/calmshell/",
+    "/projects/conventions/": "/products/conventions/",
+    "/projects/documents/": "/products/documents/",
+    "/projects/domestic-ui/": "/products/domestic-ui/",
+    "/projects/infra/": "/products/infra/",
+    "/projects/jw-language/": "/products/jw-language/",
+    "/projects/login/": "/products/login/",
+    "/projects/mordant/": "/products/mordant/",
+    "/projects/odonckers-dev/": "/products/odonckers-dev/",
+    "/projects/owenos/": "/products/owenos/",
+    "/projects/redline/": "/products/redline/",
+    "/projects/skills/": "/products/skills/",
+    "/projects/stock-count/": "/products/stock-count/",
+    "/projects/tessera/": "/products/tessera/",
+    "/projects/wms/": "/products/wms/",
+    "/projects/worldpane/": "/products/worldpane/",
+    "/projects/wps/": "/products/wps/",
+  },
   // A link-preview card for every page, drawn after the build.
   integrations: [cards()],
 });

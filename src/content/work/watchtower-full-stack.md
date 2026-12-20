@@ -2,7 +2,7 @@
 title: Senior Software and Product Engineer
 org: watchtower
 start: 2024-01-01
-projects: [login, documents]
+products: [login, documents]
 stack: [dotnet, duende-identityserver, openid-connect, razor, angular, kubernetes, datadog, opentelemetry]
 ---
 

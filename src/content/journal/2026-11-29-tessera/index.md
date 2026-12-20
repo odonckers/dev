@@ -1,5 +1,5 @@
 ---
-project: tessera
+product: tessera
 date: 2026-11-29
 title: "Proved the composition loop in a browser"
 summary: "A prototype where the interface is composed for each question, checked against a registry, and retried until it passes. 47 tests cover retry and fallback."
