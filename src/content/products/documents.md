@@ -1,6 +1,6 @@
 ---
-name: APPS JW
-tagline: A decade-old PHP system whose document inbox moved to C# and Cosmos DB.
+name: Documents
+tagline: The legacy product moving from APPS JW to CDH. Its document inbox moved from PHP and freeform wikitext to C# and Cosmos DB.
 status: Shipping
 source: closed
 org: watchtower
@@ -8,7 +8,7 @@ stack: [dotnet, angular]
 order: 21
 ---
 
-APPS JW is a decade-old legacy PHP system. The document inbox side of it moved to C# and Cosmos DB as work on JW Login.
+Documents is the legacy product moving from APPS JW to CDH. APPS JW is a decade-old legacy PHP system. The document inbox side of it moved to C# and Cosmos DB as work on JW Login.
 
 Document links and translations lived in abused, freeform wikitext, including nested tables. A parser turns that wikitext into strict objects. The new inbox rolled out through a beta with essentially no downtime, and filtering, speed and notifications improved.
 

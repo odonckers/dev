@@ -6,7 +6,7 @@ stack: [typescript, postgres, mcp, docker]
 org: textor
 links:
   - label: Docs
-    href: https://docs.mordant.app
+    href: https://usemordant.dev
   - label: Source
     href: https://github.com/TextorHQ/mordant
 order: 2
