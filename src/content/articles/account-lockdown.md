@@ -22,4 +22,4 @@ That changed the question. We weren't designing a lock button. We were designing
 
 So we built workflow plus software. Anyone involved can record the person's real-world state, even straight from a phone call, and the account's state and access follow from it. The person comes first, and the account follows the person.
 
-<!-- Owen: add a sentence or two on how you brought the team from "add a lock button" to designing the workflow, and the result: how fast a lockdown happens now, who can act, how it has held up. -->
+Today accounts are actively quarantined roughly within 2 hours of an incident, and can later be unquarantined once safe.

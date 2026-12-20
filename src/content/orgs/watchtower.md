@@ -1,6 +1,6 @@
 ---
 name: Watchtower
-tagline: Where I work, in Systems, on JW Login, APPS JW, the printery warehouse apps and JW Language.
+tagline: Where I work, in Systems, on JW Login, Documents, the printery warehouse apps and JW Language.
 relation: employer
 order: 2
 ---

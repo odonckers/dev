@@ -16,12 +16,12 @@ So before asking anyone else to change, we went first. We dogfooded it on a smal
 
 ## Paced for people
 
-Then we rolled it out in stages, each paced so the people could keep up. Once teams were trained and onboarded, we added more, and eventually real-user monitoring.
+Then we rolled it out in stages, each paced so the people could keep up. I trained or onboarded 60+ teams. Once teams were trained and onboarded, we added more, and eventually real-user monitoring.
+
+I also led the move of application logging from Splunk and Graylog to Datadog, and presented the live-tail versus indexed retention trade-off to the developer discipline. Teams were encouraged and excited by the transition and quickly adopted it.
 
 ## What changed
 
 When teams could see how people used their product, they started to care about it differently. They wanted to know whether clients were using what they built. We were teaching product ownership along with observability.
 
 As teams took that ownership, work came off our plate, which freed us to focus on architecture elsewhere.
-
-<!-- Owen: add numbers you can stand behind: teams trained, teams onboarded, what real-user monitoring showed. -->

@@ -22,4 +22,4 @@ The first one came from something people wanted: an AI assistant they could keep
 
 A sidebar has to live inside a shell, a frame around the app, and that was the piece the new architecture needed first. So we built the shell to deliver the assistant. Every team got the assistant without changing its own architecture, and we got our foothold toward micro-frontends.
 
-<!-- Owen: add where the shell stands today, how many apps or teams use it, and the next step on the path. -->
+The transition is ongoing, and teams are actively working on it today.

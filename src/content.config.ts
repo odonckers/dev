@@ -84,6 +84,8 @@ const work = defineCollection({
     end: z.coerce.date().optional(),
     // Slugs from src/content/tech/ the role used.
     stack: z.array(reference("tech")).default([]),
+    // Tie-break when several roles share a start date, such as the parallel Watchtower titles.
+    order: z.number().default(100),
     draft: z.boolean().default(false),
   }).refine((d) => !d.end || d.end > d.start, { message: "a role ends after it starts", path: ["end"] }),
 });

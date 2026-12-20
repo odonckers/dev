@@ -27,7 +27,7 @@ export async function orgs(): Promise<CollectionEntry<"orgs">[]> {
 
 /** Roles Owen has held, the current one first. */
 export async function work(): Promise<CollectionEntry<"work">[]> {
-  return (await getCollection("work", visible)).sort((a, b) => (b.data.end?.getTime() ?? Infinity) - (a.data.end?.getTime() ?? Infinity) || b.data.start.getTime() - a.data.start.getTime());
+  return (await getCollection("work", visible)).sort((a, b) => (b.data.end?.getTime() ?? Infinity) - (a.data.end?.getTime() ?? Infinity) || b.data.start.getTime() - a.data.start.getTime() || a.data.order - b.data.order);
 }
 
 /** Roles grouped by org for the timeline, the latest org first, each org's roles latest first, with their products,
@@ -36,7 +36,7 @@ export async function timeline() {
   const [roles, stories, allOrgs, allProducts, allProjects] = await Promise.all([work(), posts(), orgs(), products(), projects()]);
   const ids = [...new Set(roles.map((r) => r.data.org.id))];
   return ids.map((id) => {
-    const mine = roles.filter((r) => r.data.org.id === id).sort((a, b) => b.data.start.getTime() - a.data.start.getTime());
+    const mine = roles.filter((r) => r.data.org.id === id).sort((a, b) => b.data.start.getTime() - a.data.start.getTime() || a.data.order - b.data.order);
     return {
       org: allOrgs.find((o) => o.id === id)!,
       start: new Date(Math.min(...mine.map((r) => r.data.start.getTime()))),

@@ -6,4 +6,4 @@ file: work.md
 shows: work
 ---
 
-Systems at Watchtower: printery warehouse apps on Android, then JW Login, identity and web development for nearly 100 engineering teams.
+Systems at Watchtower: printery warehouse apps on Android, then JW Login and the Identity, Web and Dev disciplines for 60+ engineering teams.

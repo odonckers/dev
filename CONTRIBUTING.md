@@ -268,7 +268,7 @@ The numbers live in `src/lib.ts`.
 | --- | --- | --- |
 | Values | `src/content/values/` | `title`, `story` (a file name in `articles/`), `order`, `draft` |
 | Articles | `src/content/articles/` | `title`, `summary`, `published`, `topics`, `stack`, `work`, `lesson`, `order`, `draft` |
-| Work | `src/content/work/` | `title`, `org`, `products`, `start`, `end`, `stack`, `draft` |
+| Work | `src/content/work/` | `title`, `org`, `products`, `start`, `end`, `stack`, `order`, `draft` |
 | Projects | `src/content/projects/` | `title`, `summary`, `work`, `products`, `start`, `end`, `stack`, `order`, `draft` |
 
 The schema for all of it is `src/content.config.ts`.
